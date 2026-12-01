@@ -199,3 +199,103 @@
  #sandbox .portalBar .portalField{margin:4px 0}
  #sandbox .surveyDate{align-items:flex-start;flex-direction:column}
 }
+#sandbox #explore:has(#exContentContainer[data-project]) .exTop {display:none}
+#sandbox #exMain:has(#exContentContainer[data-project]) .svHead {padding:0;background:#75a3a3;color:white;box-shadow:0 2px 2px #0003}
+#sandbox #exMain .svHead .projectExports {padding:0 24px;height:64px;margin:0;gap:24px}
+#sandbox #exMain .projectExports .questionLink {margin-right:auto;color:white;text-transform:uppercase;text-decoration:none;font-size:14px;font-weight:500}
+#sandbox #exMain .svHead .svTitle {box-sizing:border-box;max-width:1152px;margin:auto;padding:2px 16px 20px;font:500 18px/1.4 Roboto,Arial,sans-serif}
+#sandbox #exMain .svTitle span {font:400 14px/23px Roboto,Arial,sans-serif;color:white;opacity:1;letter-spacing:.025em}
+#sandbox #exMain .svHead .svTabs {max-width:1152px;margin:auto;min-height:72px;align-items:stretch;overflow-x:auto;flex-wrap:nowrap;padding:0}
+#sandbox #exMain .svTabs button {position:relative;flex:none;white-space:nowrap;padding:0 12px;color:#ffffffb5;font:500 14px/1.4 Roboto,Arial,sans-serif;border-bottom-width:2px;border-radius:0}
+#sandbox #exMain .svTabs button.on {color:white;font-weight:500}
+#sandbox #exMain .svTabs sup {position:absolute;right:8px;top:5px;background:#d62f36;color:white;border-radius:20px;min-width:20px;height:20px;display:grid;place-items:center;font:500 12px/1 Roboto,Arial,sans-serif}
+#sandbox #exMain .projectExports .btn,#sandbox #exContentContainer .svGrid .btn,#sandbox .recordWindow .btn {display:inline-flex;justify-content:center;align-items:center;gap:8px;height:36px;min-height:36px;padding:0 16px;border:0;border-radius:4px;font:500 14px/1 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.025em;color:white;background:#524f63;box-shadow:0 2px 4px #0004}
+#sandbox #exContentContainer[data-view=survey_dash] {box-sizing:border-box;width:min(1184px,100%);padding:32px 16px 48px;border:none;background:#fbfcfd;font:400 16px/1.5 Roboto,Arial,sans-serif;color:#524f63}
+#sandbox #exContentContainer .surveyDate {display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0 0 40px;min-height:44px}
+#sandbox #exContentContainer .surveyDate h2,#sandbox #exContentContainer .subjectActions h3 {margin:0;font:500 24px/1.32 Roboto,Arial,sans-serif;color:#524f63;letter-spacing:normal}
+#sandbox #exContentContainer .subjectActions h3 {font-weight:700}
+#sandbox #exContentContainer .dayPick {display:flex;align-items:center;gap:8px;max-width:100%;margin-left:auto}
+#sandbox #exContentContainer .dayPick select {width:auto;max-width:100%;background:transparent;border:0;border-radius:0;color:inherit;padding:8px;font:inherit}
+#sandbox #exContentContainer :is(.calendarPick,.dayArrow,.iconOnly),#sandbox .recordWindow .iconOnly {display:inline-grid;place-items:center;width:40px;height:40px;flex:none;min-width:0;padding:0;color:#757575;background:transparent;border:0;cursor:pointer}
+#sandbox #exContentContainer .calendarPick {position:relative}
+#sandbox #exContentContainer .calendarPick input {position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;cursor:pointer}
+#sandbox #exContentContainer .calendarPick input::-webkit-calendar-picker-indicator {position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#sandbox #exContentContainer .dayArrow {font:28px/1 Arial;border-radius:50%}
+#sandbox #exContentContainer .dayArrow:hover {background:#eee}
+#sandbox #exContentContainer .svGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+#sandbox #exContentContainer .svGrid>section {min-width:0;width:100%;padding:0;background:none}
+#sandbox #exContentContainer .subjectActions {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 32px}
+#sandbox #exContentContainer .subjectActions .btn:before {content:'+';font:25px/1 Arial}
+#sandbox #exContentContainer :is(.panel,.ssCard) {border:0;border-radius:4px;background:white;box-shadow:0 1px 3px #0004;margin:0 0 32px;overflow:hidden}
+#sandbox #exContentContainer .ssHd {display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 8px 12px 16px;min-height:76px;border:0;color:#151515}
+#sandbox #exContentContainer .ssHd.incomplete {background:#ffae32}
+#sandbox #exContentContainer .ssHd>b {width:100%;text-align:center;color:white;font:600 16px/24px Roboto,Arial,sans-serif}
+#sandbox #exContentContainer .subjectName {border:0;padding:4px;background:none;color:inherit;font:500 20px/1.4 Roboto,Arial,sans-serif;cursor:pointer}
+#sandbox #exContentContainer .ssHd .iconOnly:last-child {margin-left:auto}
+#sandbox #exContentContainer .ssBody {padding:16px 16px 24px;text-align:center;background:#ebebeb}
+#sandbox #exContentContainer .ssBody .subjectAdd {display:flex;width:max-content;margin:0 auto 24px}
+#sandbox #exContentContainer .ssBody .sampleCard {margin:0 0 12px;padding:16px;box-shadow:none;border:0;border-radius:4px}
+#sandbox #exContentContainer .ssBody .sampleCard:last-child {margin:0}
+#sandbox #exContentContainer .sampleTop {display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#222}
+#sandbox #exContentContainer .sampleTop b {font:500 16px/24px Roboto,Arial,sans-serif}
+#sandbox #exContentContainer .sampleTop span {font-size:12px}
+#sandbox #exContentContainer .openS,#sandbox .recordWindow .recordEdit {margin-left:auto;border:0;padding:0 8px;background:transparent;color:#524f63;text-transform:uppercase;font:500 14px/24px Roboto,Arial,sans-serif;letter-spacing:.025em}
+#sandbox #exContentContainer .sampleLines {white-space:pre-line;margin:24px 0 16px;color:#666;font:400 14px/24px Roboto,Arial,sans-serif}
+#sandbox #exContentContainer .panel {margin-bottom:16px}
+#sandbox #exContentContainer .panel:has(.dlFeed) {display:flex;flex-direction:column;height:500px}
+#sandbox #exContentContainer .panelHd {box-sizing:border-box;min-height:64px;padding:16px;border-bottom:1px solid #ddd;font:500 20px/1.4 Roboto,Arial,sans-serif;background:white;color:#524f63}
+#sandbox #exContentContainer .panel details {color:#222;border-bottom:1px solid #ddd}
+#sandbox #exContentContainer .panel summary {list-style:none;padding:12px 16px;cursor:pointer}
+#sandbox #exContentContainer .panel summary:after {content:'⌄';float:right;color:#777}
+#sandbox #exContentContainer .panel summary:before {content:'i';float:right;margin-right:calc(100% - 190px);display:none}
+#sandbox #exContentContainer .panel summary i {display:inline-grid;place-items:center;border-radius:50%;background:#d4d4d4;color:white;width:20px;height:20px;font:700 12px Arial;margin-left:14px}
+#sandbox #exContentContainer .panel p {padding:16px;margin:0;color:#222;font:14px/24px Roboto,Arial,sans-serif}
+#sandbox #exContentContainer .panel>.openS {display:block;margin:0 16px 12px auto}
+#sandbox #exContentContainer .dlFeed {flex:1;min-height:0;max-height:none;padding:16px;overflow:auto}
+#sandbox #exContentContainer .logEntry {display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0 0 10px;padding:0;border:none;animation:none}
+#sandbox #exContentContainer .logEntry header {display:flex;align-items:center;gap:8px;color:#222;font:400 12px/18px Roboto,Arial,sans-serif}
+#sandbox #exContentContainer .logEntry header i {display:grid;place-items:center;border-radius:50%;background:#bdbdbd;color:white;width:16px;height:16px;font:10px/1 Arial}
+#sandbox #exContentContainer .logEntry time {margin-left:auto;color:#888}
+#sandbox #exContentContainer .logBubble {align-self:flex-end;display:flex;align-items:center;gap:8px;max-width:92%;padding:14px 16px;min-height:52px;border-radius:15px 15px 0 15px;background:#638f8e;color:white;font:400 16px/24px Roboto,Arial,sans-serif;overflow-wrap:anywhere}
+#sandbox #exContentContainer .logBubble a {color:white;text-decoration:underline}
+#sandbox #exContentContainer .logBubble .iconOnly {width:24px;height:26px;color:white}
+#sandbox #exContentContainer .dlComposer {padding:0;gap:0;background:white;border-top:1px solid #ddd;min-height:58px;align-items:center}
+#sandbox #exContentContainer .dlComposer input:not([hidden]) {min-width:0;width:0;flex:1;border:0;border-right:1px solid #ddd;border-radius:0;align-self:stretch;background:white;padding:0 16px;font:16px Roboto,Arial,sans-serif}
+#sandbox #exContentContainer .dlComposer input[hidden] {display:none}
+#sandbox #exContentContainer .dlComposer .iconOnly {width:11.5%;max-width:66px}
+#sandbox .recordWindow {box-sizing:border-box;width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 64px);margin:auto;padding:28px 0 0;border:1px solid #222;border-radius:3px;overflow:auto;color:#524f63;background:white;box-shadow:0 18px 42px #0005}
+#sandbox .recordWindow::backdrop {background:#0008}
+#sandbox .recordWindow .sampleBar {display:flex;justify-content:flex-start;gap:12px;height:64px;padding:0 32px;background:#75a3a3;color:white;font:500 20px/1.4 Roboto,Arial,sans-serif}
+#sandbox .recordWindow .sampleBar .recordPencil {color:white}
+#sandbox .recordWindow .sampleBar button:last-child {margin-left:auto}
+#sandbox .recordWindow .recordBody {padding:0 32px 24px;color:#524f63;font:400 16px/24px Roboto,Arial,sans-serif}
+#sandbox .recordWindow .recordBody section {display:flow-root;padding:24px 0;border-bottom:1px solid #ddd;color:inherit;background:white}
+#sandbox .recordWindow .recordBody h2 {font:400 34px/1.25 Roboto,Arial,sans-serif;margin:0 0 8px;color:inherit}
+#sandbox .recordWindow .recordBody h3 {margin:0 0 4px;font:500 20px/28px Roboto,Arial,sans-serif;color:inherit}
+#sandbox .recordWindow .recordBody p {margin:0;padding:0;font:inherit;color:inherit}
+#sandbox .recordWindow .recordIntro p+p {margin-top:4px}
+#sandbox .recordWindow .recordRight {float:right;margin:2px 0 8px 12px}
+#sandbox .recordWindow .recordWarn {background:#fce8e8;color:#e8594c}
+#sandbox .recordWindow .recordBody h4 {font:700 16px/24px Roboto,Arial,sans-serif;margin:28px 0 12px}
+#sandbox .recordWindow .recordBody table {display:table;width:100%;margin:0 0 24px;overflow:hidden;border-radius:4px;border-collapse:collapse;box-shadow:0 1px 3px #0004;background:white;color:#222}
+#sandbox .recordWindow .recordBody :is(td,th) {height:54px;text-align:center;background:white;border:0;border-bottom:1px solid #ddd;font:400 14px/20px Roboto,Arial,sans-serif;color:#222}
+#sandbox .recordWindow .recordBody th {font-weight:500}
+#sandbox .recordWindow .recordBody tfoot td {font-weight:700}
+#sandbox .recordWindow .recordMethod b {display:block}
+#sandbox .recordWindow .recordMethod p+b {margin-top:16px}
+#sandbox .recordWindow .recordResults>strong {display:inline-block;margin:22px 0 8px}
+#sandbox .recordWindow .recordEdit {float:right;display:flex;align-items:center;gap:8px;margin-top:20px}
+#sandbox .recordWindow .recordFull {width:100%;background:#75a3a3;margin-top:24px}
+@media(max-width:780px){
+ #sandbox #exContentContainer .svGrid {grid-template-columns:1fr}
+ #sandbox #exContentContainer .surveyDate {align-items:flex-start;gap:8px;margin-bottom:24px}
+ #sandbox #exContentContainer .dayPick {margin-left:0}
+ #sandbox #exMain .svHead .projectExports {padding:8px;height:auto;min-height:54px;gap:6px}
+ #sandbox #exMain .projectExports .btn {padding:0 8px;font-size:11px}
+ #sandbox #exMain .svHead .svTabs {min-height:54px}
+ #sandbox #exContentContainer .subjectActions {margin-bottom:16px}
+ #sandbox .recordWindow {max-height:calc(100dvh - 20px);width:calc(100vw - 16px);padding-top:8px}
+ #sandbox .recordWindow .recordBody {padding:0 16px 20px}
+ #sandbox .recordWindow .recordBody h2 {font-size:25px}
+ #sandbox .recordWindow .recordRight {float:none;display:block;margin:0 0 12px auto}
+}
