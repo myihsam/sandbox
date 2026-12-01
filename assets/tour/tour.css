@@ -118,3 +118,28 @@
   #sandbox.tourOpening .entryChoices .btn { padding:12px 18px;font-size:1.05rem; }
   .sampleWindow { max-height:85dvh; }
 }
+
+
+#explore:has(#exContentContainer[data-project]) .exSide{display:none}
+#sandbox #explore .exMain:has(#exContentContainer[data-project]){padding:0}
+#sandbox #exMain:has(#exContentContainer[data-project]) .svHead{border-radius:0;padding:28px max(16px,calc((100% - 1152px)/2)) 0;background:#75a3a3}
+#sandbox #exContentContainer[data-project]{max-width:1184px;margin:auto;padding:32px 16px}
+#sandbox .surveyDate{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:30px}
+#sandbox #exContentContainer .svGrid{align-items:start;gap:24px}
+#sandbox #exContentContainer .ssCard,#sandbox #exContentContainer .panel{margin:16px 0}
+#sandbox #exContentContainer .dlBody{flex:1}#sandbox #exContentContainer .dlBody b{display:block}
+#sandbox .configDownload button:disabled{background:#ddd;color:#666}
+
+
+#sandbox .inventoryPage{max-width:1152px;margin:32px auto;color:#514f62}
+#sandbox .inventoryPage:has(form input[maxlength="100"]){max-width:672px}
+#sandbox .inventoryBody{margin-top:52px}
+#sandbox .inventoryBody li{list-style:none;padding:16px;border-bottom:1px solid #ddd}
+#sandbox .inventoryBody label,#sandbox .weatherForm>label{display:block;padding:12px;background:#f5f5f5}
+#sandbox .weatherForm{display:grid;gap:14px}
+#sandbox .weatherForm input[type=radio],#sandbox .weatherForm input[type=checkbox]{width:auto}
+#sandbox #exContentContainer .dlBody{display:grid;justify-items:end;color:#fff;background:#628e8d;padding:12px;border-radius:12px 12px 0 12px}
+#sandbox #exContentContainer .dlBody b{color:inherit}
+#sandbox #exContentContainer .projectOverview progress{width:100%;accent-color:#75a3a3}
+.groupEditor{max-width:740px;margin:24px auto;padding:0 84px 40px 12px;position:relative;color:#514f62}.groupEditor article,.groupEditor .editQuestions>section,.notificationForms{background:white;box-shadow:0 1px 4px #2223}.groupEditor article>h3{background:#535064;color:#fff!important;padding:20px}.groupSettings,.editQuestions{padding:16px}.groupEditor label{display:block;margin:12px 0}.groupEditor input:not([type=checkbox]):not([type=radio]),.groupEditor textarea{display:block;width:100%;padding:10px;background:#f5f5f5;border:0;border-bottom:1px solid #888}.groupEditor fieldset{border:0;padding:0}.groupSave{display:block;margin:24px 0 24px auto}.editQuestions>section{padding:16px;margin-bottom:16px}.editQuestions header,.projectExports{display:flex;align-items:center;justify-content:space-between;gap:12px}.groupEditor aside{position:absolute;right:0;top:4px;display:grid;gap:8px;width:74px}.groupEditor aside button{padding:12px 4px;cursor:grab}.groupEditor header button{margin-left:auto}.projectExports .btn,.subjectActions .btn,.subjectAdd,.configDownload .btn{background:#535064;color:white;border-radius:4px}.projectExports{justify-content:flex-end;flex-wrap:wrap;margin-bottom:18px}.svTitle>span{display:block}.notificationForms{margin:16px 0}#sandbox .notificationForms .configDownload{margin:0;box-shadow:none}@media(max-width:640px){.groupEditor{padding-right:10px}.groupEditor aside{position:static;display:flex;width:auto;flex-wrap:wrap}.projectExports{justify-content:flex-start}}
+.dailyLogHeader{display:flex;justify-content:space-between;align-items:center}.subjectActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.subjectActions h3{margin:0 auto 0 0}.subjectAdd{display:block;margin:0 auto 16px}#sandbox #exContentContainer .ssHd{padding:18px;background:white}#sandbox #exContentContainer .ssBody{background:#ebebeb;padding:16px}#sandbox #exContentContainer .panelBd{padding:0}#sandbox #exMain .svTabs button{color:white;text-transform:uppercase}#sandbox #exMain .svTabs .on{font-weight:700;background:transparent}#sandbox #exMain .svTitle{color:white;padding:8px 12px 22px}#sandbox #exContentContainer .ssBody .sampleCard{padding:16px;background:white;border:0}#sandbox .sampleWindow{width:min(720px,95vw);max-height:94dvh}#sandbox .sampleWindow .sampleBar{position:static}#sandbox .sampleWindow tfoot{font-weight:700}#sandbox .sampleWindow td,#sandbox .sampleWindow th{text-align:center}
