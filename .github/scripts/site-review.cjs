@@ -104,8 +104,14 @@ async function visit(browser, width) {
           await form.locator('input').first().fill('2026-03-01');
           await form.locator('input').last().fill('2026-07-31');
           const [download]=await Promise.all([page.waitForEvent('download',{timeout:3500}),form.locator('button').click()]);
-          const csv=fs.readFileSync(await download.path(),'utf8');
-          if(!csv.includes('Sample ID') || !csv.includes('#SG-062124-') || csv.includes('#XZY-')) throw Error('Unexpected project in export');
+          const name=download.suggestedFilename(),file=await download.path(),bytes=fs.readFileSync(file);
+          if((await form.locator('h3').innerText()).includes('Custody')){
+            const archive=require('node:child_process').execFileSync('unzip',['-p',file],{encoding:'utf8'});
+            if(!name.endsWith('.xlsx') || !archive.includes('Chain of Custody') || !archive.includes('Metadata') || !archive.includes('#SG-062124-') || archive.includes('#XZY-')) throw Error('Invalid project workbook');
+          }else{
+            const content=bytes.toString('latin1');
+            if(!name.endsWith('.pdf') || !content.startsWith('%PDF-') || !content.includes('MONITORING RESULTS') || !content.includes('Hazards Survey') || content.includes('#XZY-')) throw Error('Invalid employee notification');
+          }
         }
       });
     }
