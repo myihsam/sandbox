@@ -143,3 +143,59 @@
 #sandbox #exContentContainer .projectOverview progress{width:100%;accent-color:#75a3a3}
 .groupEditor{max-width:740px;margin:24px auto;padding:0 84px 40px 12px;position:relative;color:#514f62}.groupEditor article,.groupEditor .editQuestions>section,.notificationForms{background:white;box-shadow:0 1px 4px #2223}.groupEditor article>h3{background:#535064;color:#fff!important;padding:20px}.groupSettings,.editQuestions{padding:16px}.groupEditor label{display:block;margin:12px 0}.groupEditor input:not([type=checkbox]):not([type=radio]),.groupEditor textarea{display:block;width:100%;padding:10px;background:#f5f5f5;border:0;border-bottom:1px solid #888}.groupEditor fieldset{border:0;padding:0}.groupSave{display:block;margin:24px 0 24px auto}.editQuestions>section{padding:16px;margin-bottom:16px}.editQuestions header,.projectExports{display:flex;align-items:center;justify-content:space-between;gap:12px}.groupEditor aside{position:absolute;right:0;top:4px;display:grid;gap:8px;width:74px}.groupEditor aside button{padding:12px 4px;cursor:grab}.groupEditor header button{margin-left:auto}.projectExports .btn,.subjectActions .btn,.subjectAdd,.configDownload .btn{background:#535064;color:white;border-radius:4px}.projectExports{justify-content:flex-end;flex-wrap:wrap;margin-bottom:18px}.svTitle>span{display:block}.notificationForms{margin:16px 0}#sandbox .notificationForms .configDownload{margin:0;box-shadow:none}@media(max-width:640px){.groupEditor{padding-right:10px}.groupEditor aside{position:static;display:flex;width:auto;flex-wrap:wrap}.projectExports{justify-content:flex-start}}
 .dailyLogHeader{display:flex;justify-content:space-between;align-items:center}.subjectActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.subjectActions h3{margin:0 auto 0 0}.subjectAdd{display:block;margin:0 auto 16px}#sandbox #exContentContainer .ssHd{padding:18px;background:white}#sandbox #exContentContainer .ssBody{background:#ebebeb;padding:16px}#sandbox #exContentContainer .panelBd{padding:0}#sandbox #exMain .svTabs button{color:white;text-transform:uppercase}#sandbox #exMain .svTabs .on{font-weight:700;background:transparent}#sandbox #exMain .svTitle{color:white;padding:8px 12px 22px}#sandbox #exContentContainer .ssBody .sampleCard{padding:16px;background:white;border:0}#sandbox .sampleWindow{width:min(720px,95vw);max-height:94dvh}#sandbox .sampleWindow .sampleBar{position:static}#sandbox .sampleWindow tfoot{font-weight:700}#sandbox .sampleWindow td,#sandbox .sampleWindow th{text-align:center}
+
+#sandbox .portalPage,#sandbox .portalDialog{color:#514f62;line-height:1.5}
+#sandbox .portalPage{max-width:720px;margin:24px auto 60px}
+#sandbox .portalPage h2,#sandbox .portalDialog h2{font-size:clamp(1.5rem,3vw,2.15rem);line-height:1.15;margin:12px 0 28px}
+#sandbox .portalCard{display:block;background:#fff;color:#292934;padding:clamp(14px,2vw,24px);margin:14px 0 20px;border-radius:5px;box-shadow:0 1px 4px #2223;min-width:0}
+#sandbox .portalCard h3{margin:0 0 12px}
+#sandbox .portalCard summary{cursor:pointer;font-weight:600}
+#sandbox .portalBar,#sandbox .portalGroup{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#sandbox .portalPage form>.portalBar{justify-content:flex-end;margin:22px 0}
+#sandbox .portalPage form>.portalBar:has(.portalDanger){justify-content:space-between}
+#sandbox .portalBar:has(.portalBar){margin-bottom:16px}
+#sandbox .portalColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:14px 0}
+#sandbox .portalLines,#sandbox .portalRow{white-space:pre-line}
+#sandbox .portalRow{display:block;width:100%;text-align:left;padding:13px 0;background:white;border:0;border-top:1px solid #ddd;font:inherit;cursor:pointer}
+#sandbox .portalField{margin:12px 0 20px;padding:6px 14px 8px;background:#f4f4f5;border-bottom:1px solid #888;display:block;border-radius:5px 5px 0 0;color:#555564;font-size:.85rem}
+#sandbox .portalField :is(input,textarea,select),#sandbox .portalCard fieldset :is(textarea,select){display:block;width:100%;max-width:100%;min-width:0;border:0;border-radius:0;background:transparent;color:#222;font:inherit;font-size:1rem;padding:4px 0}
+#sandbox .portalField textarea{min-height:92px}
+#sandbox .portalCard fieldset{border:0;padding:14px 0;margin:12px 0}
+#sandbox .portalCard fieldset :is(textarea,select){padding:10px;background:#f4f4f5}
+#sandbox .portalCard fieldset textarea{min-height:70px}
+#sandbox .portalCheck{display:flex;align-items:center;gap:10px;margin:9px 0;color:#282833}
+#sandbox .portalCheck input{width:18px;height:18px;flex:none;accent-color:#545165}
+#sandbox .portalToggle{justify-content:space-between;flex-direction:row-reverse;margin:16px 0;text-align:left}
+#sandbox .portalToggle input{appearance:none;position:relative;cursor:pointer;border-radius:10px;background:#aaa;width:36px;height:18px}
+#sandbox .portalToggle input:before{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:white;box-shadow:0 1px 3px #0005;left:0;top:-1px}
+#sandbox .portalToggle input:checked{background:#508483}
+#sandbox .portalToggle input:checked:before{left:17px}
+#sandbox .portalSteps{display:flex;align-items:center;gap:7px;margin:32px 0 22px}
+#sandbox .portalStep,#sandbox .portalSmall{background:transparent;border:0;color:#535063;font:inherit;cursor:pointer}
+#sandbox .portalStep{flex:1;padding:7px 0;font-size:.88rem;text-align:left}
+#sandbox .portalStep[aria-current=step]{color:#292837;font-weight:700;border-bottom:2px solid #565268}
+#sandbox .portalGroup{justify-content:flex-end;border-top:1px solid #ddd;padding:8px 0}
+#sandbox .portalGroup label{margin-right:auto}
+#sandbox .portalSmall{padding:7px 12px;background:#f1f1f3;border-radius:4px}
+#sandbox .portalDanger{padding:8px 14px;color:#a52730;background:white;border:1px solid currentColor;border-radius:4px;cursor:pointer}
+#sandbox :is(.portalPage,.portalCard,.portalDialog,.portalBar,.platformToolbar,.projectOverview) .btn{border-radius:4px;background:#535063;color:white;font-size:.88rem;min-height:36px}
+#sandbox button:disabled{opacity:.55;cursor:default}
+#sandbox .portalTable{overflow:auto}
+#sandbox .portalLockNotice{padding:12px 16px;background:#f6edcf;color:#564010}
+#sandbox .portalDrawing{background:white;padding:16px;box-shadow:0 1px 4px #2223;margin-top:24px}
+#sandbox .portalDrawing svg{display:block;width:100%;height:auto;min-height:100px}
+#sandbox .portalDrawing.editing svg{cursor:crosshair;touch-action:none}
+#sandbox .portalDialog{padding:clamp(14px,3vw,38px);background:white}
+#sandbox .portalDialog .portalCard{box-shadow:none;padding:10px 0}
+#sandbox .planWindow{width:min(900px,96vw)}
+#sandbox .portalDrop{display:grid;align-content:center;gap:12px;border:2px dashed #b7b7c0;padding:18px;min-height:110px;border-radius:6px}
+#sandbox .portalDrop input{width:100%;font-size:.85rem}
+#sandbox .svTabs sup{background:#c43137;color:white;padding:2px 6px;border-radius:15px;margin-left:5px}
+#sandbox .portalPage .btn:focus-visible,#sandbox .portalDialog button:focus-visible{outline:3px solid #217078;outline-offset:3px}
+@media(max-width:680px){
+ #sandbox .portalColumns{grid-template-columns:minmax(0,1fr);gap:6px}
+ #sandbox .portalSteps{display:grid;grid-template-columns:repeat(2,1fr)}
+ #sandbox .portalPage{padding:0 4px}
+ #sandbox .portalBar .portalField{margin:4px 0}
+ #sandbox .surveyDate{align-items:flex-start;flex-direction:column}
+}

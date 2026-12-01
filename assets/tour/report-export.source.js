@@ -40,7 +40,8 @@ function pdfTable(pdf, heading, labels, values, y) {
 export async function downloadReport(kind, project, rows, range) {
   if (kind === 'custody') {
     const headings = ['Sample ID','Type','Hazard','Date','Analytical Method','Duration in minutes','Volume in litres','Shift Length (in Min)','TWA Method'];
-    const info = [['Project Job #/P.O.:',range.job],['Project Name:',project],['Client Contact Name:'],['Email Address:'],['Telephone #:'],['Company Name:',range.client],['Company Address:']];
+    const recipient=range.recipient||{};
+    const info = [['Project Job #/P.O.:',range.job],['Project Name:',project],['Client Contact Name:',recipient.person],['Email Address:',recipient.email],['Telephone #:',recipient.phone],['Company Name:',recipient.company||range.client],['Company Address:',recipient.location]];
     const samples = rows.map(([id,,hazard,shift,date,,duration]) => excelRow([id,shift,hazard,date,null,duration,null,null,null]));
     const data = [...info.map(row => excelRow(row)),excelRow(headings,true),...samples,[],excelRow(['Sampler Name','Sampler Sign'],true),excelRow(['Sam Davidson'])];
     const sheets = [{sheet:'Chain of Custody',data,stickyRowsCount:8,columns:[23,17,27,16,25,23,21,25,20].map(width=>({width}))},
