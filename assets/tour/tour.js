@@ -101,44 +101,114 @@ timeDisplay.onclick = () => {
   dialog.showModal();
 };
 
-function showRecord(record) {
-  const {dialog, body} = tourDialog(record.id);
-  const title = document.createElement('h2');
-  title.textContent = record.id;
-  body.append(title);
-  function section(label, lines) {
-    const area = document.createElement('section');
-    if (label) {
-      const h = document.createElement('h3');
-      h.textContent = label;
-      area.append(h);
-    }
-    lines.forEach(line => {
-      const p=document.createElement('p');
-      p.textContent=line;
-      area.append(p);
+const sssSamples = [
+  {id:'#1-SG-Test', subject:'Mark S', hazard:'1,1,1,2-Tetrachloro-2,2-difluoroethane', result:'Result on file', details:{
+    equipment:[], results:[], start:'08:00 (08:00 am)', end:'', duration:null}},
+  {id:'#BerylliumSample1', subject:'Sam', hazard:'Beryllium', result:'0.00010 μg/m3', details:{
+    equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Aircheck 52-','Sample media serial number: 12341223'],
+    cas:'7440-41-7', start:'08:00 (08:00 am)', end:'16:00 (04:00 pm)', duration:480, twa:'TWA: N/A',
+    flow:['Initial flowrate: 2.000 L/min','Final flowrate: 2.000 L/min','Average flowrate: 2.000 L/min','Volume (Liters): 960.000'],
+    results:['Sample result: 0.00010 μg/m3','TWA result: 0.00010 μg/m3','Method: OSHA Method 1023','Volume: 960.000 L',
+      'Total time: 480 (minutes)','Occupational Exposure Limits: 0.20000','Action level: 0.10000','Total mass: 22.00000 ug']}}
+];
+for(const sample of sssSamples) {
+  records.push({...sample, project:'SSS Inc.',client:'SSS Inc.',date:'11/19/26',shift:'full shift',
+    instrument:'XYZ Company',sampler:'Sam Garrison',start:'08:00 am',end:sample.details.end,duration:sample.details.duration,
+    category:sample.details.cas ? 4 : null});
+}
+for(const sample of records) sample.originalId=sample.id;
+
+const glyphs = {
+  edit:'M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.04a1 1 0 0 0 0-1.41L18.2 3.29a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z',
+  download:'M5 20h14v-2H5zm14-11h-4V3H9v6H5l7 7z', calendar:'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V9h14z',
+  send:'M2 21l21-9L2 3v7l15 2-15 2z', clip:'M16.5 6v11a4.5 4.5 0 0 1-9 0V5a3 3 0 0 1 6 0v11a1.5 1.5 0 0 1-3 0V6h-1.5v10a3 3 0 0 0 6 0V5a4.5 4.5 0 0 0-9 0v12a6 6 0 0 0 12 0V6z'
+};
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="'+glyphs[name]+'"/></svg>';}
+function uiButton(label,action,style='btn',symbol=''){
+  const b=document.createElement('button');b.type='button';b.className=style;b.setAttribute('aria-label',label);
+  if(symbol)b.innerHTML=icon(symbol);
+  if(!style.includes('iconOnly'))b.append(label);
+  b.onclick=action;return b;
+}
+function editFields(title,fields,save){
+  const {dialog,body}=tourDialog(title),form=document.createElement('form');form.className='weatherForm';
+  const inputs=fields.map(({label,value,options,pattern})=>{
+    const wrap=document.createElement('label'),input=document.createElement(options?'select':'input');
+    if(options)options.forEach(v=>input.add(new Option(v,v)));
+    input.value=value||'';input.required=true;input.maxLength=160;if(pattern)input.pattern=pattern;
+    wrap.append(label,input);form.append(wrap);return input;
+  });
+  const submit=document.createElement('button');submit.className='btn';submit.textContent='Save';form.append(submit);
+  const status=document.createElement('p');status.setAttribute('role','status');form.append(status);
+  form.onsubmit=e=>{e.preventDefault();if(!form.reportValidity())return;const error=save(inputs.map(i=>i.value.trim()));if(error)status.textContent=error;else dialog.close();};
+  body.append(form);dialog.showModal();inputs[0].focus();
+}
+function openFinished(id){
+  const r=records.find(sample=>sample.id===id);if(!r)return;
+  showRecord({id:r.id,type:r.shift,sampler:r.sampler||'Sam Davidson',instrument:r.instrument,equipment:[r.project,r.subject],
+    hazard:r.hazard,status:'Finished',start:r.start||'7:00 AM',end:r.end,duration:r.duration,
+    results:[r.result],...r.details},r);
+}
+function showRecord(record,source) {
+  const displayId=source ? record.id.replace(/^#\s*/, '# ') : record.id,{dialog,body}=tourDialog(displayId);
+  dialog.classList.add('recordWindow');body.classList.add('recordBody');
+  const project=source && portal.project(source.project);
+  const frozen=()=>project && portal.locked(project,portal.isoDate(source.date));
+  function action(label,handler,style,symbol){
+    const b=uiButton(label,handler,style,symbol);b.disabled=!!frozen();return b;
+  }
+  function edit(label,fields,apply){
+    editFields(label,fields,values=>{
+      if(frozen())return 'This survey date is locked.';
+      if(values.some(v=>/[<>]/.test(v)))return 'Use plain text for this field.';
+      const error=apply(values);if(error)return error;
+      (project.recordChanges||={})[source.originalId]={id:source.id,sampler:source.sampler,shift:source.shift,subject:source.subject,result:source.result,details:source.details};
+      portal.saveSurvey();dialog.close();
+      document.getElementById('exContentContainer')?.dispatchEvent(new Event('recordchange'));
+      openFinished(source.id);
     });
-    body.append(area);
   }
-  section('', ['Sample type: ' + record.type, 'Sampler: ' + record.sampler]);
-  section(record.instrument, record.equipment);
-  section('Hazards', [record.hazard]);
-  section('Current status: ' + record.status, []);
-  section('Sample times', []);
-  const table = document.createElement('table');
-  table.innerHTML = '<thead><tr><th>Start</th><th>End</th><th>Duration</th></tr></thead>';
-  const row = table.createTBody().insertRow();
-  [record.start, record.end || '—', record.duration ? record.duration+' min' : '—'].forEach(value => row.insertCell().textContent=value);
-  if(record.duration){
-    const total=table.createTFoot().insertRow();
-    const label=total.insertCell();label.colSpan=2;label.textContent='Total Duration';
-    total.insertCell().textContent=record.duration+' min';
+  function section(label,lines=[],className=''){
+    const s=document.createElement('section');s.className=className;
+    if(label){const h=document.createElement('h3');h.textContent=label;s.append(h);}
+    for(const line of lines){const p=document.createElement('p');p.textContent=line;s.append(p);}
+    body.append(s);return s;
   }
-  body.append(table);
-  section('Last check', [record.lastCheck || 'Has not been checked']);
-  if (record.twa) section('TWA method',[record.twa]);
-  if (record.flow) section('Flow rate',record.flow);
-  section('Sample results', record.results);
+  const intro=section(null,[],'recordIntro'),title=document.createElement('h2');title.textContent=displayId;intro.append(title);
+  for(const text of ['Sample type: '+record.type,'Sampler: '+record.sampler]){const p=document.createElement('p');p.textContent=text;intro.append(p);}
+  if(project){
+    const head=dialog.querySelector('.sampleBar strong');
+    head.after(action('Rename sample',()=>edit('Rename sample',[{label:'Sample ID',value:source.id,pattern:'#?[A-Za-z0-9_\\-]+'}],([value])=>{
+      const id='#'+value.replace(/^#/,'');if(records.some(r=>r!==source&&r.id===id))return 'That sample ID is already in use.';source.id=id;
+    }),'iconOnly recordPencil','edit'));
+    const subjects=()=>[...new Set([source.subject,...records.filter(r=>r.project===source.project&&r.date===source.date).map(r=>r.subject),...(surveyDrafts.get(source.project+'|'+source.date)?.keys()||[])])];
+    intro.prepend(action('Move sample',()=>edit('Move sample',[{label:'Subject',value:source.subject,options:subjects()}],([v])=>{source.subject=v;}),'btn recordRight'));
+  }
+  section(record.instrument,record.equipment);
+  section('Hazards',[record.hazard+(record.cas?' - # '+record.cas:'')]);
+  const status=section('Current status: '+record.status,[],'recordStatus');
+  function editSample(label){edit(label,[{label:'Sample type',value:record.type},{label:'Sampler',value:record.sampler}],([type,sampler])=>{source.shift=type;source.sampler=sampler;});}
+  if(project)status.prepend(action('Edit finished sample',()=>editSample('Edit finished sample'),'btn recordRight recordWarn'));
+  const small=document.createElement('h4');small.textContent='Sample times';status.append(small);
+  const table=document.createElement('table');table.innerHTML='<thead><tr><th>Start</th><th>End</th><th>Duration</th></tr></thead>';
+  const row=table.createTBody().insertRow();
+  [record.start,record.end||'—',record.duration?record.duration+' min':'—'].forEach(v=>row.insertCell().textContent=v);
+  if(record.duration){const tr=table.createTFoot().insertRow();const cell=tr.insertCell();cell.colSpan=2;cell.textContent='Total Duration';tr.insertCell().textContent=record.duration+' min';}
+  status.append(table);const check=document.createElement('p');check.innerHTML='<b>Last check:</b>  ';check.append(record.lastCheck||'Has not been checked');status.append(check);
+  if(record.twa||record.flow){
+    const method=section(null,[],'recordMethod');
+    for(const [name,lines] of [['TWA method',record.twa?[record.twa]:[]],['Flow rate',record.flow||[]]]){
+      if(!lines.length)continue;const h=document.createElement('b');h.textContent=name;method.append(h);
+      for(const line of lines){const p=document.createElement('p');p.textContent=line;method.append(p);}
+    }
+  }
+  const results=section('Sample results',[],'recordResults');
+  const sub=document.createElement('strong');sub.textContent=record.hazard;results.append(sub);
+  if(project&&record.results.length)results.append(action('Edit',()=>edit('Edit sample result',[{label:'Sample result',value:source.result}],([v])=>{
+    source.result=v;source.details={...source.details,results:[(record.results[0].startsWith('Sample result:')?'Sample result: ':'')+v,...record.results.slice(1)]};
+  }),'recordEdit','edit'));
+  for(const line of record.results){const p=document.createElement('p');p.textContent=line;results.append(p);}
+  if(project)body.append(action('Edit sample',()=>editSample('Edit sample'),'btn recordFull'));
   dialog.showModal();
 }
 
@@ -344,8 +414,9 @@ function expandProjectSurvey(projName){
  const country=document.createElement('span');country.textContent=portal.address(project).country;title.append(country);
  const tools=document.createElement('div');tools.className='projectExports';
  main.querySelector('.svHead').prepend(tools);
+ const back=main.firstElementChild;back.textContent='‹　Back';tools.append(back);
  for(const [label,subjectOnly] of [['Download subjects',true],['Download Excel',false]]){
-  const button=document.createElement('button');button.type='button';button.className='btn';button.textContent=label;tools.append(button);
+  const button=document.createElement('button');button.type='button';button.className='btn';button.innerHTML=icon('download');button.append(label);tools.append(button);
   button.onclick=async()=>{
    const samples=records.filter(r=>r.project===projName);
    try{
@@ -372,12 +443,12 @@ function projectWorkspace(container,tab){
  const data=portal.project(project);
  if(tab==='loc_info')return portal.drawing(container,data);
  if(tab==='project_dash')return portal.overview(container,data,samples);
- const day=document.createElement('select');
+ const day=document.createElement('select');day.setAttribute('aria-label','Survey date');
  const dates=[...new Set([portal.shortDate(data.day),...samples.map(r=>r.date)])];
  dates.sort((a,b)=>portal.isoDate(b).localeCompare(portal.isoDate(a))).forEach(date=>day.add(new Option(date,date)));
  day.value=portal.shortDate(data.day);
- container.innerHTML='<div class="surveyDate"><h2>Survey Dashboard</h2><label>Survey date </label></div><div class="svGrid"><section><h3>Samples &amp; Subjects</h3><div class="panelBd"></div></section><section><div class="panel"><div class="panelHd">Daily log</div><details><summary>Daily log information</summary><p>Use @ for a person, # for a sample and $ for an instrument.</p></details><div class="dlFeed"></div></div><div class="panel"><div class="panelHd">Weather conditions</div><p>No weather conditions added</p></div></section></div>';
- container.querySelector('label').append(day);
+ container.innerHTML='<div class="surveyDate"><h2>Survey Dashboard</h2><div class="dayPick"></div></div><div class="svGrid"><section><h3>Samples &amp; Subjects</h3><div class="panelBd"></div></section><section><div class="panel"><div class="panelHd">Daily log</div><details><summary>Daily log information <i aria-hidden="true">i</i></summary><p>Use @ for a person, # for a sample and $ for an instrument.</p></details><div class="dlFeed"></div></div><div class="panel"><div class="panelHd">Weather conditions</div><p>No weather conditions added</p></div></section></div>';
+ container.querySelector('.dayPick').append(day);
  const actions=document.createElement('div');actions.className='subjectActions';
  const logHeader=container.querySelector('.panelHd');
  const downloadLog=document.createElement('button');downloadLog.type='button';downloadLog.className='btn';downloadLog.textContent='Download PDF';
@@ -411,29 +482,98 @@ function projectWorkspace(container,tab){
   const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent='Add '+type;actions.append(btn);
   btn.onclick=()=>entryForm(btn.textContent,[[type==='area'?'Area name':'Employee name']],([name])=>{if(!drafts().has(name))drafts().set(name,[]);});
  }
- const composer=document.createElement('form');composer.className='dlComposer';
- composer.innerHTML='<input required aria-label="Daily log entry" placeholder="Type a message..."><button class="btn" aria-label="Send message">➤</button>';
- container.querySelector('.dlFeed').after(composer);
  const noteKey=()=>project+'|'+day.value;
- composer.onsubmit=event=>{
-  event.preventDefault();if(portal.locked(data))return;const field=composer.querySelector('input'),value=field.value.trim();if(!value)return;
-  const notes=projectNotes.get(noteKey())||[];
-  notes.push([new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),'SD','Sam Davidson',value]);
-  projectNotes.set(noteKey(),notes);portal.saveSurvey();field.value='';render();
+ function seededNotes(list){
+  if(projectNotes.has(noteKey()))return projectNotes.get(noteKey());
+  if(!list.length)return [];
+  const subject=list[0].subject,sample=list[0].id;
+  const rows=project==='SSS Inc.'?[
+   ['13:12','S','Sam Garrison','@Mark S Which station did you move to after lunch?'],
+   ['13:18','M','Mark S','Packing station 2. I moved over at 13:15.'],
+   ['16:20','S','Sam Garrison',sample+' is labeled. The field sheet is in the sample bag.']
+  ]:[
+   ['08:05','S','Sam Davidson','Field sheet started for '+subject+'.'],
+   ['08:12','S','Sam Davidson','Recorded '+sample+' on the field sheet.']
+  ];
+  return rows;
+ }
+ const composer=document.createElement('form');composer.className='dlComposer';
+ composer.innerHTML='<input aria-label="Daily log entry" placeholder="Type a message…"><input type="file" hidden aria-label="Select attachment">';
+ const field=composer.firstElementChild,file=composer.lastElementChild;
+ const attach=uiButton('Attach file',()=>file.click(),'iconOnly','clip'),send=uiButton('Send message',null,'iconOnly','send');send.type='submit';
+ composer.append(attach,send);
+ const attachment=document.createElement('span');attachment.className='attachmentName';attachment.hidden=true;
+ container.querySelector('.dlFeed').after(attachment,composer);
+ file.onchange=()=>{attachment.textContent=file.files[0]?.name||'';attachment.hidden=!attachment.textContent;};
+ composer.onsubmit=async event=>{
+  event.preventDefault();if(portal.locked(data))return;const value=field.value.trim(),selected=file.files[0],key=noteKey(),iso=data.day;
+  if(!value&&!selected)return;
+  if(selected && selected.size>350000){attachment.textContent='Choose an attachment under 350 KB for this preview.';return;}
+  let asset=null;
+  if(selected){
+   send.disabled=true;
+   try{const url=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(selected);});asset={name:selected.name,url};}
+   catch{attachment.textContent='Could not read the attachment.';return;}
+   finally{send.disabled=portal.locked(data);}
+  }
+  if(key!==noteKey()||portal.locked(data,iso))return;
+  const notes=seededNotes(samples.filter(r=>r.date===day.value)).slice(),sender=project==='SSS Inc.'?'Sam Garrison':'Sam Davidson';
+  notes.push([new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),'S',sender,value,asset]);
+  projectNotes.set(key,notes);portal.saveSurvey();field.value='';file.value='';file.onchange();render();const feed=container.querySelector('.dlFeed');feed.scrollTop=feed.scrollHeight;
  };
- const render=()=>{
-  const list=samples.filter(r=>r.date===day.value);
-  container.querySelector('.surveyDate h2').textContent='Survey Dashboard, '+new Date('20'+day.value.slice(6),Number(day.value.slice(0,2))-1,Number(day.value.slice(3,5))).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-  const subjects=[...new Set([...list.map(r=>r.subject),...drafts().keys()])];
-  container.querySelector('.panelBd').innerHTML=subjects.map((subject,index)=>`<article class="ssCard"><div class="ssHd"><strong>${esc(subject)} →</strong></div><div class="ssBody"><button class="btn subjectAdd" data-subject-index="${index}">Add sample</button>${(drafts().get(subject)||[]).map(([id,hazard,shift])=>`<div class="sampleCard"><b>${esc(id)}</b><div>Sample type: ${esc(shift)}<br>Hazards: ${esc(hazard)}<br>Awaiting collection</div></div>`).join('')}${list.filter(r=>r.subject===subject).map(r=>`<div class="sampleCard"><div class="sampleTop"><b>${r.id}</b><span>${r.instrument}</span><button type="button" class="openS" onclick="openFinished('${r.id}')">Open Sample</button></div><div class="sampleLines">Sample type: ${r.shift}<br>Hazards: ${r.hazard}<br>Start time: 7:00 AM<br>Sample has finished.<br>Sample has finished and has results.</div></div>`).join('')}</div></article>`).join('');
-  container.querySelectorAll('.subjectAdd').forEach(btn=>{
-   const subject=subjects[Number(btn.dataset.subjectIndex)];
-   btn.onclick=()=>entryForm('Add sample',[['Sample ID'],['Hazard'],['Sample type',shiftTypes]],values=>{
-    if(!drafts().has(subject))drafts().set(subject,[]);drafts().get(subject).push(values);
-   });
+ function paintNotes(list,when){
+  const feed=container.querySelector('.dlFeed');feed.replaceChildren();const notes=seededNotes(list);
+  notes.forEach(([time,initial,name,text,asset],index)=>{
+   const row=document.createElement('article');row.className='dlMsg logEntry';
+   const meta=document.createElement('header');meta.innerHTML='<i></i><span></span><time></time>';
+   meta.children[0].textContent=initial.slice(0,1);meta.children[1].textContent=name;
+   meta.children[2].textContent=when.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+time;
+   const bubble=document.createElement('div');bubble.className='logBubble';const words=document.createElement('span');words.textContent=text;bubble.append(words);
+   if(asset?.url?.startsWith('data:')){const link=document.createElement('a');link.download=asset.name;link.href=asset.url;link.textContent=asset.name;bubble.append(link);}
+   if(name===(project==='SSS Inc.'?'Sam Garrison':'Sam Davidson')){
+    const edit=uiButton('Edit comment',()=>editFields('Edit comment',[{label:'Comment',value:text}],([value])=>{
+     if(portal.locked(data))return 'This date is locked.';const current=seededNotes(list).slice();current[index]=[time,initial,name,value,asset];projectNotes.set(noteKey(),current);portal.saveSurvey();render();
+    }),'iconOnly','edit');edit.disabled=portal.locked(data);bubble.append(edit);
+   }
+   row.append(meta,bubble);feed.append(row);
   });
-  container.querySelector('.dlFeed').innerHTML=list.slice().sort((a,b)=>a.duration-b.duration).map(r=>svMsg(r.end,'SD','Sam Davidson',r.id+' finished · '+r.subject+' · '+r.hazard)).join('')+(projectNotes.get(noteKey())||[]).map(entry=>svMsg(...entry)).join('');
- };
+ }
+ function render(){
+  const list=samples.filter(r=>r.date===day.value),when=new Date(portal.isoDate(day.value)+'T12:00:00');
+  const format=(weekday,month)=>when.toLocaleDateString('en-GB',{weekday,day:'numeric',month,year:'numeric'}).replace(',','');
+  container.querySelector('.surveyDate h2').textContent='Survey Dashboard, '+format('short','short');
+  for(const option of day.options)option.textContent=new Date(portal.isoDate(option.value)+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(',','');
+  const subjects=[...new Set([...list.map(r=>r.subject),...drafts().keys()])];
+  const cards=container.querySelector('.panelBd');cards.replaceChildren();
+  subjects.forEach((subject,index)=>{
+   const card=document.createElement('article');card.className='ssCard';
+   const head=document.createElement('div');head.className='ssHd';
+   const sss=project==='SSS Inc.',label=data.subjectLabels?.[subject] || ((sss&&subject==='Mark S')?'#444555 | Mark S':(sss&&subject==='Sam')?'#321123 | Sam':subject);
+   if(sss&&subject==='Sam'){head.classList.add('incomplete');const warning=document.createElement('b');warning.textContent='⚠　 Not all data is filled in.';head.append(warning);}
+   head.append(uiButton('Download subject',async()=>{try{const {downloadTable}=await import('./report-export.js');await downloadTable(label,['Sample ID','Subject','Hazard','Sample type','Survey date','Result'],list.filter(r=>r.subject===subject).map(sampleRow));}catch{head.append(' Download unavailable.');}},'iconOnly','download'));
+   const title=uiButton(label+' →',()=>{const {dialog,body}=tourDialog(label);const heading=document.createElement('h2');heading.textContent=label;body.append(heading);
+    for(const r of list.filter(r=>r.subject===subject))body.append(uiButton(r.id,()=>{dialog.close();openFinished(r.id);},'openS'));dialog.showModal();},'subjectName');
+   const edit=uiButton('Edit subject',()=>editFields('Edit subject',[{label:'Display name',value:label}],([value])=>{
+    if(portal.locked(data))return 'This date is locked.';(data.subjectLabels||={})[subject]=value;portal.saveSurvey();render();
+   }),'iconOnly','edit');edit.disabled=portal.locked(data);head.append(title,edit);
+   const area=document.createElement('div');area.className='ssBody';
+   const add=uiButton('Add sample',()=>entryForm('Add sample',[['Sample ID'],['Hazard'],['Sample type',shiftTypes]],values=>{
+    if(!drafts().has(subject))drafts().set(subject,[]);drafts().get(subject).push(values);
+   }),'btn subjectAdd');add.disabled=portal.locked(data);area.append(add);
+   for(const [id,hazard,shift] of drafts().get(subject)||[]){const tile=document.createElement('div');tile.className='sampleCard';tile.innerHTML='<b>'+esc(id)+'</b><div class="sampleLines">Sample type: '+esc(shift)+'<br>Hazards: '+esc(hazard)+'<br>Awaiting collection</div>';area.append(tile);}
+   for(const r of list.filter(r=>r.subject===subject)){
+    const tile=document.createElement('div');tile.className='sampleCard';
+    tile.innerHTML='<div class="sampleTop"><b>'+esc(r.id)+'</b><span>'+esc(r.instrument)+'</span></div><div class="sampleLines"></div>';
+    tile.firstChild.append(uiButton('Open sample',()=>openFinished(r.id),'openS'));
+    const lines=['Sample type: '+r.shift,'Hazards: '+r.hazard+',','Start time: '+(r.start||'7:00 AM'),'Last check: '+(r.details?.lastCheck||'Has not been checked'),'Sample has finished.','Sample has finished and has results.'];
+    tile.lastChild.textContent=lines.join('\n');area.append(tile);
+   }
+   card.append(head,area);cards.append(card);
+  });
+  paintNotes(list,when);
+ }
+ container.addEventListener('recordchange',function refresh(){if(cardsHost.isConnected)render();else container.removeEventListener('recordchange',refresh);});
+ const cardsHost=container.querySelector('.panelBd');
  const weather=container.querySelector('.svGrid section:last-child .panel:last-child');
  const weatherButton=document.createElement('button');weatherButton.className='openS';weatherButton.textContent='Add condition';weather.append(weatherButton);
  const paintWeather=()=>{weather.querySelector('p').textContent=(weatherEntries.get(noteKey())||[]).join(' · ')||'No weather conditions added';};
@@ -447,7 +587,10 @@ function projectWorkspace(container,tab){
   body.append(form);dialog.showModal();
   form.onsubmit=e=>{e.preventDefault();if(portal.locked(data))return;const fields=[...new FormData(form)].filter(([,v])=>v);const entry=fields.map(([k,v])=>['°F','%RH','MPH','inHg'].includes(k)?v+' '+k:v).join(', ');weatherEntries.set(noteKey(),[...(weatherEntries.get(noteKey())||[]),entry]);portal.saveSurvey();paintWeather();dialog.close();};
  };
- const dateInput=document.createElement('input');dateInput.type='date';dateInput.value=data.day;dateInput.setAttribute('aria-label','Choose survey date');day.after(dateInput);
+ const dateInput=document.createElement('input');dateInput.type='date';dateInput.value=data.day;dateInput.setAttribute('aria-label','Choose survey date');const picker=document.createElement('label');picker.className='calendarPick';picker.innerHTML=icon('calendar');picker.append(dateInput);day.after(picker);
+ for(const delta of [-1,1]){
+  const b=uiButton(delta<0?'Previous day':'Next day',()=>{const d=new Date(data.day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+delta);changeDate(d.toISOString().slice(0,10));},'dayArrow');b.textContent=delta<0?'‹':'›';picker.parentElement.append(b);
+ }
  function changeDate(iso){
   if(!iso)return;
   portal.setDay(data,iso);const short=portal.shortDate(iso);
@@ -887,6 +1030,7 @@ const sssPlan = [
  }
  function removeDeletedSamples(){for(let i=records.length-1;i>=0;i--)if(!projectList.has(records[i].project))records.splice(i,1);}
  removeDeletedSamples();
+ for(const r of records){const saved=projectList.get(r.project)?.recordChanges?.[r.originalId];if(saved)Object.assign(r,saved);}
  function lockNotice(host,p){
   host.querySelector('.portalLockNotice')?.remove();
   if(locked(p)){const n=el('p','Project locked for '+p.day+'. Records for this date are read-only.','portalLockNotice');n.setAttribute('role','status');host.prepend(n);}
@@ -1087,3 +1231,9 @@ const sssPlan = [
  }
  return {recipient,saveSurvey:save,name:key=>projectList.get(key)?.name||key,project:key=>projectList.get(key),directory,contact,address,clientName,locked,lockNotice,setDay,shortDate,isoDate,drawing,overview,decorate,badge,saveGroups:save};
 })();
+
+function openSurveyLink(){
+ if(location.hash==='#survey-dashboard' && portal.project('SSS Inc.'))expandProjectSurvey('SSS Inc.');
+}
+window.addEventListener('hashchange',openSurveyLink);
+openSurveyLink();
