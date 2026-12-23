@@ -31,8 +31,30 @@ document.querySelectorAll('[data-hazard]').forEach(button => {
   });
 });
 
+/* Inside the page, a pop-up stays within the sandbox frame and dims only that frame. */
+function keepInFrame(dialog) {
+  const shell = document.querySelector('#sandbox .shell');
+  if (document.getElementById('sandboxModal').open || !shell) return;
+  const top = shell.getBoundingClientRect();
+  if (top.top < 0 || top.bottom > innerHeight) shell.scrollIntoView({block:'center', behavior:'instant'});
+  dialog.classList.add('inFrame'); shell.classList.add('dimmed');
+  const place = () => {
+    const r = shell.getBoundingClientRect();
+    dialog.style.maxHeight = r.height-32+'px'; dialog.style.maxWidth = r.width-32+'px';
+    dialog.style.left = r.left+scrollX+(r.width-dialog.offsetWidth)/2+'px';
+    dialog.style.top = r.top+scrollY+Math.max(16,(r.height-dialog.offsetHeight)/2)+'px';
+  };
+  place();
+  const watch = new ResizeObserver(place); watch.observe(dialog); watch.observe(shell);
+  dialog.addEventListener('close', () => {
+    watch.disconnect();
+    if (!document.querySelector('#sandbox dialog.inFrame[open]')) shell.classList.remove('dimmed');
+  }, {once:true});
+}
 function tourDialog(title) {
   const dialog = document.createElement('dialog');
+  const show = dialog.showModal.bind(dialog);
+  dialog.showModal = () => {show(); keepInFrame(dialog);};
   dialog.className = 'sampleWindow';
   dialog.setAttribute('aria-label', title);
   const header = document.createElement('div');
@@ -342,7 +364,7 @@ function renderProjectDownloads(container){
 function expandProjectSurvey(projName){
  const project=portal.project(projName);
  if(!project)return;
- if(!document.getElementById('sandboxModal').open){openSandbox();enterExplore();showTab('projects');}
+ if(document.getElementById('explore').style.display!=='flex'){openSandbox();enterExplore();showTab('projects');}
  const main=document.getElementById('exMain');
  WS.setBack(null);main.classList.remove('dashboardView');
  main.innerHTML=`<button type="button" class="questionLink" onclick="showTab('projects')">← Projects</button>`+svHTML('ex');
@@ -454,6 +476,7 @@ function projectWorkspace(container,tab){
  };
  function paintNotes(list,when){
   const feed=container.querySelector('.dlFeed');feed.replaceChildren();const notes=seededNotes(list);
+  if(!notes.length){const p=document.createElement('p');p.className='wsNone';p.textContent='Nothing here, write something to start the log…';feed.append(p);}
   notes.forEach(([time,initial,name,text,asset],index)=>{
    const row=document.createElement('article');row.className='dlMsg logEntry';
    const meta=document.createElement('header');meta.innerHTML='<i></i><span></span><time></time>';

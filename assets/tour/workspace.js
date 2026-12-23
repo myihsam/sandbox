@@ -289,8 +289,8 @@ function dashboard(){
   const clients=[...new Set(base.map(r=>r.client))].sort();state.only=state.only.filter(c=>clients.includes(c));
   const hits=base.filter(r=>(!state.only.length||state.only.includes(r.client))&&(!state.types.length||state.types.includes(typeOf(r.shift))));
   const flip=(key,v)=>on=>{state[key]=on?[...state[key],v]:state[key].filter(x=>x!==v);detail();};
-  clientList.replaceChildren(h('h4',{text:'Clients'}),...(clients.length?clients.map(c=>tick(c,state.only.includes(c),flip('only',c))):[h('p',{text:'Select a sample to filter on clients'})]),
-   h('h4',{text:'Sample types'}),...TYPES.map(t=>tick(t,state.types.includes(t),flip('types',t))));
+  clientList.replaceChildren(...[h('h4',{text:'Clients'}),...(clients.length?clients.map(c=>tick(c,state.only.includes(c),flip('only',c))):[h('p',{text:'Select a sample to filter on clients'})]),
+   h('h4',{text:'Sample types'}),...TYPES.map(t=>tick(t,state.types.includes(t),flip('types',t))),state.hazard==='Noise Dose'&&h('p',{class:'wsAcgih'},h('b',{text:'Note : '}),'Categorization based on ACGIH Results')].filter(Boolean));
   if(!state.hazard)donut.replaceChildren(h('p',{text:'Select a Hazard to see the results'}));
   else{
    const count=BAND.map((_,i)=>hits.filter(r=>r.category===i).length),R=118,C=2*Math.PI*R,total=hits.length,used=count.filter(Boolean).length;let off=0,arcs='';
@@ -298,8 +298,8 @@ function dashboard(){
    donut.innerHTML='<svg viewBox="0 0 300 300" aria-label="Results by OEL category"><g transform="rotate(-90 150 150)">'+arcs+'</g><text x="150" y="156" text-anchor="middle">Total results: '+total+'</text></svg>';
    donut.querySelectorAll('circle').forEach(c=>{c.onclick=()=>samplesWindow(hits.filter(r=>r.category===Number(c.dataset.band)));c.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();c.onclick();}};});
   }
-  const recent=hits.slice().sort((a,b)=>portal.isoDate(b.date).localeCompare(portal.isoDate(a.date))).slice(0,12);
-  results.replaceChildren(h('h3',{text:'Recent '+(state.hazard||'sample')+' results'}),...(recent.length?recent.map(r=>h('button',{type:'button',class:'wsResultRow',onclick:()=>visit(r)},h('b',{},h('i',{style:'background:'+CAT[r.category][1]}),r.id),h('span',{text:r.result}),h('small',{text:r.client+' · '+r.subject+' · '+longDate(portal.isoDate(r.date))}))):[h('p',{text:state.hazard?'No '+state.hazard+' samples in this date range. Widen the dates or choose another hazard.':'Choose a hazard to list its latest results.'})]));
+  const byProject=[...new Set(hits.map(r=>r.project))].map(id=>[id,hits.filter(r=>r.project===id).length]).sort((a,b)=>b[1]-a[1]);
+  results.replaceChildren(h('h3',{text:'Project Overview'}),table({cols:['Results','Project'],label:'Project Overview',empty:'No items found yet.',rows:byProject.map(([id,n])=>({cells:[String(n),portal.name(id)],open:()=>expandProjectSurvey(id)}))}));
  }
  host.replaceChildren(h('div',{class:'wsList wsDash'},
   h('section',{class:'wsCard'},h('div',{class:'wsChartHead'},h('h3',{text:'Total # of samples collected by % of OEL category'}),iconBtn('Open full screen','expand',enlarge)),
@@ -575,7 +575,7 @@ function resultForm(r,done){
  const k=d.result||{},vol=((d.flow0+(d.flow1??d.flow0))/2*(d.duration||0)),less=(label,v,disabled)=>pick({label,value:v||'',options:['','<'],disabled}),over=tick('Overloaded',k.over),unit=k.unit||spec[3],u2=pick({label:'Unit',value:unit,options:UNITS,disabled:true}),u3=pick({label:'Unit',value:unit,options:UNITS,disabled:true}),u4=pick({label:'Unit',value:unit,options:UNITS,onchange:v=>{u3.set(v);}});
  const f={less:less('Is less than for sample result',k.less),value:input({label:'Sample result',type:'number',value:k.value??''}),unit:pick({label:'Unit',value:unit,options:UNITS,onchange:v=>{u2.set(v);u3.set(v);u4.set(v);}}),lessTwa:less('Is less than for TWA',k.lessTwa),twa:input({label:'TWA result',type:'number',value:k.twa??''}),method:input({label:'Analytical method',value:k.method||spec[4],required:true}),volume:input({label:'Volume (liters)',type:'number',value:(Number(k.volume)||vol).toFixed(3),required:true}),time:input({label:'Total time (minutes)',type:'number',value:k.time||d.duration||''}),al:input({label:'Action level',type:'number',value:k.al??spec[2]??''}),oel:input({label:'Occupational Exposure Limit (OEL)',type:'number',value:k.oel??spec[1],required:true}),massLess:less('Is less than',k.massLess),mass:input({label:'Total mass',type:'number',value:k.mass??''}),massUnit:pick({label:'Total mass unit',value:k.massUnit||'ug',options:MASS})};
  const save=btn('Add result',()=>{const v=Object.fromEntries(Object.entries(f).map(([x,c])=>[x,c.read()]));if(v.value==='')return toast('Enter a sample result.');d.result={...v,over:over.read()};const share=Number(v.oel)>0?Number(v.twa===''?v.value:v.twa)/Number(v.oel)*100:null;r.result=v.less+v.value+' '+v.unit+(share===null?'':' ('+(share<1?'<1':Math.round(share))+'% of OEL)');finish();});
- body.append(h('div',{class:'wsRowHead'},h('div',{},h('h2',{class:'plain',text:r.hazard}),h('p',{},h('b',{text:'OEL Source : '}),(portal.project(r.project)?.chemical||'OSHA')+' - PEL TWA')),over),h('div',{class:'wsTriple'},f.less,f.value,f.unit,f.lessTwa,f.twa,u2),f.method,f.volume,f.time,row(f.al,u3),row(f.oel,u4),h('div',{class:'wsTriple'},f.massLess,f.mass,f.massUnit),right(save));
+ body.append(h('div',{class:'wsRowHead'},h('div',{},h('h2',{class:'plain',text:r.hazard}),h('p',{},h('b',{text:'OEL Source : '}),(()=>{const a=own.oel.find(x=>x.name===(portal.project(r.project)?.chemical||'OSHA'))||own.oel.find(x=>x.name==='OSHA');return a.name+' - '+a.titles[Math.max(0,a.kinds.indexOf({'Short Term':'Short term',Excursion:'Excursion','Grab sample':'Grab sample'}[typeOf(r.shift)]||'Full shift'))];})())),over),h('div',{class:'wsTriple'},f.less,f.value,f.unit,f.lessTwa,f.twa,u2),f.method,f.volume,f.time,row(f.al,u3),row(f.oel,u4),h('div',{class:'wsTriple'},f.massLess,f.mass,f.massUnit),right(save));
  gate(save,body,()=>[f.method,f.volume,f.oel]);
 }
 
@@ -780,7 +780,7 @@ function switchAccount(){
 function accountMenu(){
  const who=document.querySelector('#explore .who');if(!who)return;
  const id=uid(),menu=h('div',{class:'wsMenu wsAccountMenu',popover:'auto',id,role:'menu','aria-label':'Account'}),item=(label,fn)=>h('button',{type:'button',role:'menuitem',onclick:()=>{menu.hidePopover();fn();}},label);
- menu.append(item('Manage account',manageAccount),item('Switch account',switchAccount),h('hr'),item('Log out',()=>document.getElementById('closePreview')?.click()));
+ menu.append(item('Manage account',manageAccount),item('Switch account',switchAccount),h('hr'),item('Log out',()=>{if(document.getElementById('sandboxModal').open)return document.getElementById('closePreview').click();exitExplore();go(0);}));
  const trigger=h('button',{type:'button',class:'wsWho',popovertarget:id,'aria-haspopup':'menu','aria-label':'Account menu'});who.append(trigger,ico('down',20),menu);
  menu.addEventListener('toggle',e=>{if(e.newState!=='open')return;const r=who.getBoundingClientRect();Object.assign(menu.style,{left:r.left+12+'px',top:r.bottom-6+'px',width:r.width-24+'px'});menu.querySelector('button').focus();});
  menu.addEventListener('keydown',e=>{const list=[...menu.querySelectorAll('button')],i=list.indexOf(document.activeElement);if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();list[(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus();}});

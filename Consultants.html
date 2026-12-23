@@ -1449,11 +1449,11 @@ details[open] .sampleToggle:after{content:'Close sample −'}
   .brandProof { margin-top: 10px; gap: 4px 8px; font-size: .85rem; line-height: 1.4; }
 }
 </style>
-<link rel="stylesheet" href="assets/tour/tour.css?v=20261223d">
-<link rel="stylesheet" href="assets/tour/workspace.css?v=20261223d">
-<script defer src="assets/tour/demo-data.js?v=20261223d"></script>
-<script defer src="assets/tour/tour.js?v=20261223d"></script>
-<script defer src="assets/tour/workspace.js?v=20261223d"></script>
+<link rel="stylesheet" href="assets/tour/tour.css?v=20261223e">
+<link rel="stylesheet" href="assets/tour/workspace.css?v=20261223e">
+<script defer src="assets/tour/demo-data.js?v=20261223e"></script>
+<script defer src="assets/tour/tour.js?v=20261223e"></script>
+<script defer src="assets/tour/workspace.js?v=20261223e"></script>
 <link rel="stylesheet" href="/assets/card-light.css">
 <script defer src="/assets/card-light.js"></script>
 <link rel="stylesheet" href="assets/upgrade.css?v=20261223">
@@ -1630,7 +1630,7 @@ details[open] .sampleToggle:after{content:'Close sample −'}
         <section class="slide">
           <div class="eyebrow">Step 4 · Attach the sample</div>
           <h2>Follow a personal air sample</h2>
-          <p class="sub">A bench technician wipes steel parts at AAA Inc.. Follow the sample from the lapel to the laboratory.</p>
+          <p class="sub">A bench technician wipes steel parts at AAA Inc. Follow the sample from the lapel to the laboratory.</p>
           <form id="finishDemo" class="finishDemo">
 <div class="sampleBar">Finish sample #BR-062124-001</div>
 <div class="finishFields"><h3>Finish information</h3><div class="finishPair">
@@ -2438,6 +2438,7 @@ document.querySelector('.hdr').style.display='none';
 document.getElementById('progress').style.display='none';
 document.getElementById('explore').style.display='flex';
 showTab('dashboard');
+if(!document.getElementById('sandboxModal').open)document.querySelector('#sandbox .shell').scrollIntoView({block:'center',behavior:'instant'});
 const control=[...document.querySelectorAll('.workspacePicker,.platformMenu,#exNav button')].find(el=>el.getClientRects().length);
 if(control)control.focus({preventScroll:true});
 }
@@ -2543,7 +2544,7 @@ function openFinished(id){
 }
 function expandProjectSurvey(projName){
  const project=MOCK.projects.find(row=>row[0]===projName);
- if(!document.getElementById('sandboxModal').open){openSandbox();enterExplore();showTab('projects');}
+ if(document.getElementById('explore').style.display!=='flex'){openSandbox();enterExplore();showTab('projects');}
  const main=document.getElementById('exMain');
  main.innerHTML=`<button type="button" class="questionLink" onclick="showTab('projects')">← Projects</button>`+svHTML('ex');
  main.querySelector('.svTitle').textContent=project[0]+' · '+project[1];
