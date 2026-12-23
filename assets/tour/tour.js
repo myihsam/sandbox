@@ -103,13 +103,13 @@ timeDisplay.onclick = () => {
 
 const sssSamples = [
   {id:'#1-SG-Test', subject:'Mark S', hazard:'1,1,1,2-Tetrachloro-2,2-difluoroethane', result:'0.50000 ppm', details:{
-    equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Aircheck 52-','Sample media serial number: 1234'],
+    equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Media 52-','Sample media serial number: 1234'],
     cas:'76-11-9', start:'08:00 (08:00 am)', end:'20:00 (08:00 pm)', duration:720, twa:'TWA: N/A',
     flow:['Initial flowrate: 0.050 L/min','Final flowrate: 0.050 L/min','Average flowrate: 0.050 L/min','Volume (Liters): 36.000'],
     results:['Sample result: 0.50000 ppm','TWA result: 0.50000 ppm','Method: TBD','Volume: 36.000 L',
       'Total time: 720 (minutes)','Occupational Exposure Limits: 500.00000']}},
   {id:'#BerylliumSample1', subject:'Sam', hazard:'Beryllium', result:'0.00010 μg/m3', details:{
-    equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Aircheck 52-','Sample media serial number: 12341223'],
+    equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Media 52-','Sample media serial number: 12341223'],
     cas:'7440-41-7', start:'08:00 (08:00 am)', end:'16:00 (04:00 pm)', duration:480, twa:'TWA: N/A',
     flow:['Initial flowrate: 2.000 L/min','Final flowrate: 2.000 L/min','Average flowrate: 2.000 L/min','Volume (Liters): 960.000'],
     results:['Sample result: 0.00010 μg/m3','TWA result: 0.00010 μg/m3','Method: OSHA Method 1023','Volume: 960.000 L',
@@ -230,8 +230,8 @@ document.getElementById('finishDemo').onsubmit = event => {
   const final = Number(document.getElementById('finalFlow').value);
   const average = (0.05+final)/2;
   status.textContent = 'Sample finished · '+duration+' min · '+(duration*average).toFixed(3)+' L';
-  showRecord({id:'#BR-062124-001', type:'personal task sample', sampler:'Sam Garrison', instrument:'SKC Pocket Pump TOUCH',
-    equipment:['Serial: P-014','Calibrated using: SKC chek-mate FC-02','Sample media: charcoal tube · lot CT-2406'],
+  showRecord({id:'#BR-062124-001', type:'personal task sample', sampler:'Sam Garrison', instrument:'Pocket Pump',
+    equipment:['Serial: P-014','Calibrated using: Flow Calibrator FC-02','Sample media: charcoal tube · lot CT-2406'],
     hazard:'Toluene and o-xylene', status:'Finished', start:'8:00 AM', end:formatTime(endTime)+(overnight?' (+1 day)':''), duration,
     lastCheck:'Post-sample flow check at '+formatTime(endTime), twa:event.target.elements.twa.value,
     flow:['Initial: 0.050 L/min','Final: '+final.toFixed(3)+' L/min','Average: '+average.toFixed(3)+' L/min','Volume: '+(average*duration).toFixed(3)+' L'],
@@ -489,9 +489,7 @@ function projectWorkspace(container,tab){
    const info=data.subjectInfo?.[day.value+'|'+subject],label=data.subjectLabels?.[subject]||WS.subjectLabel(data,subject);
    if(project==='SSS Inc.'&&subject==='Sam'&&!info||info?.kind==='person'&&!info.ppe?.respirator?.length){head.classList.add('incomplete');const warning=document.createElement('b');warning.textContent='⚠　 Not all data is filled in.';head.append(warning);}
    head.append(uiButton('Download subject',async()=>{try{const {downloadTable}=await import('./report-export.js');await downloadTable(label,['Sample ID','Subject','Hazard','Sample type','Survey date','Result'],list.filter(r=>r.subject===subject).map(sampleRow));}catch{head.append(' Download unavailable.');}},'iconOnly','download'));
-   const title=uiButton(label+' →',()=>{const {dialog,body}=tourDialog(label);const heading=document.createElement('h2');heading.textContent=label;body.append(heading);
-    for(const r of list.filter(r=>r.subject===subject))body.append(uiButton(r.id,()=>{dialog.close();openFinished(r.id);},'openS'));dialog.showModal();},'subjectName');
-   const kind=WS.isArea(data,subject)?'area':'person',edit=uiButton('Edit subject',()=>WS.subjectForm(data,day.value,kind,subject,refreshDay),'iconOnly','edit');edit.disabled=portal.locked(data);head.append(title,edit);
+   const kind=WS.isArea(data,subject)?'area':'person',title=uiButton(label+' →',()=>WS.subjectView(data,day.value,kind,subject,()=>card.querySelector('[aria-label="Download subject"]').click()),'subjectName'),edit=uiButton('Edit subject',()=>WS.subjectForm(data,day.value,kind,subject,refreshDay),'iconOnly','edit');edit.disabled=portal.locked(data);head.append(title,edit);
    const area=document.createElement('div');area.className='ssBody';
    const add=uiButton('Add sample',()=>WS.sampleForm(null,undefined,{project,subject,kind,date:day.value}),'btn subjectAdd');add.disabled=portal.locked(data);area.append(add);
    for(const [id,hazard,shift] of drafts().get(subject)||[]){const tile=document.createElement('div');tile.className='sampleCard';tile.innerHTML='<b>'+esc(id)+'</b><div class="sampleLines">Sample type: '+esc(shift)+'<br>Hazards: '+esc(hazard)+'<br>Awaiting collection</div>';area.append(tile);}
@@ -544,7 +542,7 @@ const xyPlan = [
   "12",
   "person",
   "Transfer checks and loading rounds",
-  "Aircheck 52-",
+  "Media 52-",
   "full shift",
   "106-99-0",
   "1,3-Butadiene",
@@ -583,7 +581,7 @@ const xyPlan = [
   "8",
   "person",
   "Monitor the transfer station",
-  "Aircheck 52-",
+  "Media 52-",
   "full shift",
   "106-99-0",
   "1,3-Butadiene",
@@ -611,7 +609,7 @@ const sssPlan = [
   "12",
   "person",
   "12 hr",
-  "Aircheck 52-",
+  "Media 52-",
   "full shift",
   "106-99-0",
   "1,3-Butadiene",
@@ -624,7 +622,7 @@ const sssPlan = [
   "12",
   "person",
   "Routine Duties",
-  "Aircheck 52-",
+  "Media 52-",
   "full shift",
   "106-99-0",
   "1,3-Butadiene",
@@ -663,7 +661,7 @@ const sssPlan = [
   "8",
   "person",
   "Routine Duties",
-  "Aircheck 52-",
+  "Media 52-",
   "full shift",
   "7440-41-7",
   "Beryllium",
@@ -794,7 +792,10 @@ const sssPlan = [
    c.recent=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});
    if(old&&old.name!==c.name)records.forEach(r=>{if(projectList.get(r.project)?.client===c.id)r.client=c.name;});
    clients.set(c.id,c);save();clientPage(c.id);});
-  box.append(WS.card(null,name),where,who,coc,WS.right(submit));WS.gate(submit,box,()=>needed);
+  const remove=old&&WS.btn('Delete client',()=>{
+   if([...projectList.values()].some(p=>p.client===id))return WS.toast('Delete or move this client’s projects first.');
+   WS.confirmBox('Are you sure you want to delete the selected entry?',()=>{clients.delete(id);save();showTab('clients');});},'danger');
+  box.append(WS.card(null,name),where,who,coc,WS.h('div',{class:'wsFoot'},remove||WS.h('span'),submit));WS.gate(submit,box,()=>needed);
  }
  const agencies=['OSHA','NIOSH','ACGIH','ACGIH Calculated','DFG','EPA','MSHA','OARS','TNOSHA'];
  const noiseFlags=['Scale Regulatory OEL (For OSHA PEL)','Scale Regulatory Action Level (For OSHA HCP)','Scale non-Regulatory OEL (For ACGIH/NIOSH)'];
@@ -859,7 +860,7 @@ const sssPlan = [
     p.recent=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});
     projectList.set(p.id,p);save();expandProjectSurvey(p.id);switchSubTab('ex','project_dash');
    });
-   const remove=original&&WS.btn('Delete project',()=>WS.confirmBox('Delete '+original.name+' and its records from this demo?',()=>{projectList.delete(id);removeDeletedSamples();save();exit();}),'danger');
+   const remove=original&&WS.btn('Delete project',()=>WS.confirmBox('Are you sure you want to delete the selected entry?',()=>{projectList.delete(id);removeDeletedSamples();save();exit();}),'danger');
    if(remove&&original.locks.length){remove.disabled=true;remove.title='This project contains locked dates.';}
    box.append(WS.right(prev,next),h('div',{class:'wsFoot'},remove||h('span'),commit));
    WS.gate(commit,box,()=>[{ok:()=>!!p.name.trim()&&!!p.job.trim()&&clients.has(p.client)}]);
@@ -887,8 +888,9 @@ const sssPlan = [
   host.replaceChildren();const title=el('h2','Drawing of the work area'),frame=el('div',undefined,'portalDrawing');
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
   svg.setAttribute('viewBox','0 0 1120 514');svg.setAttribute('aria-label','Work area drawing');svg.setAttribute('role','img');frame.append(svg);
-  let editing=false,strokes=copy(p.strokes),base=p.baseDrawing,active=null,history=[];
-  const tools=bar(),heading=bar(title,tools);host.append(heading,frame);
+  let editing=false,strokes=copy(p.strokes),base=p.baseDrawing,active=null;
+  const edit=WS.btn('Edit Drawing',()=>{editing=true;menu();},'','edit'),clear=WS.btn('Clear Drawing',()=>{base=false;strokes=[];paint();},'','close'),keep=WS.btn('Save drawing',()=>{p.strokes=strokes;p.baseDrawing=base;save();drawing(host,p);});
+  const top=WS.right(clear),foot=WS.right(keep);frame.prepend(top);host.append(bar(title,edit),frame,foot);
   function paint(){
    svg.replaceChildren();
    if(base){const img=document.createElementNS(ns,'image');img.setAttribute('href','assets/tour/work-area.webp');img.setAttribute('width','1120');img.setAttribute('height','514');svg.append(img);}
@@ -897,14 +899,10 @@ const sssPlan = [
    }
   }
   function menu(){
-   tools.replaceChildren();frame.classList.toggle('editing',editing);
-   if(!editing){tools.append(button('Edit drawing',()=>{editing=true;menu();}));return;}
-   tools.append(button('Undo',()=>{const prev=history.pop();if(prev){base=prev.base;strokes=prev.strokes;paint();}menu();}),button('Clear drawing',()=>{remember();base=false;strokes=[];paint();menu();}),button('Cancel',()=>drawing(host,p)),button('Save drawing',()=>{p.strokes=strokes;p.baseDrawing=base;save();drawing(host,p);}));
-   tools.firstChild.disabled=!history.length;
+   frame.classList.toggle('editing',editing);top.hidden=foot.hidden=!editing;frame.title=editing?'':'Click the edit button to edit the drawing';
   }
-  const remember=()=>history.push({base,strokes:copy(strokes)});
   function point(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const v=pt.matrixTransform(svg.getScreenCTM().inverse());return Math.round(v.x)+','+Math.round(v.y);}
-  svg.onpointerdown=e=>{if(!editing||active!==null)return;active=e.pointerId;svg.setPointerCapture(active);remember();const pos=point(e);strokes.push([pos,pos]);paint();menu();};
+  svg.onpointerdown=e=>{if(!editing||active!==null)return;active=e.pointerId;svg.setPointerCapture(active);const pos=point(e);strokes.push([pos,pos]);paint();};
   svg.onpointermove=e=>{if(active===e.pointerId){strokes.at(-1).push(point(e));paint();}};
   svg.onlostpointercapture=svg.onpointerup=svg.onpointercancel=()=>{active=null;};
   menu();paint();

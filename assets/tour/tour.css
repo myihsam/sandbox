@@ -183,8 +183,8 @@
 #sandbox .portalTable{overflow:auto}
 #sandbox .portalLockNotice{padding:12px 16px;background:#f6edcf;color:#564010}
 #sandbox .portalDrawing{background:white;padding:16px;box-shadow:0 1px 4px #2223;margin-top:24px}
-#sandbox .portalDrawing svg{display:block;width:100%;height:auto;min-height:100px}
-#sandbox .portalDrawing.editing svg{cursor:crosshair;touch-action:none}
+#sandbox .portalDrawing>svg{display:block;width:100%;height:auto;min-height:100px}
+#sandbox .portalDrawing.editing>svg{cursor:crosshair;touch-action:none}
 #sandbox .portalDialog{padding:clamp(14px,3vw,38px);background:white}
 #sandbox .portalDialog .portalCard{box-shadow:none;padding:10px 0}
 #sandbox .planWindow{width:min(900px,96vw)}
