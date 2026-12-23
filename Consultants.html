@@ -379,15 +379,8 @@ fieldset{border:none;padding:0;margin:0;min-width:0}
 /* ============================================================
    REVAMP FX — particulates, vent, waves, scroll reveals
 ============================================================ */
-#fxParticles{position:absolute;left:-50%;top:50%;width:200%;height:auto;aspect-ratio:1;z-index:0;pointer-events:none;background:transparent;
-  transform:translateY(-50%);contain:strict}
-#ventWrap{position:fixed;top:36px;right:30px;width:min(230px,26vw);z-index:1;opacity:.55;pointer-events:none;filter:drop-shadow(0 16px 32px rgba(59,55,74,.20));animation:ventFloat 7s ease-in-out infinite}
-@keyframes ventFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
-#ventFan{transform-box:fill-box;transform-origin:center;animation:ventSpin 5.5s linear infinite}
-@keyframes ventSpin{to{transform:rotate(360deg)}}
 body>section,body>footer{position:relative;z-index:2}
 body>header.lpHeader{z-index:50}
-@media(max-width:700px){#ventWrap{display:none}}
 
 /* Premium off-white backdrop behind the hero sandbox */
 #sandbox{background:transparent;
@@ -569,18 +562,11 @@ img:not(#sandbox *):hover{transform:scale(1.05)}
 @media(max-width:700px){.sciScene{height:560vh}.sciInstr{min-width:200px}.sciReading{font-size:1.875rem}}
 @media(prefers-reduced-motion:reduce){.sciScene{height:180vh}.sciSticky{top:0}}
 
-/* ---- Particle-letter CTA (“Ready for a 15 minute demo?”) ---- */
+/* ---- Closing Demo CTA ---- */
 .ctaParticles{position:relative;width:100%;background:#fff;padding:72px 0 84px;overflow:hidden;text-align:center;border-top:1px solid var(--line)}
 .ctaParticles .ctaEyebrow{color:var(--teal-deep);font-size:1rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
-.ctaCanvasWrap{position:relative;width:100%;height:clamp(200px,30vw,360px)}
-.ctaBigHead{font-size:clamp(30px,5vw,54px);font-weight:600;color:var(--slate);line-height:1.1;letter-spacing:-.01em;max-width:16ch;margin:6px auto 4px;text-wrap:balance}
-.ctaCanvasWrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ctaParticles .ctaSub{color:var(--ink-soft);font-size:clamp(14px,1.6vw,17px);font-weight:300;margin:6px auto 22px;max-width:52ch}
 .ctaParticles .ctaBtnRow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
-.ctaBtnBig{display:inline-block;background:var(--slate);color:#fff;font-weight:600;font-size:1.0625rem;padding:16px 34px;border-radius:10px;text-decoration:none;box-shadow:0 10px 30px rgba(78,73,95,.24)}
-.ctaBtnBig:hover{background:var(--slate-deep);color:#fff}
-.ctaBtnBig.tealed{background:var(--teal);}
-.ctaBtnBig.tealed:hover{background:var(--teal-deep)}
 
 /* ---- Reusable frosted glass box (myIH teal) ---- */
 .glassBox{background:linear-gradient(158deg, rgba(144,180,179,.92), rgba(160,192,191,.84));
@@ -769,7 +755,7 @@ main{overflow:clip}button,input,select,textarea{font-family:inherit}
 .brandProduct{position:relative;background:#fff;border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.25);overflow:hidden;transform:perspective(1600px) rotateY(-4deg);min-width:0}
 .brandProductTop{background:#5c8d8c;display:flex;gap:9px;align-items:center;padding:15px 16px;font-size:1rem;font-weight:600;letter-spacing:.08em;color:#fff}
 .liveDot{width:6px;height:6px;background:#d6f2d3;border-radius:50%}.brandProductTag{margin-left:auto;font-size:1rem;opacity:.75}
-.brandProductImage{aspect-ratio:1.36;overflow:hidden}.brandProductImage img{display:block;width:100%;height:auto;pointer-events:none}
+.brandProductImage{aspect-ratio:100/71;overflow:hidden}.brandProductImage img{display:block;width:100%;height:auto;pointer-events:none}
 .brandProductFoot{padding:16px;display:flex;gap:18px;font-size:1rem;color:#6b6a75;align-items:center;background:#fbfcfd}.brandProductFoot b{color:var(--teal-text);font-size:1rem;margin-right:4px}.brandRecord{margin-left:auto;font-size:1rem}
 .brandWorkflow{border-top:1px solid rgba(255,255,255,.12);padding:24px;display:flex;justify-content:center;align-items:center;gap:32px;background:rgba(0,0,0,.08);font-size:1rem;letter-spacing:.14em;color:#d1dedf}.brandWorkflow i{color:#75a3a3;font-style:normal}
 #ventWrap{z-index:3;opacity:.26;top:96px;width:104px;right:18px}#fxParticles{z-index:3}
@@ -1409,7 +1395,7 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 .productQAGroup > summary:hover { background: #eff5f4; }
 .productQA .productQAGroup > .productQAItem { margin: 0 12px 8px; }
 </style>
-<meta property="og:image" content="https://www.getmyih.com/assets/survey-dashboard-4dcff.webp">
+<meta property="og:image" content="https://www.getmyih.com/assets/survey-dashboard-2026-1080.webp">
 <link rel="stylesheet" href="assets/reading.css">
 <style>
 .sciHeadBox .sciKicker,.recordDestinations summary small{color:#365e5d}
@@ -1467,56 +1453,15 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 <script defer src="assets/tour/tour.js"></script>
 <link rel="stylesheet" href="/assets/card-light.css">
 <script defer src="/assets/card-light.js"></script>
+<link rel="stylesheet" href="assets/upgrade.css?v=20261223">
+<script defer src="assets/upgrade.js?v=20261223"></script>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to main content</a>
 
-<!-- ================= AMBIENT FX: PARTICULATES + INDUSTRIAL VENT ================= -->
-<div id="ventWrap" aria-hidden="true">
-<canvas id="fxParticles" width="1" height="1" aria-hidden="true"></canvas>
-<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="vMetal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F0F4F5"/><stop offset=".45" stop-color="#C9D2D5"/>
-      <stop offset=".75" stop-color="#A2AEB3"/><stop offset="1" stop-color="#7F8C92"/>
-    </linearGradient>
-    <radialGradient id="vDeep" cx=".5" cy=".45" r=".68">
-      <stop offset="0" stop-color="#3B4650"/><stop offset=".7" stop-color="#242C34"/><stop offset="1" stop-color="#151B21"/>
-    </radialGradient>
-    <linearGradient id="vBlade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#E2E9EC"/><stop offset="1" stop-color="#96A4AB"/>
-    </linearGradient>
-    <clipPath id="vClip"><circle cx="120" cy="120" r="70"/></clipPath>
-  </defs>
-  <rect x="116" y="-12" width="50" height="56" rx="12" fill="url(#vMetal)" stroke="#6E7A80" stroke-width="1.5"/>
-  <rect x="24" y="24" width="192" height="192" rx="34" fill="url(#vMetal)" stroke="#6E7A80" stroke-width="2"/>
-  <rect x="40" y="40" width="160" height="160" rx="26" fill="#B9C3C7"/>
-  <circle cx="120" cy="120" r="72" fill="url(#vDeep)"/>
-  <g id="ventFan">
-    <g fill="url(#vBlade)" stroke="#69757B" stroke-width="1">
-      <path d="M120 120 Q112 76 132 56 Q160 68 154 100 Q142 114 120 120Z"/>
-      <path d="M120 120 Q112 76 132 56 Q160 68 154 100 Q142 114 120 120Z" transform="rotate(60 120 120)"/>
-      <path d="M120 120 Q112 76 132 56 Q160 68 154 100 Q142 114 120 120Z" transform="rotate(120 120 120)"/>
-      <path d="M120 120 Q112 76 132 56 Q160 68 154 100 Q142 114 120 120Z" transform="rotate(180 120 120)"/>
-      <path d="M120 120 Q112 76 132 56 Q160 68 154 100 Q142 114 120 120Z" transform="rotate(240 120 120)"/>
-      <path d="M120 120 Q112 76 132 56 Q160 68 154 100 Q142 114 120 120Z" transform="rotate(300 120 120)"/>
-    </g>
-  </g>
-  <g clip-path="url(#vClip)" stroke="#CBD4D8" stroke-width="4" opacity=".5">
-    <line x1="46" y1="88" x2="194" y2="88"/><line x1="46" y1="120" x2="194" y2="120"/><line x1="46" y1="152" x2="194" y2="152"/>
-  </g>
-  <circle cx="120" cy="120" r="70" fill="none" stroke="#59636A" stroke-width="4"/>
-  <circle cx="120" cy="120" r="16" fill="url(#vMetal)" stroke="#5C666C" stroke-width="2"/>
-  <circle cx="120" cy="120" r="5" fill="#59636A"/>
-  <g fill="#77848A" stroke="#5C666C" stroke-width="1">
-    <circle cx="42" cy="42" r="5"/><circle cx="198" cy="42" r="5"/><circle cx="42" cy="198" r="5"/><circle cx="198" cy="198" r="5"/>
-  </g>
-</svg>
-</div>
-
-
 <!-- ================= STICKY TOP BAR ================= -->
 <header class="lpHeader">
+  <div id="bar" aria-hidden="true"><i></i></div>
   <div class="lpHeaderInner">
     <div class="lpMenuWrap">
       <button class="lpMenuBtn" id="lpMenuBtn" aria-label="Menu" type="button" aria-expanded="false" aria-controls="lpMenu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mtxt">Menu</span></button>
@@ -1531,31 +1476,56 @@ details[open] .sampleToggle:after{content:'Close sample −'}
       </nav>
     </div>
     <a class="brandHome" href="/" aria-label="myIH home"><img src="assets/myih-wordmark-595a5.webp" width="480" height="242" decoding="async" alt="myIH"></a>
-    <a class="btn" href="https://koalendar.com/e/meet-with-sam-garrison-6" rel="noopener">BOOK A DEMO</a>
+    <a class="btn k05-btn dark-solid" href="https://koalendar.com/e/meet-with-sam-garrison-6" rel="noopener">BOOK A DEMO</a>
   </div>
 </header>
 
 <!-- ================= HERO SANDBOX (primary focal point) ================= -->
 <main id="mainContent" tabindex="-1">
 <section class="brandHero" aria-labelledby="brandHeadline">
+  <div class="k39" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="brandHeroInner">
     <div class="brandHeroCopy">
       <div class="brandEyebrow"><span></span> BUILT FOR INDUSTRIAL HYGIENE TEAMS AND DEPARTMENTS</div>
       <h1 id="brandHeadline">Your field notes.<br><em>All together.</em></h1>
       <p class="brandIntro">myIH digitizes field notes and standardizes the sampling workflow, from planning to lab results.</p>
       
-      <div class="brandActions"><button class="btn brandPrimary" type="button" onclick="openSandbox()">PREVIEW <span aria-hidden="true">↗</span></button><a class="brandTextLink" href="https://koalendar.com/e/meet-with-sam-garrison-6">BOOK A DEMO <span aria-hidden="true">→</span></a></div>
+      <div class="brandActions"><button class="k05-btn p" type="button" onclick="openSandbox()">PREVIEW <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button><a class="k05-btn g" href="https://koalendar.com/e/meet-with-sam-garrison-6" rel="noopener">BOOK A DEMO <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
       
       <div class="brandProof">No sign-up to preview <span aria-hidden="true">/</span> Built for field and office</div>
     </div>
-    <div class="brandProduct">
-      <div class="brandProductTop"><span class="liveDot"></span> THE FIELD DAY, CONNECTED <span class="brandProductTag">myIH / SURVEY</span></div>
-      <div class="brandProductImage"><img src="assets/survey-dashboard-4dcff.webp" width="1080" height="1080" decoding="async" srcset="assets/survey-dashboard-4dcff-640.webp 640w, assets/survey-dashboard-4dcff.webp 1080w, assets/survey-dashboard-daily-log-1920.webp 1920w" sizes="(max-width:1050px) 94vw, 55vw" fetchpriority="high" alt="myIH Survey Dashboard showing Samples and Subjects beside the tagged Daily Log"></div>
-      <div class="brandProductFoot"><span><b>@</b> People</span><span><b>#</b> Samples</span><span><b>$</b> Pump checks</span><span class="brandRecord">One connected record</span></div>
+    <div class="heroMediaWrap">
+      <div class="k02">
+        <div class="brandProduct f" tabindex="0">
+          <div class="brandProductTop"><span class="liveDot"></span> THE FIELD DAY, CONNECTED <span class="brandProductTag">myIH / SURVEY</span></div>
+          <div class="brandProductImage"><img src="assets/survey-dashboard-2026-1080.webp" width="1080" height="1080" decoding="async" srcset="assets/survey-dashboard-2026-640.webp 640w, assets/survey-dashboard-2026-1080.webp 1080w, assets/survey-dashboard-2026-1920.webp 1920w" sizes="(max-width:1050px) 94vw, 55vw" fetchpriority="high" alt="myIH Survey Dashboard showing Samples and Subjects beside the tagged Daily Log"></div>
+          <div class="brandProductFoot"><span><b>@</b> People</span><span><b>#</b> Samples</span><span><b>$</b> Pump checks</span><span class="brandRecord">One connected record</span></div>
+        </div>
+      </div>
+      <div class="heroPumpWrap" tabindex="0">
+        <div class="k09">
+          <div class="r3">
+            <img src="assets/kit/pump.webp" width="1000" height="1120" decoding="async" alt="Personal air sampling pump reading 2.00 liters per minute, with hose and filter cassette (demo data)">
+            <canvas aria-hidden="true"></canvas>
+            <b aria-hidden="true"></b>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="brandWorkflow"><span>DOCUMENT THE SAMPLE</span><i aria-hidden="true">→</i><span>CAPTURE THE FIELD DAY</span><i aria-hidden="true">→</i><span>REVIEW RESULTS AGAINST OELs</span><i aria-hidden="true">→</i><span>EXPORT WITH CONTEXT</span></div>
+  <div class="brandWorkflow">
+    <div class="k36" role="list" aria-label="Sampling workflow steps">
+      <div class="wf-step" role="listitem" tabindex="0" style="--i:0"><span class="r3"><img src="assets/kit/ic_clip.webp" width="412" height="412" decoding="async" alt=""></span>Document the sample</div>
+      <div class="wf-step" role="listitem" tabindex="0" style="--i:1"><span class="r3"><img src="assets/kit/ic_cal.webp" width="414" height="414" decoding="async" alt=""></span>Capture the field day</div>
+      <div class="wf-step" role="listitem" tabindex="0" style="--i:2"><span class="r3"><img src="assets/kit/ic_chart.webp" width="382" height="382" decoding="async" alt=""></span>Review results against OELs</div>
+      <div class="wf-step" role="listitem" tabindex="0" style="--i:3"><span class="r3"><img src="assets/kit/ic_xls.webp" width="373" height="373" decoding="async" alt=""></span>Export with context</div>
+    </div>
+  </div>
 </section>
+
+<div class="pageBreak break-airflow" aria-hidden="true">
+  <div class="k27"><canvas aria-hidden="true"></canvas></div>
+</div>
 
 <section id="sandbox" aria-labelledby="sandboxTitle">
   <h2 id="sandboxTitle" class="visually-hidden">OEL Dashboard sandbox</h2>
@@ -1573,7 +1543,7 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 <div class="tourStart"><div class="entryChoices"><button class="btn" type="button" onclick="if(phoneTour.matches)openSandbox();go(1)">Take the Guided Tour</button><button class="btn" type="button" onclick="if(phoneTour.matches)openSandbox();enterExplore()">Enter the Software <span aria-hidden="true">→</span></button></div></div>
 <div class="referenceDashboard" aria-label="OEL Dashboard — illustrative sample data">
 <div class="referenceTop"><button type="button" aria-label="Toggle dashboard navigation" aria-expanded="true" onclick="var d=this.closest('.referenceDashboard');d.classList.toggle('navCollapsed');this.setAttribute('aria-expanded',!d.classList.contains('navCollapsed'))">☰</button></div>
-<div class="referenceLayout"><aside class="referenceSide"><div class="referenceUser"><span aria-hidden="true">●</span><div><b>Jordan Smith</b><small>XYZ Consulting</small></div><span aria-hidden="true">⌄</span></div><nav aria-label="Dashboard preview"><button type="button" class="selected" onclick="enterExplore();showTab('dashboard')"><span aria-hidden="true">▦</span>Dashboard</button><button type="button" class="" onclick="enterExplore();showTab('clients')"><span aria-hidden="true">♟</span>Client</button><button type="button" class="" onclick="enterExplore();showTab('projects')"><span aria-hidden="true">▣</span>Projects</button><button type="button" class="" onclick="enterExplore();showTab('samples')"><span aria-hidden="true">⚗</span>Samples</button><button type="button" class="" onclick="enterExplore();showTab('media')"><span aria-hidden="true">♧</span>Sample Media</button><button type="button" class="" onclick="enterExplore();showTab('instruments')"><span aria-hidden="true">⚒</span>Instruments</button><button type="button" class="" onclick="enterExplore();showTab('calibration')"><span aria-hidden="true">☷</span>Calibration</button><button type="button" class="" onclick="enterExplore();showTab('questions')"><span aria-hidden="true">▤</span>Question groups</button><button type="button" onclick="go(5)"><span aria-hidden="true">▥</span>OEL Table</button></nav></aside>
+<div class="referenceLayout"><aside class="referenceSide"><div class="referenceUser"><svg class="k24-avatar" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><circle cx="128" cy="128" r="96" opacity="0.2"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><div><b>Jordan Smith</b><small>XYZ Consulting · Demo</small></div></div><nav aria-label="Dashboard preview"><button type="button" class="selected" onclick="enterExplore();showTab('dashboard')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" opacity="0.2"/><path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/></svg>Dashboard</button><button type="button" onclick="enterExplore();showTab('clients')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M136,32V216H40V85.35a8,8,0,0,1,3.56-6.66l80-53.33A8,8,0,0,1,136,32Z" opacity="0.2"/><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,1,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,1,1,16,0Z"/></svg>Client</button><button type="button" onclick="enterExplore();showTab('projects')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,88v24H69.77a8,8,0,0,0-7.59,5.47L32,208V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h72A8,8,0,0,1,208,88Z" opacity="0.2"/><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"/></svg>Projects</button><button type="button" onclick="enterExplore();showTab('samples')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M208,216H48a8,8,0,0,1-6.86-12.12l30.48-50.8h0c13.23-2.48,32-1.41,56.37,10.92,32.25,16.33,54.75,12.91,67.5,7.65h0l19.34,32.23A8,8,0,0,1,208,216Z" opacity="0.2"/><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.73,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg>Samples</button><button type="button" onclick="enterExplore();showTab('media')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M167.18,140.82,94.77,213.23a36.77,36.77,0,0,1-52,0h0a36.77,36.77,0,0,1,0-52l30-30c9.37-3.65,25.78-6.36,47.18,4.82S157.81,144.47,167.18,140.82Z" opacity="0.2"/><path d="M237.66,86.34l-60-60a8,8,0,0,0-11.32,0L37.11,155.57a44.77,44.77,0,0,0,63.32,63.32L212.32,107l22.21-7.4a8,8,0,0,0,3.13-13.25ZM89.11,207.57a28.77,28.77,0,0,1-40.68-40.68l28.8-28.8c8.47-2.9,21.75-4,39.07,5,10.6,5.54,20.18,8,28.56,8.73ZM205.47,92.41a8,8,0,0,0-3.13,1.93l-39.57,39.57c-8.47,2.9-21.75,4-39.07-5-10.6-5.54-20.18-8-28.56-8.73L172,43.31,217.19,88.5Z"/></svg>Sample Media</button><button type="button" onclick="enterExplore();showTab('instruments')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,152v24a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V153.13C24,95.65,70.15,48.2,127.63,48A104,104,0,0,1,232,152Z" opacity="0.2"/><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/></svg>Instruments</button><button type="button" onclick="enterExplore();showTab('calibration')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a24,24,0,1,1-24-24A24,24,0,0,1,128,80Zm40,72a24,24,0,1,0,24,24A24,24,0,0,0,168,152Z" opacity="0.2"/><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></svg>Calibration</button><button type="button" onclick="enterExplore();showTab('questions')"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,64V192H128V64Z" opacity="0.2"/><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg>Question groups</button><button type="button" onclick="go(5)"><svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M88,104v96H32V104Z" opacity="0.2"/><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg>OEL Table</button></nav></aside>
 <div class="referenceMain"><div class="referenceCard"><h2>Total # of samples collected by % of OEL category</h2>
 <div class="referenceFilters"><label>Start date<input type="date" value="2026-04-21" aria-label="Example start date" readonly></label><label>End date<input type="date" value="2026-10-21" aria-label="Example end date" readonly></label><label class="referenceClient">Clients<select aria-label="Select clients" onchange="document.querySelectorAll('.reference-row').forEach(r=>r.style.display=(!this.value||r.dataset.client===this.value)?'':'none')"><option value="">Select Clients</option><option>Contoso Terminal</option><option>Fabrikam Fabrication</option><option>Northwind Chemical</option><option>Tailspin Shipyard</option><option>Adventure Works</option><option>Acme Coatings</option><option>XYZ Inc.</option></select></label></div>
 <div class="referenceLegend"><span><i style="background:#db291b"></i>> 100% of OEL</span><span><i style="background:#f8bd6a"></i>50% - 100% of OEL</span><span><i style="background:#ffff3c"></i>10% - 50% of OEL</span><span><i style="background:#4bace5"></i>1% - 10% of OEL</span><span><i style="background:#9ed261"></i>&lt; 1% of OEL</span></div>
@@ -1786,15 +1756,23 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 <!-- ================= SCROLL SCENE: THE SCIENCE OF EXPOSURE ================= -->
 <section class="sciScene" id="sciScene" aria-label="From the plant floor to the lab, back into the software, down to the particle">
   <div class="sciSticky">
-    <canvas class="sciCanvas" id="sciCanvas" aria-hidden="true"></canvas>
+    <canvas class="k40 sciParticles" id="sciParticles" aria-hidden="true"></canvas>
     <div class="sciOverlay">
       <div class="sciHeadBox">
         <div class="sciKicker">The science of exposure</div>
-        <div class="sciTitle" id="sciTitle">On the plant floor</div>
-
+        <div class="sciTitle" id="sciTitle">From the test space</div>
       </div>
 
-      <!-- Phase 1 — plant floor -->
+      <!-- Phase 1 — test space (3D layered plant scene + air sampling pump) -->
+      <div class="sciVisual sciPlant" id="i-plant">
+        <div class="sciPlantFrame">
+          <img class="plantBack" src="assets/kit/plant_back.webp" width="1500" height="1125" loading="lazy" decoding="async" alt="Industrial process plant with storage tanks and columns">
+          <img class="plantFront" src="assets/kit/plant_front.webp" width="1500" height="1125" loading="lazy" decoding="async" alt="">
+        </div>
+        <div class="sciPlantPump r3">
+          <img src="assets/kit/pump.webp" width="1000" height="1120" loading="lazy" decoding="async" alt="Personal air sampling pump with hose and filter cassette">
+        </div>
+      </div>
       <div class="sciInstr" id="i-pump" style="top:30vh;right:6vw">
         <div class="sciInstrHd"><span>Air Sampling Pump</span><span class="sciDot"></span></div>
         <div class="sciInstrBd"><div class="sciReading">2.0 <small>L/min</small></div><div class="sciSub">Personal pump · full-shift · calibrated</div></div>
@@ -1804,7 +1782,14 @@ details[open] .sampleToggle:after{content:'Close sample −'}
         <div class="sciInstrBd"><div class="sciReading">0.32 <small>ppm</small></div><span class="pill" style="background:var(--oel-blue)">32% of OEL</span></div>
       </div>
 
-      <!-- Phase 2 — analytical lab -->
+      <!-- Phase 2 — analytical lab (3D microscope, flask, and sealed sample box on one clean bench) -->
+      <div class="sciVisual sciLab" id="i-lab">
+        <div class="sciLabBench">
+          <div class="sciLabItem r3"><img src="assets/kit/ic_lab.webp" width="436" height="436" loading="lazy" decoding="async" alt="Analytical laboratory microscope"></div>
+          <div class="sciLabItem r3"><img src="assets/kit/ic_flask.webp" width="439" height="439" loading="lazy" decoding="async" alt="Laboratory sample flask"></div>
+          <div class="sciLabItem r3"><img src="assets/kit/ic_seal.webp" width="404" height="404" loading="lazy" decoding="async" alt="Sealed laboratory sample box"></div>
+        </div>
+      </div>
       <div class="sciInstr" id="i-gcms" style="top:28vh;left:6vw">
         <div class="sciInstrHd"><span>GC–MS Analyzer</span><span class="sciDot"></span></div>
         <div class="sciInstrBd"><div class="sciReading">Run 04</div><div class="sciSub">12 samples · chain-of-custody documented</div></div>
@@ -1832,6 +1817,14 @@ details[open] .sampleToggle:after{content:'Close sample −'}
       </div>
 
       <!-- Phase 4 — down to the particle -->
+      <div class="sciVisual sciCyclone" id="i-cyclone">
+        <div class="k12">
+          <div class="r3"><img src="assets/kit/cyclone.webp" width="900" height="1224" loading="lazy" decoding="async" alt="Clear cyclone with a filter cassette on top and a grit pot below"><canvas aria-hidden="true"></canvas></div>
+          <p style="right:-10%;top:27%">Fine dust to the filter</p>
+          <p style="left:-6%;top:78%">Larger dust drops out</p>
+        </div>
+        <div class="sciCycloneCap">Respirable dust cyclone · Demo schematic</div>
+      </div>
       <div class="sciInstr" id="i-dust" style="top:30vh;right:6vw">
         <div class="sciInstrHd"><span>Respirable Dust</span><span class="sciDot" style="background:#F0A04B;box-shadow:0 0 0 4px rgba(240,160,75,.3)"></span></div>
         <div class="sciInstrBd"><div class="sciReading">4.8 <small>mg/m³</small></div><div class="sciSub">Respirable fraction · full-shift TWA</div></div>
@@ -1842,6 +1835,12 @@ details[open] .sampleToggle:after{content:'Close sample −'}
       </div>
 
       <!-- Phase 5 — from air/dust to sound -->
+      <div class="sciVisual sciTube" id="i-tube">
+        <div class="k10">
+          <div class="r3"><img src="assets/kit/tube.webp" width="1900" height="475" loading="lazy" decoding="async" alt="Glass sorbent tube packed with charcoal, connected to a hose"><canvas aria-hidden="true"></canvas></div>
+          <ul><li style="left:39%">Front</li><li style="left:60%">Backup</li><li style="left:87%">To pump</li></ul>
+        </div>
+      </div>
       <div class="sciSound" id="i-sound">
         <div class="sndKick">THE SAMPLE IS ONLY PART OF THE STORY</div>
         <div class="sndTitle">Keep the sample and its field context together.</div>
@@ -1853,26 +1852,67 @@ details[open] .sampleToggle:after{content:'Close sample −'}
   </div>
 </section>
 
+<div class="pageBreak break-filter" aria-hidden="true">
+  <div class="k29">
+    <img src="assets/kit/br_pleat.webp" width="2400" height="504" loading="lazy" decoding="async" alt="Pleated air filter catching falling dust">
+    <canvas aria-hidden="true"></canvas>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</div>
+
 <!-- Field records and exports -->
 <section class="recordStory" aria-labelledby="recordStoryTitle">
 <div class="recordStoryInner">
 <header class="recordStoryHeader"><span class="recordEyebrow">FROM FIELDWORK TO FOLLOW-UP</span><h2 id="recordStoryTitle">Capture it once.<br>Keep the context.</h2></header>
-<div class="sampleShowcase">
-<article class="cardLight subjectPreview" aria-label="Noise Tester sample record">
-<header><span aria-hidden="true">▤</span><strong>#001 | Noise Tester</strong></header>
-<div class="subjectTray"><details open><summary><strong>#NoiseTest</strong><span>Casella CEL Noise Dosimeter Calibrator</span><b class="sampleToggle"></b></summary>
-<dl><dt>Sample type</dt><dd>Full shift</dd><dt>Hazard</dt><dd>Noise Dose</dd><dt>Start time</dt><dd>08:00 am</dd><dt>Last check</dt><dd>4:05 PM</dd><dt>Status</dt><dd>Finished with results</dd></dl></details></div></article>
-<aside class="cardLight sampleExport" data-tone="purple"><h3>Export the sample record</h3><p>Review the field notes and results together in Excel or PDF.</p><a href="assets/tour/BR-062124-001.pdf" target="_blank" rel="noopener">View sample data sheet (PDF) ↗</a></aside></div>
-<aside class="cardLight recordProof">
-<div class="recordProofStat"><strong>20%</strong><span>minimum efficiency gain<br>reported by a user</span></div>
+<div class="sampleShowcase k34-group">
+<article class="subjectPreview k08 k34-item" style="--i:0" tabindex="0" aria-label="Noise Tester sample record">
+  <header>
+    #001 | Noise Tester
+    <small>Personal noise · Demo data</small>
+    <img class="k08-render" src="assets/kit/dosi.webp" width="960" height="1075" loading="lazy" decoding="async" alt="">
+  </header>
+  <div class="k08-subbar">
+    <strong>#NoiseTest</strong>
+    <span>Casella CEL Noise Dosimeter Calibrator</span>
+  </div>
+  <dl>
+    <dt>Sample type</dt><dd>Full shift</dd>
+    <dt>Hazard</dt><dd>Noise Dose</dd>
+  </dl>
+  <button type="button" class="k08-drawer-toggle" aria-expanded="false"><span>Shift timing &amp; status</span><span class="k08-chev" aria-hidden="true">▾</span></button>
+  <div class="m">
+    <div>
+      <dl>
+        <dt>Start time</dt><dd>08:00 am</dd>
+        <dt>Last check</dt><dd>4:05 PM</dd>
+        <dt>Status</dt><dd>Finished with results</dd>
+      </dl>
+    </div>
+  </div>
+</article>
+<aside class="sampleExport k01 k34-item" style="--i:1" tabindex="0">
+  <h3>Export the sample record</h3>
+  <p>Review the field notes and results together in Excel or PDF.</p>
+  <a href="assets/tour/BR-062124-001.pdf" target="_blank" rel="noopener">View sample data sheet (PDF) ↗</a>
+  <img class="a" src="assets/kit/fl_pdf.webp" width="291" height="405" loading="lazy" decoding="async" alt="">
+  <img class="b" src="assets/kit/fl_xls.webp" width="287" height="396" loading="lazy" decoding="async" alt="">
+</aside></div>
+<aside class="recordProof k34-group k34-item" style="--i:0">
+<div class="recordProofStat k35"><strong>20%</strong><span>minimum efficiency gain<br>reported by a user</span></div>
 <div><blockquote>“Using myIH, we experienced a minimum 20% efficiency gain.”</blockquote><cite>— Current user, IH Consultancy CEO</cite><p class="claimQualifier">Based on internal data from beta testing and active user subscriptions.</p></div>
 </aside>
 <div class="recordExport">
-<div class="recordExportIntro"><span class="recordEyebrow">YOUR RECORDS, YOUR NEXT STEP</span><h2>Where do they<br>go from here?</h2><p>Choose a workflow to see how exports fit.</p><button type="button" class="btn" onclick="openSandbox()">Sandbox preview <span aria-hidden="true">↗</span></button></div>
-<div class="recordDestinations">
-<details open><summary><span><small>01</small> Project records</span><span class="recordExpand" aria-hidden="true">+</span></summary><div class="recordDestinationBody"><p>Employee exposure notes, chain-of-custody documents, and survey-day records.</p><div class="recordFileList"><span><b>PDF</b> Share the record</span><span><b>XLS</b> Work with the data</span></div></div></details>
-<details><summary><span><small>02</small> Analytics</span><span class="recordExpand" aria-hidden="true">+</span></summary><div class="recordDestinationBody"><p>Use Excel exports in your BI workflow. Custom templates can match your team’s needs.</p><div class="recordRoute"><span>myIH</span><b aria-label="exports to">→</b><span>Excel file</span><b aria-label="used in">→</b><span>Your BI workflow</span></div></div></details>
-<details><summary><span><small>03</small> AI assistants</span><span class="recordExpand" aria-hidden="true">+</span></summary><div class="recordDestinationBody"><p>Upload an exported file to ChatGPT, Claude, or Copilot for use in your own workflow.</p><div class="recordRoute"><span>myIH</span><b aria-label="exports to">→</b><span>Exported file</span><b aria-label="manually uploaded to">→</b><span>Your AI assistant</span></div></div></details>
+<div class="recordExportIntro"><span class="recordEyebrow">YOUR RECORDS, YOUR NEXT STEP</span><h2>Where do they<br>go from here?</h2><p>Choose a workflow to see how exports fit.</p>
+<div class="k25" role="group" aria-label="Export file formats">
+  <button type="button" class="k25-btn" data-dest="0" aria-label="PDF project records"><span class="r3"><img src="assets/kit/fl_pdf.webp" width="291" height="405" loading="lazy" decoding="async" alt="PDF file"></span></button>
+  <button type="button" class="k25-btn" data-dest="1" aria-label="Excel analytics exports"><span class="r3"><img src="assets/kit/fl_xls.webp" width="287" height="396" loading="lazy" decoding="async" alt="Excel file"></span></button>
+  <button type="button" class="k25-btn" data-dest="0" aria-label="Chain of custody file"><span class="r3"><img src="assets/kit/fl_coc.webp" width="289" height="406" loading="lazy" decoding="async" alt="Chain of custody file"></span></button>
+</div>
+<button type="button" class="btn k05-btn dark-solid" onclick="openSandbox()">Sandbox preview <span aria-hidden="true">↗</span></button></div>
+<div class="recordDestinations k34-group">
+<details class="k34-item" style="--i:0" open><summary><span class="destSummaryLead"><img class="k34-ico" src="assets/kit/ic_clip.webp" width="412" height="412" loading="lazy" decoding="async" alt=""><span><small>01</small> Project records</span></span><span class="recordExpand" aria-hidden="true">+</span></summary><div class="recordDestinationBody"><p>Employee exposure notes, chain-of-custody documents, and survey-day records.</p><div class="recordFileList"><span><b>PDF</b> Share the record</span><span><b>XLS</b> Work with the data</span></div></div></details>
+<details class="k34-item" style="--i:1"><summary><span class="destSummaryLead"><img class="k34-ico" src="assets/kit/ic_chart.webp" width="382" height="382" loading="lazy" decoding="async" alt=""><span><small>02</small> Analytics</span></span><span class="recordExpand" aria-hidden="true">+</span></summary><div class="recordDestinationBody"><p>Use Excel exports in your BI workflow. Custom templates can match your team’s needs.</p><div class="recordRoute"><span>myIH</span><b aria-label="exports to">→</b><span>Excel file</span><b aria-label="used in">→</b><span>Your BI workflow</span></div></div></details>
+<details class="k34-item" style="--i:2"><summary><span class="destSummaryLead"><img class="k34-ico" src="assets/kit/ic_ai.webp" width="437" height="437" loading="lazy" decoding="async" alt=""><span><small>03</small> AI assistants</span></span><span class="recordExpand" aria-hidden="true">+</span></summary><div class="recordDestinationBody"><p>Upload an exported file to ChatGPT, Claude, or Copilot for use in your own workflow.</p><div class="recordRoute"><span>myIH</span><b aria-label="exports to">→</b><span>Exported file</span><b aria-label="manually uploaded to">→</b><span>Your AI assistant</span></div></div></details>
 </div>
 </div>
 </div>
@@ -1885,17 +1925,26 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 
 
 <!-- ================= FIELD IMAGE — standalone section above value tiles ================= -->
+<div class="pageBreak break-sound" aria-hidden="true">
+  <div class="k28"><canvas aria-hidden="true"></canvas></div>
+</div>
 <section class="tilesImageSection">
-  <img src="assets/field-documentation-1f69a.webp" width="1440" height="795" decoding="async" srcset="assets/field-documentation-1f69a-640.webp 640w, assets/field-documentation-1f69a.webp 1440w" sizes="(max-width:700px) 100vw, 65vw" loading="lazy" alt="Technician logging sample details on a phone beside an air sampling pump">
+  <div class="k03 tabletWindow" tabindex="0">
+    <img src="assets/field-documentation-1f69a.webp" width="1440" height="795" decoding="async" srcset="assets/field-documentation-1f69a-640.webp 640w, assets/field-documentation-1f69a.webp 1440w" sizes="(max-width:700px) 100vw, 75vw" loading="lazy" alt="Technician logging sample details on a phone beside an air sampling pump">
+  </div>
 </section>
 
-<!-- ================= PARTICLE-LETTER CTA ================= -->
+<!-- ================= CLOSING DEMO PANEL — [06] Border light card ================= -->
 <section class="ctaParticles" id="demoCta">
-  <div class="ctaEyebrow">Let's talk exposure data</div>
-  <div class="ctaCanvasWrap"><h2 class="ctaStill">Ready for a 15 minute demo?</h2><canvas id="ctaCanvas" aria-hidden="true"></canvas></div>
-  <p class="ctaSub">Fifteen minutes to see field documentation, OEL management, and Excel / PDF exports in your workflow.</p>
-  <div class="ctaBtnRow">
-    <a class="ctaBtnBig" href="https://koalendar.com/e/meet-with-sam-garrison-6" rel="noopener">Book your 15-minute demo</a>
+  <div class="k06 ctaCard" tabindex="0">
+    <div class="k06-inner">
+      <div class="ctaEyebrow">Let's talk exposure data</div>
+      <h2 class="ctaHeading">Ready for a 15 minute demo?</h2>
+      <p class="ctaSub">Fifteen minutes to see field documentation, OEL management, and Excel / PDF exports in your workflow.</p>
+      <div class="ctaBtnRow">
+        <a class="ctaBtnBig k05-btn p" href="https://koalendar.com/e/meet-with-sam-garrison-6" rel="noopener">Book your 15-minute demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1906,12 +1955,12 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 <div class="productQAInner">
 <div class="brandEyebrow">QUESTIONS &amp; ANSWERS</div>
 <h2 id="productQATitle">Your questions about myIH.</h2>
-<div class="productQAGrid">
-<details class="productQAGroup"><summary><h3 id="qa-group-0">Getting started</h3></summary><details class="productQAItem"><summary>Who is myIH built for?</summary><p>myIH is built for industrial hygiene teams and departments, including IH consultancies, CIHs, and in-house IH/EHS teams. It digitizes field notes and standardizes the sampling workflow, from planning to lab results.</p></details>
+<div class="productQAGrid k34-group">
+<details class="productQAGroup k34-item" style="--i:0"><summary><span class="qaSummaryTitle"><span class="qaIconBadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2"/><path d="M9 14l2 2l4 -4"/></svg></span><h3 id="qa-group-0">Getting started</h3></span></summary><details class="productQAItem"><summary>Who is myIH built for?</summary><p>myIH is built for industrial hygiene teams and departments, including IH consultancies, CIHs, and in-house IH/EHS teams. It digitizes field notes and standardizes the sampling workflow, from planning to lab results.</p></details>
 <details class="productQAItem"><summary>Do you offer training?</summary><p>Yes. Unlimited virtual training sessions.</p></details>
 <details class="productQAItem"><summary>What does our IT team need to do before we start?</summary><p>Make sure your organization’s network allows access to the myIH web domain so your team can load the platform. The original implementation guidance recommends whitelisting the domain.</p></details>
 <details class="productQAItem"><summary>How do I find a project?</summary><p>Use the Search Projects box in the Projects tab to filter by a project identifier. You can also adjust the number of rows shown per page.</p></details></details>
-<details class="productQAGroup"><summary><h3 id="qa-group-1">Field notes and sampling</h3></summary><details class="productQAItem"><summary>How does myIH standardize field documentation?</summary><p>Prompted questions guide samplers through what to capture and keep their responses with the sampling information. The daily log records observations and events as the field day develops.</p></details>
+<details class="productQAGroup k34-item" style="--i:1"><summary><span class="qaSummaryTitle"><span class="qaIconBadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24"/><path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24"/><path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24"/></svg></span><h3 id="qa-group-1">Field notes and sampling</h3></span></summary><details class="productQAItem"><summary>How does myIH standardize field documentation?</summary><p>Prompted questions guide samplers through what to capture and keep their responses with the sampling information. The daily log records observations and events as the field day develops.</p></details>
 <details class="productQAItem"><summary>Can we tailor the questions to our projects?</summary><p>Yes. Question groups can be assigned to projects so prompts focus on the work and observations relevant to the sampling assignment.</p></details>
 <details class="productQAItem"><summary>What types of prompted questions can we create?</summary><p>Questions can use free text, dropdowns, multi-select, checkboxes, and radio options. Assign question groups to a project to guide the information samplers capture.</p></details>
 <details class="productQAItem"><summary>How does the sample plan support fieldwork?</summary><p>Set up a sample plan in the Project Dashboard or import one using the myIH-format spreadsheet. The plan records who and what to sample and the planned sample count, helping the team follow the sampling assignment.</p></details>
@@ -1919,11 +1968,11 @@ details[open] .sampleToggle:after{content:'Close sample −'}
 <details class="productQAItem"><summary>Does myIH record sampling equipment and calibration?</summary><p>Yes. Record media, instrument and calibrator serial numbers linked to each sample, along with pre- and post-sampling calibration.</p></details>
 <details class="productQAItem"><summary>Can a CIH review the team’s field records remotely?</summary><p>Yes. CIHs and managers can access the field notes and observations entered by the team to review context and follow up on details that need clarification.</p></details>
 <details class="productQAItem"><summary>Can we bring lab results into the survey?</summary><p>Yes. Project Config includes an Upload Autoload Lab Results option for a user-initiated upload. Laboratory results can then be reviewed alongside the sampling records and field observations.</p></details></details>
-<details class="productQAGroup"><summary><h3 id="qa-group-2">OELs and project records</h3></summary><details class="productQAItem"><summary>How does myIH manage occupational exposure limits?</summary><p>myIH supports OEL management, including designation of statutory and non-statutory limits. Dashboards display results as a percentage of the OEL and update as results are added.</p></details>
+<details class="productQAGroup k34-item" style="--i:2"><summary><span class="qaSummaryTitle"><span class="qaIconBadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 10a7 7 0 1 1 13 3.6a10 10 0 0 1 -2 2a8 8 0 0 0 -2 3a4.5 4.5 0 0 1 -6.8 1.4"/><path d="M10 10a3 3 0 1 1 5 2.2"/></svg></span><h3 id="qa-group-2">OELs and project records</h3></span></summary><details class="productQAItem"><summary>How does myIH manage occupational exposure limits?</summary><p>myIH supports OEL management, including designation of statutory and non-statutory limits. Dashboards display results as a percentage of the OEL and update as results are added.</p></details>
 <details class="productQAItem"><summary>What is included in an employee exposure note?</summary><p>Employee exposure notes show the result against the OEL, plus the PPE worn and the date and time.</p></details>
 <details class="productQAItem"><summary>Does myIH create a sampling report?</summary><p>No. myIH creates employee exposure notes, chain-of-custody documents, and survey-day PDFs and Excel files with all the context entered by the sampler. These records auto-generate and stay permanently on the project.</p></details>
 <details class="productQAItem"><summary>Can I download chain-of-custody documentation?</summary><p>Yes. You can download chain-of-custody documentation from Project Config for a selected date range.</p></details></details>
-<details class="productQAGroup"><summary><h3 id="qa-group-3">Exports and existing workflows</h3></summary><details class="productQAItem"><summary>Can I export my records?</summary><p>Yes. myIH offers one-click Excel and PDF exports, so your team can use the captured records in its existing review and documentation workflow.</p></details>
+<details class="productQAGroup k34-item" style="--i:3"><summary><span class="qaSummaryTitle"><span class="qaIconBadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M8 11h8v7h-8l0 -7"/><path d="M8 15h8"/><path d="M11 11v7"/></svg></span><h3 id="qa-group-3">Exports and existing workflows</h3></span></summary><details class="productQAItem"><summary>Can I export my records?</summary><p>Yes. myIH offers one-click Excel and PDF exports, so your team can use the captured records in its existing review and documentation workflow.</p></details>
 <details class="productQAItem"><summary>Can we use myIH alongside Cority or another EHS system?</summary><p>Yes. Export records from myIH, then import the files or place the PDFs in your other system’s document repository as supported by that system. This is a file-based workflow, not a native integration.</p></details>
 <details class="productQAItem"><summary>Can we use the data in BI tools or AI assistants?</summary><p>Yes. Use Excel exports in your analytics workflow, or upload exported files to AI assistants such as ChatGPT, Claude, or Copilot. A shared SharePoint or Google Drive folder can hold exports for a BI workflow. These workflows use exported files.</p></details>
 <details class="productQAItem"><summary>Can you build export templates for our team?</summary><p>Yes. Custom export templates can be built for your organization’s analytics and AI workflows.</p></details></details>
@@ -2725,23 +2774,6 @@ switchSubTab('g', 'survey_dash');
 /* ============================================================
    REVAMP FX — floating particulates + scroll suction + reveals
 ============================================================ */
-function animateInView(element, draw, still){
-  const preference=matchMedia('(prefers-reduced-motion: reduce)');
-  let visible=false, frame=0;
-  function tick(time){
-    draw(time);
-    frame=requestAnimationFrame(tick);
-  }
-  function update(){
-    cancelAnimationFrame(frame);
-    if(!visible || document.hidden)return;
-    if(preference.matches){if(still)still(performance.now());}
-    else frame=requestAnimationFrame(tick);
-  }
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();}).observe(element);
-  document.addEventListener('visibilitychange',update);
-  preference.addEventListener('change',update);
-}
 (function(){
   /* ---- Scroll reveals with stagger ---- */
   var revealEls=[];
@@ -2757,39 +2789,6 @@ function animateInView(element, draw, still){
     },{threshold:.12});
     revealEls.forEach(function(e){ io.observe(e); });
   } else { revealEls.forEach(function(e){ e.classList.add('inview'); }); }
-
-  /* Local intake: every particle stays within one fan diameter of the grille. */
-  var cv=document.getElementById('fxParticles'), vent=document.getElementById('ventWrap');
-  if(!cv || !vent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ctx=cv.getContext('2d'), particles=[], last=0;
-  var colors=['96,165,235','150,125,220','120,190,245'];
-  function spawn(p){
-    p.angle=Math.random()*Math.PI*2;
-    p.progress=0;
-    p.speed=.12+Math.random()*.12;
-    p.radius=1+Math.random()*1.6;
-    p.color=colors[Math.floor(Math.random()*colors.length)];
-    return p;
-  }
-  for(var i=0;i<48;i++){var p=spawn({});p.progress=Math.random();particles.push(p);}
-  function frame(now){
-    var dt=Math.min(.05,(now-last)/1000||0);last=now;
-    var size=vent.clientWidth*2, dpr=Math.min(2,devicePixelRatio||1);
-    if(!size) return;
-    if(cv.width!==Math.round(size*dpr)){
-      cv.width=cv.height=Math.round(size*dpr);
-    }
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size,size);
-    particles.forEach(function(p){
-      p.progress+=dt*p.speed;
-      if(p.progress>=1)spawn(p);
-      var t=p.progress, radius=size/2*(.92-.66*t), angle=p.angle+.14*t;
-      var alpha=Math.sin(Math.PI*t)*.62;
-      ctx.fillStyle='rgba('+p.color+','+alpha.toFixed(3)+')';
-      ctx.beginPath();ctx.arc(size/2+Math.cos(angle)*radius,size/2+Math.sin(angle)*radius,p.radius,0,Math.PI*2);ctx.fill();
-    });
-  }
-  animateInView(vent,frame);
 })();
 </script>
 
@@ -2813,329 +2812,53 @@ function animateInView(element, draw, still){
     menu.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',function(){ set(false); }); });
   })();
 
-  /* ---------- SCROLL SCENE: plant floor -> lab -> software -> sampling ---------- */
+  /* ---------- SCROLL SCENE: test space -> lab -> software -> particle -> sorbent tube ---------- */
   (function(){
-    var scene=document.getElementById('sciScene'), sc=document.getElementById('sciCanvas');
-    if(!scene||!sc) return;
-    var g=sc.getContext('2d'), D=Math.min(2,window.devicePixelRatio||1), W=1,H=1;
-    function ssize(){ W=sc.clientWidth||1; H=sc.clientHeight||1; sc.width=W*D; sc.height=H*D; g.setTransform(D,0,0,D,0,0); onS(); }
-    addEventListener('resize',ssize);
-    // re-measure after layout settles (initial innerHeight can be wrong in embedded frames)
-    addEventListener('load',ssize); setTimeout(ssize,80); setTimeout(ssize,400);
+    var scene=document.getElementById('sciScene');
+    if(!scene) return;
+    var sticky=scene.querySelector('.sciSticky'), tot=1, sRaf=0, curPh=-1;
     function e(id){ return document.getElementById(id); }
-    var title=e('sciTitle'), rail=scene.querySelectorAll('.sciRail i'), headBox=scene.querySelector('.sciHeadBox');
-    var chips={pump:e('i-pump'),benzene:e('i-benzene'),gcms:e('i-gcms'),pcm:e('i-pcm'),soft:e('i-soft'),dust:e('i-dust'),oel:e('i-oel'),sound:e('i-sound')};
-
+    var title=e('sciTitle'), rail=scene.querySelectorAll('.sciRail i');
+    var chips={plant:e('i-plant'),pump:e('i-pump'),benzene:e('i-benzene'),lab:e('i-lab'),gcms:e('i-gcms'),pcm:e('i-pcm'),soft:e('i-soft'),dust:e('i-dust'),oel:e('i-oel'),sound:e('i-sound'),cyclone:e('i-cyclone'),tube:e('i-tube'),particles:e('sciParticles')};
     var TITLES=['From the test space','Into the analytical lab','Back into the software','Down to the particle','Capture the sample. Keep the context.'];
-
-    // dust particles — each carries: a sound-wave slot (sx:0..1 along the wave, strand:layer offset)
-    // AND a media-bed target. Sequence: airborne sample -> intake -> retained sample.
-    var dustCount=innerWidth<700?220:420;
-    var dust=[]; for(var i=0;i<dustCount;i++){
-      var v=Math.pow(Math.random(),0.6), u=(Math.random()*2-1)*(0.55+0.45*v);
-      var sx=(i+Math.random())/dustCount, strand=0.32+Math.random()*0.68;
-      dust.push({x:Math.random(),y:Math.random(),r:0.5+Math.random()*2.4,sp:0.2+Math.random()*0.8,ph:Math.random()*6.28,u:u,v:v,sx:sx,strand:strand});
-    }
-    var prog=0, tt=0, curPh=-1;
-    function onS(){ var vh=scene.querySelector(".sciSticky").clientHeight||1, r=scene.getBoundingClientRect(), tot=(scene.offsetHeight-vh)||1; prog=Math.min(1,Math.max(0,-r.top/tot)); }
-    addEventListener('scroll',onS,{passive:true}); ssize();
-
-    function lerp(a,b,t){ return a+(b-a)*t; }
-    function ease(t){ t=Math.min(1,Math.max(0,t)); return t*t*(3-2*t); }
-    function ramp(p,a,b){ return Math.min(1,Math.max(0,(p-a)/(b-a))); }
-    function band(p,a,b,c,d){ return Math.min(ramp(p,a,b),1-ramp(p,c,d)); }
-    function rr(x0,y0,ww,hh,r){ g.beginPath(); g.moveTo(x0+r,y0); g.arcTo(x0+ww,y0,x0+ww,y0+hh,r); g.arcTo(x0+ww,y0+hh,x0,y0+hh,r); g.arcTo(x0,y0+hh,x0,y0,r); g.arcTo(x0,y0,x0+ww,y0,r); g.closePath(); }
     function toggle(el,on){ if(el) el.classList.toggle('on',!!on); }
 
-    /* ---- Phase 1: detailed plant floor (dark ink on light) ---- */
-    function drawEng(a){ if(a<=0.01)return; g.save(); g.globalAlpha=a; var floorY=H*0.82;
-      var ink='rgba(78,73,95,', teal='rgba(95,136,135,';
-      g.strokeStyle=ink+'0.5)'; g.lineWidth=2; g.fillStyle='rgba(78,73,95,0.10)';
-      rr(W*0.05,H*0.10,W*0.90,H*0.075,8); g.fill(); g.stroke();
-      for(var dx=W*0.09;dx<W*0.95;dx+=W*0.05){ g.beginPath(); g.moveTo(dx,H*0.10); g.lineTo(dx+W*0.025,H*0.175); g.stroke(); }
-      [0.22,0.5,0.78].forEach(function(fx){ var lx=W*fx; g.strokeStyle=ink+'0.4)'; g.beginPath(); g.moveTo(lx,H*0.175); g.lineTo(lx,H*0.23); g.stroke();
-        var gr=g.createRadialGradient(lx,H*0.25,2,lx,H*0.25,60); gr.addColorStop(0,'rgba(247,224,75,0.30)'); gr.addColorStop(1,'rgba(247,224,75,0)'); g.fillStyle=gr; g.beginPath(); g.arc(lx,H*0.25,60,0,6.28); g.fill();
-        g.fillStyle='rgba(78,73,95,0.35)'; rr(lx-14,H*0.23,28,8,3); g.fill(); });
-      var pipes=[0.13,0.26,0.75,0.88]; g.lineWidth=11; g.strokeStyle=ink+'0.26)';
-      pipes.forEach(function(fx){ var px=W*fx; g.beginPath(); g.moveTo(px,H*0.185); g.lineTo(px,floorY); g.stroke();
-        g.fillStyle=ink+'0.4)'; g.fillRect(px-10,H*0.38,20,9); g.fillRect(px-10,H*0.60,20,9);
-        g.strokeStyle=teal+'0.6)'; g.lineWidth=2.5; g.beginPath(); g.arc(px,H*0.49,11,0,6.28); g.stroke();
-        g.beginPath(); g.moveTo(px-11,H*0.49); g.lineTo(px+11,H*0.49); g.moveTo(px,H*0.49-11); g.lineTo(px,H*0.49+11); g.stroke();
-        g.lineWidth=11; g.strokeStyle=ink+'0.26)'; });
-      g.lineWidth=16; g.strokeStyle=ink+'0.18)'; g.beginPath(); g.moveTo(W*0.05,H*0.30); g.lineTo(W*0.95,H*0.30); g.stroke();
-      var stx=W*0.63; g.fillStyle=ink+'0.14)'; rr(stx-34,H*0.34,68,floorY-H*0.34,10); g.fill();
-      g.strokeStyle=teal+'0.5)'; g.lineWidth=1.5; g.beginPath(); g.moveTo(stx-34,H*0.5); g.lineTo(stx+34,H*0.5); g.moveTo(stx-34,H*0.66); g.lineTo(stx+34,H*0.66); g.stroke();
-      g.fillStyle='rgba(255,255,255,0.92)'; g.beginPath(); g.arc(stx,H*0.42,13,0,6.28); g.fill(); g.strokeStyle=ink+'0.5)'; g.lineWidth=1.5; g.stroke();
-      g.strokeStyle=ink+'0.9)'; g.lineWidth=2; g.beginPath(); g.moveTo(stx,H*0.42); g.lineTo(stx+8,H*0.415); g.stroke();
-      var cbx=W*0.85; g.fillStyle=ink+'0.16)'; rr(cbx-24,H*0.55,48,floorY-H*0.55,6); g.fill();
-      [0,1,2].forEach(function(k){ var on=(Math.floor(tt*1.4)+k)%2; g.fillStyle=on?'rgba(139,195,74,0.95)':'rgba(139,195,74,0.30)'; g.beginPath(); g.arc(cbx-10+k*10,H*0.585,3.5,0,6.28); g.fill(); });
-      var mx=W*0.40, my=floorY; g.fillStyle=ink+'0.92)';
-      g.beginPath(); g.arc(mx,my-128,16,0,6.28); g.fill(); rr(mx-18,my-108,36,72,9); g.fill();
-      g.fillRect(mx-16,my-38,13,38); g.fillRect(mx+3,my-38,13,38);
-      g.fillRect(mx-40,my-96,24,11); g.fillRect(mx+16,my-96,24,11);
-      g.fillStyle='rgba(240,160,75,0.92)'; rr(mx-18,my-140,36,9,4); g.fill();
-      g.fillStyle=teal+'0.95)'; rr(mx+8,my-78,18,24,3); g.fill();
-      g.fillStyle='rgba(66,165,245,0.95)'; g.beginPath(); g.arc(mx-6,my-104,4,0,6.28); g.fill();
-      g.strokeStyle='rgba(66,165,245,0.62)'; g.lineWidth=1.8;
-      for(var s=0;s<4;s++){ var yy=my-118+s*7, ph=(tt*0.5+s*0.5)%1; g.globalAlpha=a*(0.78-0.58*ph);
-        g.beginPath(); g.moveTo(mx-70+ph*54,yy); g.quadraticCurveTo(mx-30,yy+ (s-1.5)*3, mx-8,my-104); g.stroke(); }
-      g.globalAlpha=a;
-      g.strokeStyle=ink+'0.26)'; g.lineWidth=1.5; g.beginPath(); g.moveTo(0,floorY); g.lineTo(W,floorY); g.stroke();
-      g.fillStyle='rgba(78,73,95,0.12)'; g.beginPath(); g.ellipse(mx,floorY+4,40,7,0,0,6.28); g.fill();
-      g.restore(); }
-
-    /* ---- Phase 2: detailed analytical lab (dark ink on light) ---- */
-    function drawLab(a){ if(a<=0.01)return; g.save(); g.globalAlpha=a; var by=H*0.74;
-      var ink='rgba(78,73,95,', teal='rgba(95,136,135,';
-      g.fillStyle=ink+'0.06)'; g.fillRect(W*0.06,by,W*0.88,H*0.02);
-      g.strokeStyle=ink+'0.45)'; g.lineWidth=2; g.beginPath(); g.moveTo(W*0.06,by); g.lineTo(W*0.94,by); g.stroke();
-      g.strokeStyle=ink+'0.4)'; rr(W*0.08,H*0.26,W*0.24,by-H*0.26,6); g.stroke();
-      g.strokeStyle=ink+'0.24)'; g.beginPath(); g.moveTo(W*0.08,H*0.40); g.lineTo(W*0.32,H*0.40); g.stroke();
-      g.strokeStyle=ink+'0.4)';
-      var fx=W*0.16; g.beginPath(); g.moveTo(fx,by); g.lineTo(fx,H*0.44); g.moveTo(fx,H*0.5); g.lineTo(fx+34,H*0.5); g.stroke();
-      g.beginPath(); g.moveTo(fx+42,by-46); g.lineTo(fx+30,by); g.lineTo(fx+66,by); g.lineTo(fx+54,by-46); g.closePath(); g.stroke();
-      g.fillStyle=teal+'0.4)'; g.beginPath(); g.moveTo(fx+38,by-16); g.lineTo(fx+32,by); g.lineTo(fx+64,by); g.lineTo(fx+58,by-16); g.closePath(); g.fill();
-      var gx=W*0.42, gw=W*0.20, gy=H*0.40, gh=by-gy;
-      g.fillStyle=ink+'0.05)'; g.strokeStyle=ink+'0.5)'; g.lineWidth=2; rr(gx,gy,gw,gh,8); g.fill(); g.stroke();
-      rr(gx+14,gy+14,gw*0.5,gh*0.4,4); g.stroke();
-      g.strokeStyle='rgba(66,165,245,0.9)'; g.lineWidth=1.8; g.beginPath();
-      var peaks=[0.15,0.35,0.55,0.7,0.9], sx0=gx+16, sw=gw*0.5-4, base=gy+14+gh*0.4-4;
-      g.moveTo(sx0,base);
-      for(var px=0;px<=1;px+=0.02){ var v=0; peaks.forEach(function(pk,idx){ v+=Math.exp(-Math.pow((px-pk)/0.03,2))*(0.4+0.4*Math.sin(tt*0.6+idx)); }); g.lineTo(sx0+px*sw, base - v*gh*0.32); }
-      g.stroke();
-      [0,1,2].forEach(function(k){ g.strokeStyle=ink+'0.5)'; g.lineWidth=1.5; g.beginPath(); g.arc(gx+gw*0.72,gy+22+k*22,7,0,6.28); g.stroke(); });
-      var msx=W*0.76; g.fillStyle=ink+'0.4)'; g.strokeStyle=ink+'0.55)'; g.lineWidth=2;
-      rr(msx-30,by-10,60,10,3); g.fill();
-      g.beginPath(); g.moveTo(msx,by-10); g.lineTo(msx,by-72); g.stroke();
-      g.beginPath(); g.moveTo(msx,by-72); g.lineTo(msx+26,by-84); g.lineTo(msx+34,by-74); g.lineTo(msx+10,by-60); g.closePath(); g.fill();
-      g.beginPath(); g.moveTo(msx+6,by-58); g.lineTo(msx+6,by-40); g.stroke();
-      g.strokeStyle=ink+'0.5)'; g.beginPath(); g.arc(msx+6,by-34,7,0,6.28); g.stroke();
-      var vbx=msx+64, vby=by-70; g.strokeStyle='rgba(66,165,245,0.6)'; g.lineWidth=1.5; g.beginPath(); g.arc(vbx,vby,26,0,6.28); g.stroke();
-      g.save(); g.beginPath(); g.arc(vbx,vby,25,0,6.28); g.clip(); g.strokeStyle=teal+'0.7)'; g.lineWidth=1.2;
-      for(var f=0;f<5;f++){ var an=f*1.1+tt*0.05; g.beginPath(); g.moveTo(vbx+Math.cos(an)*18,vby+Math.sin(an)*18); g.lineTo(vbx-Math.cos(an)*16,vby-Math.sin(an)*12); g.stroke(); }
-      g.restore();
-      var rkx=W*0.34; g.strokeStyle=ink+'0.5)'; g.lineWidth=1.4;
-      for(var v2=0;v2<5;v2++){ var vx=rkx+v2*13; rr(vx,by-24,8,24,2); g.stroke(); g.fillStyle='rgba(66,165,245,'+(0.25+0.06*v2)+')'; g.fillRect(vx+1.5,by-12,5,12); }
-      g.restore(); }
-
-    /* ---- Phase 3: soft transition backdrop for the software panel ---- */
-    function drawSoftBg(a){ if(a<=0.01)return; g.save(); g.globalAlpha=a*0.5;
-      g.fillStyle='rgba(95,136,135,0.18)';
-      for(var yy=H*0.12;yy<H*0.92;yy+=34){ for(var xx=W*0.04;xx<W*0.96;xx+=34){ g.beginPath(); g.arc(xx,yy,1.3,0,6.28); g.fill(); } }
-      g.restore(); }
-
-    /* ---- Phase 4: dust cloud (blue + violet particles on white) ---- */
-    function drawDust(a){ if(a<=0.02)return; g.save();
-      for(var i=0;i<dust.length;i++){ var d=dust[i];
-        if(!reduce){ var ang=Math.sin(d.y*6+tt*0.5+d.ph)+Math.cos(d.x*5-tt*0.4);
-          d.x+=(Math.cos(ang)*0.00024+0.00012)*d.sp*(0.4+a); d.y+=(Math.sin(ang)*0.00024)*d.sp*(0.4+a);
-          if(d.x>1.02)d.x=-.02; if(d.x<-.02)d.x=1.02; if(d.y>1.02)d.y=-.02; if(d.y<-.02)d.y=1.02; }
-        var sx=d.x*W, sy=d.y*H, r=d.r*(0.6+a*2.1);
-        g.fillStyle='rgba('+((i%2===0)?'66,165,245':'142,111,224')+','+(0.06+a*0.5).toFixed(3)+')';
-        g.beginPath(); g.arc(sx,sy,r,0,6.28); g.fill(); }
-      g.restore(); }
-
-    /* ---- Phase 5: Vapor sampling: intake -> primary sorbent bed -> connected pump ---- */
-    function mix(a,b,t){ return [Math.round(lerp(a[0],b[0],t)),Math.round(lerp(a[1],b[1],t)),Math.round(lerp(a[2],b[2],t))]; }
-    var COOL_A=[54,140,235], COOL_B=[150,92,214];   // blue -> violet across the wave
-    // wave packet envelope + carrier: a voice-memo-like burst that peaks in the centre
-    function waveOffset(xf,t){
-      var env=Math.exp(-Math.pow((xf-0.5)/0.27,2));
-      var carrier=Math.sin(xf*Math.PI*10 - t*2.0)*0.62 + Math.sin(xf*Math.PI*23 - t*3.1)*0.38;
-      return carrier*env;
-    }
-    /* Vapor sample visual: air enters the open inlet, adsorbs on the primary
-       bed, and the shorter backup bed sits downstream toward the pump. */
-    function drawFinale(sp){
-      if(sp<=0.001)return;
-      var reveal=ease(ramp(sp,0.04,0.34)), capture=ease(ramp(sp,0.28,0.92));
-      var tx=W*.24, ty=H*.49, tw=W*.48, th=Math.min(H*.16,W*.10,80);
-      var inlet=tx-14, front=tx+tw*.16, frontW=tw*.45;
-      var backup=tx+tw*.70, backupW=tw*.16;
-      var pumpX=W*.84, pumpY=ty-th*.20, pumpW=W*.115, pumpH=th*1.65;
-      var small=W<700;
-      function dot(x,y,r,color,alpha){
-        if(alpha<=.001)return;
-        g.fillStyle='rgba('+color+','+alpha.toFixed(3)+')';
-        g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+    function apply(p){
+      var ph = p<0.20?0 : (p<0.40?1 : (p<0.58?2 : (p<0.78?3 : 4)));
+      if(chips.plant && !reduce && ph===0){
+        chips.plant.style.setProperty('--drift', Math.min(1, Math.max(0, p/0.20)).toFixed(3));
       }
-      g.save();g.globalAlpha=reveal;
-      // Compact sampling schematic; no beaker, rising liquid, or vapor exhaust.
-      var glass=g.createLinearGradient(0,ty-th/2,0,ty+th/2);
-      glass.addColorStop(0,'rgba(255,255,255,.9)');glass.addColorStop(.12,'rgba(115,150,153,.5)');glass.addColorStop(.2,'rgba(255,255,255,.96)');glass.addColorStop(.47,'rgba(220,240,239,.22)');glass.addColorStop(.82,'rgba(108,151,154,.56)');glass.addColorStop(1,'rgba(117,163,163,.4)');
-      g.fillStyle=glass;g.strokeStyle='#525062';g.lineWidth=2;
-      rr(tx,ty-th/2,tw,th,Math.min(9,th*.15));g.fill();g.stroke();
-      // Narrow open ends and visible inlet point in the direction of airflow.
-      g.strokeStyle='#5c8d8c';g.lineWidth=Math.max(4,th*.14);
-      g.beginPath();g.moveTo(inlet,ty);g.lineTo(tx,ty);g.moveTo(tx+tw,ty);g.lineTo(tx+tw+12,ty);g.stroke();
-      // Actual sorbent is shown as two dark granular beds.
-      g.fillStyle='#403e4b';g.fillRect(front,ty-th*.34,frontW,th*.68);
-      g.fillStyle='#525062';g.fillRect(backup,ty-th*.34,backupW,th*.68);
-      for(var k=0;k<300;k++){
-        var isBackup=k>=220, bx=isBackup?backup:front, bw=isBackup?backupW:frontW;
-        var u=((k*47)%101)/101,v=((k*31)%97)/97;
-        dot(bx+4+u*(bw-8),ty-th*.29+v*th*.58,Math.max(.65,th*(.012+(k%5)*.004)),k%3?'147,145,139':'25,27,29',.65);
-      }
-      // Fine retaining plugs and glass reflection.
-      g.fillStyle='#d9d9dd';[front-5,front+frontW+1,backup-5,backup+backupW+1].forEach(function(x){g.fillRect(x,ty-th*.36,4,th*.72);});
-      g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2;
-      g.beginPath();g.moveTo(tx+12,ty-th*.39);g.lineTo(tx+tw-12,ty-th*.39);g.stroke();
-      // Flexible tubing joins the downstream end to the sampling pump.
-      g.strokeStyle='#5c8d8c';g.lineWidth=Math.max(3,th*.075);
-      g.beginPath();g.moveTo(tx+tw+12,ty);g.bezierCurveTo(W*.79,ty,W*.78,ty+th*1.8,pumpX+pumpW*.5,ty+th*1.8);g.lineTo(pumpX+pumpW*.5,pumpY+pumpH);g.stroke();
-      g.fillStyle='#525062';rr(pumpX,pumpY,pumpW,pumpH,6);g.fill();
-      g.fillStyle='#75a3a3';rr(pumpX+5,pumpY+7,pumpW-10,pumpH*.34,3);g.fill();
-      g.fillStyle='#e4f0ef';g.font='600 '+(small?8:12)+'px Roboto,sans-serif';g.textAlign='center';
-      g.fillText('ON',pumpX+pumpW/2,pumpY+pumpH*.28);
-      dot(pumpX+pumpW/2,pumpY+pumpH*.65,Math.max(2,th*.06),'117,163,163',1);
-      // Small functional labels remain attached to the sampling apparatus.
-      g.fillStyle='#403e4b';g.font='600 '+(small?9:13)+'px Roboto,sans-serif';
-      g.textAlign='center';g.fillText('SORBENT TUBE',tx+tw/2,ty-th*.85);
-      g.font='400 '+(small?8:11)+'px Roboto,sans-serif';g.fillStyle='#525062';
-      g.fillText('Primary bed',front+frontW/2,ty+th*.85);
-      g.fillText('Backup',backup+backupW/2,ty+th*.85);
-      g.fillText('Pump',pumpX+pumpW/2,pumpY-9);
-      // Animated, short incoming stream represents vapor molecules in sampled air.
-      g.strokeStyle='rgba(79,127,126,.32)';g.lineWidth=1;
-      for(var line=0;line<3;line++){
-        g.beginPath();g.moveTo(W*.05,ty+(line-1)*th*.6);g.quadraticCurveTo(W*.15,ty+(line-1)*th*.6,inlet,ty);g.stroke();
-      }
-      g.fillStyle='#4f7f7e';g.font='600 '+(small?8:11)+'px Roboto,sans-serif';g.fillText('AIR IN',W*.12,ty-th*.95);
-      for(var i=0;i<dust.length;i++){
-        var d=dust[i], phase=(d.sx+tt*.09)%1;
-        var ax=lerp(W*.04,inlet,phase),ay=ty+Math.sin(d.ph)*th*(1-phase)*1.05;
-        var bedX=front+4+((i*43)%101)/101*(frontW-8);
-        var bedY=ty+Math.sin(d.ph)*th*.26;
-        var collected=ease(ramp(capture,d.sx*.65,Math.min(1,d.sx*.65+.35)));
-        var x=lerp(ax,bedX,collected),y=lerp(ay,bedY,collected);
-        var alpha=(i%5===0?.7:.16)*reveal;
-        if(collected<.01 && i%5!==0)continue;
-        dot(x,y,small?1:1.5,i%3===0?'123,111,176':'117,163,163',alpha);
-      }
-      // Airflow stays active at the end so the finale reads as sampling, not filling.
-      for(var j=0;j<18;j++){
-        var q=(j/18+tt*.14)%1;
-        dot(lerp(W*.06,front,q),ty+Math.sin(j*2.4)*th*.5*(1-q),small?1:1.8,'79,127,126',Math.sin(q*Math.PI)*.75);
-      }
-      g.restore();
-    }
-
-    var previousTime=0, displayedProgress=0;
-    function draw(now,still){
-      var elapsed=Math.min(0.05,(now-previousTime)/1000); previousTime=now;
-      if(!reduce) tt+=elapsed*.6;
-      displayedProgress=still?1:lerp(displayedProgress,prog,1-Math.exp(-elapsed*18));
-      var p=displayedProgress;
-      var aEng=band(p,-1,0.03,0.15,0.21), aLab=band(p,0.19,0.25,0.33,0.39),
-          aSoft=band(p,0.37,0.43,0.50,0.56), aDust=band(p,0.54,0.60,0.66,0.72),
-          fin=ramp(p,0.70,1.0);
-      g.fillStyle='#dceaea';g.fillRect(0,0,W,H);
-    drawEng(aEng); drawLab(aLab); drawSoftBg(aSoft); drawDust(fin>0.02?0:aDust); drawFinale(fin);
-
-      toggle(chips.pump,aEng>0.5); toggle(chips.benzene,aEng>0.5);
-      toggle(chips.gcms,aLab>0.5); toggle(chips.pcm,aLab>0.5);
-      toggle(chips.soft,aSoft>0.5);
-      toggle(chips.dust,aDust>0.5); toggle(chips.oel,aDust>0.5);
-      toggle(chips.sound,fin>0.78);
-
-      var ph = p<0.19?0 : (p<0.37?1 : (p<0.54?2 : (p<0.70?3 : 4)));
-      if(ph!==curPh){ curPh=ph;
+      if(ph!==curPh){
+        curPh=ph;
+        scene.classList.toggle('sciDark', ph>=3);
+        scene.classList.toggle('sciLast', ph===4);
+        toggle(chips.plant,ph===0); toggle(chips.pump,ph===0); toggle(chips.benzene,ph===0);
+        toggle(chips.lab,ph===1); toggle(chips.gcms,ph===1); toggle(chips.pcm,ph===1);
+        toggle(chips.soft,ph===2);
+        toggle(chips.dust,ph===3); toggle(chips.oel,ph===3);
+        toggle(chips.cyclone,ph===3); toggle(chips.particles,ph>=3);
+        toggle(chips.tube,ph===4); toggle(chips.sound,ph===4);
         if(title) title.textContent=TITLES[ph];
-
+        for(var i=0;i<rail.length;i++){ rail[i].classList.toggle('on',i<=ph); }
+        window.__myihSciPhase=ph;
+        if(window.__myihKit && window.__myihKit.sci) window.__myihKit.sci.setPhase(ph);
       }
-      for(var i=0;i<rail.length;i++){ rail[i].classList.toggle('on',i<=ph); }
-      // hide the heading box entirely during the finale (phase 4); keep it for phases 0-3
-      if(headBox){ headBox.style.opacity = '1'; }
     }
-    animateInView(sc,draw,now=>draw(now,true));
+
+    function readS(){
+      sRaf=0;
+      var r=scene.getBoundingClientRect();
+      apply(Math.min(1, Math.max(0, -r.top/tot)));
+    }
+    function onS(){ if(!sRaf) sRaf=requestAnimationFrame(readS); }
+    function measure(){ tot=(scene.offsetHeight-(sticky?sticky.clientHeight:1))||1; readS(); }
+    addEventListener('scroll',onS,{passive:true});
+    addEventListener('resize',measure,{passive:true});
+    addEventListener('load',measure);
+    measure();
   })();
 })();
 </script>
-
-<script>
-/* ============================================================
-   PARTICLE-LETTER CTA — "Ready for a 15 minute demo?"
-   Blue + violet medium particles form the text, breathe in
-   waves, and scatter away from the mouse. White background.
-============================================================ */
-(function(){
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wrap = document.querySelector('.ctaCanvasWrap'), cv = document.getElementById('ctaCanvas');
-  if(!wrap || !cv) return;
-  var g = cv.getContext('2d'), D = Math.min(2, window.devicePixelRatio||1), W=1, H=1;
-  var pts = [], mouse = {x:-9999, y:-9999, on:false}, tt=0, built=false;
-  var LINE1 = "Ready for a", LINE2 = "15 minute demo?";
-
-  function build(){
-    W = wrap.clientWidth||1; H = wrap.clientHeight||1;
-    cv.width = W*D; cv.height = H*D; g.setTransform(D,0,0,D,0,0);
-    var off = document.createElement('canvas'); off.width=W; off.height=H;
-    var o = off.getContext('2d');
-    o.fillStyle='#000'; o.textAlign='center'; o.textBaseline='middle';
-    var fs = Math.min(W/9.5, H/3.4);
-    o.font = '700 '+fs+'px Poppins, sans-serif';
-    o.fillText(LINE1, W/2, H/2 - fs*0.62);
-    o.fillText(LINE2, W/2, H/2 + fs*0.62);
-    var img = o.getImageData(0,0,W,H).data;
-    var gap = Math.max(3, Math.round(fs/23));
-    var targets = [];
-    for(var y=0;y<H;y+=gap){ for(var x=0;x<W;x+=gap){
-      if(img[(y*W+x)*4+3] > 128) targets.push({x:x, y:y});
-    }}
-    pts = targets.map(function(t, i){
-      var pal = (i%3===0) ? [166,204,203] : (i%3===1 ? [190,180,220] : [235,235,239]);
-      return { hx:t.x, hy:t.y, x: Math.random()*W, y: Math.random()*H,
-        vx:0, vy:0, c:pal, r: 1.7 + Math.random()*1.6, ph: Math.random()*6.28 };
-    });
-    built = true;
-    // paint one immediate static frame (particles at home) so content shows
-    // even before/if the rAF loop is throttled
-    g.clearRect(0,0,W,H);
-    for(var k=0;k<pts.length;k++){ var q=pts[k];
-      g.fillStyle='rgba('+q.c[0]+','+q.c[1]+','+q.c[2]+',0.85)';
-      g.beginPath(); g.arc(q.hx, q.hy, q.r, 0, 6.28); g.fill(); }
-  }
-
-  function frame(){
-    tt += 0.016;
-    g.clearRect(0,0,W,H);
-    var breathe = Math.sin(tt*0.9);
-    for(var i=0;i<pts.length;i++){
-      var p = pts[i];
-      var dxc = p.hx - W/2, dyc = p.hy - H/2, dc = Math.sqrt(dxc*dxc+dyc*dyc)||1;
-      var wave = reduce ? 0 : Math.sin(tt*1.6 - dc*0.018) * 6 * (0.6+0.4*breathe);
-      var tx = p.hx + (dxc/dc)*wave, ty = p.hy + (dyc/dc)*wave;
-      p.vx += (tx - p.x) * 0.045; p.vy += (ty - p.y) * 0.045;
-      if(mouse.on){
-        var mdx = p.x - mouse.x, mdy = p.y - mouse.y, md2 = mdx*mdx + mdy*mdy;
-        if(md2 < 9000){ var md = Math.sqrt(md2)||1, f = (1 - md/95) * 5.5;
-          p.vx += (mdx/md)*f; p.vy += (mdy/md)*f; }
-      }
-      p.vx *= 0.82; p.vy *= 0.82;
-      p.x += p.vx; p.y += p.vy;
-      var a = 0.55 + 0.4*Math.sin(tt*2 + p.ph);
-      g.fillStyle = 'rgba('+p.c[0]+','+p.c[1]+','+p.c[2]+','+a.toFixed(2)+')';
-      g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.28); g.fill();
-    }
-  }
-
-  function pos(e){ var r=cv.getBoundingClientRect(); var t=e.touches?e.touches[0]:e;
-    mouse.x=t.clientX-r.left; mouse.y=t.clientY-r.top; mouse.on=true; }
-  cv.addEventListener('mousemove', pos);
-  cv.addEventListener('touchmove', function(e){ pos(e); }, {passive:true});
-  cv.addEventListener('mouseleave', function(){ mouse.on=false; });
-  cv.addEventListener('touchend', function(){ mouse.on=false; });
-
-  // Rebuild on the next visible frame when the available space changes.
-  new ResizeObserver(() => { built = false; }).observe(wrap);
-  if (document.fonts) document.fonts.ready.then(() => { built = false; });
-  animateInView(wrap, () => {
-    if (!built) build();
-    frame();
-  });
-})();
-</script>
-
 
 <!-- ============================================================
      COOKIE / TRACKING CONSENT — nothing third-party loads first
@@ -3291,16 +3014,16 @@ document.querySelectorAll('#exNav li').forEach(item=>picker.add(new Option(item.
 picker.onchange=()=>document.querySelector('#exNav [data-tab="'+picker.value+'"]').click();
 top.prepend(picker);
 const icons={
-dashboard:'M3 3h8v8H3zm10 0h8v5h-8zm0 7h8v11h-8zM3 13h8v8H3z',
-clients:'M12 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 22v-5c0-7 16-7 16 0v5z',
-projects:'M9 3h6l2 4h4v14H3V7h4zm1 2-1 2h6l-1-2z',
-samples:'M8 2h8v2l-2 2v5l7 10v1H3v-1l7-10V6L8 4z',
-media:'M5 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 10h8V6l6 6-6 6v-4H9z',
-instruments:'m3 2 6 3-3 3 14 14 3-3L9 5l3-3-5-1zm13 0-4 4 2 4 4 2 4-4-1-4-3 3-2-2 3-3zM2 20l3 3 7-7-3-3z',
-calibration:'M7 2h13v19H7zm6 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM2 7h2v15h12v2H2z',
-questions:'M2 3h12v7H2zm0 11h12v7H2zM17 2h6l-3 8h3l-7 13 2-10h-3z'
+dashboard:'<path d="M112,56v48a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48A8,8,0,0,1,112,56Zm88-8H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V56A8,8,0,0,0,200,48Zm-96,96H56a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,104,144Zm96,0H152a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V152A8,8,0,0,0,200,144Z" opacity="0.2"/><path d="M200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48ZM104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Z"/>',
+clients:'<path d="M136,32V216H40V85.35a8,8,0,0,1,3.56-6.66l80-53.33A8,8,0,0,1,136,32Z" opacity="0.2"/><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,1,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,1,1,16,0Z"/>',
+projects:'<path d="M208,88v24H69.77a8,8,0,0,0-7.59,5.47L32,208V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h72A8,8,0,0,1,208,88Z" opacity="0.2"/><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"/>',
+samples:'<path d="M208,216H48a8,8,0,0,1-6.86-12.12l30.48-50.8h0c13.23-2.48,32-1.41,56.37,10.92,32.25,16.33,54.75,12.91,67.5,7.65h0l19.34,32.23A8,8,0,0,1,208,216Z" opacity="0.2"/><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.73,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/>',
+media:'<path d="M167.18,140.82,94.77,213.23a36.77,36.77,0,0,1-52,0h0a36.77,36.77,0,0,1,0-52l30-30c9.37-3.65,25.78-6.36,47.18,4.82S157.81,144.47,167.18,140.82Z" opacity="0.2"/><path d="M237.66,86.34l-60-60a8,8,0,0,0-11.32,0L37.11,155.57a44.77,44.77,0,0,0,63.32,63.32L212.32,107l22.21-7.4a8,8,0,0,0,3.13-13.25ZM89.11,207.57a28.77,28.77,0,0,1-40.68-40.68l28.8-28.8c8.47-2.9,21.75-4,39.07,5,10.6,5.54,20.18,8,28.56,8.73ZM205.47,92.41a8,8,0,0,0-3.13,1.93l-39.57,39.57c-8.47,2.9-21.75,4-39.07-5-10.6-5.54-20.18-8-28.56-8.73L172,43.31,217.19,88.5Z"/>',
+instruments:'<path d="M232,152v24a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V153.13C24,95.65,70.15,48.2,127.63,48A104,104,0,0,1,232,152Z" opacity="0.2"/><path d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/>',
+calibration:'<path d="M128,80a24,24,0,1,1-24-24A24,24,0,0,1,128,80Zm40,72a24,24,0,1,0,24,24A24,24,0,0,0,168,152Z" opacity="0.2"/><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/>',
+questions:'<path d="M216,64V192H128V64Z" opacity="0.2"/><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/>'
 };
-document.querySelectorAll('#exNav li').forEach(li=>{li.querySelector('button').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[li.dataset.tab]+'"/></svg>');});
+document.querySelectorAll('#exNav li').forEach(li=>{li.querySelector('button').insertAdjacentHTML('afterbegin','<svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+icons[li.dataset.tab]+'</svg>');});
 })();
 </script>
 
