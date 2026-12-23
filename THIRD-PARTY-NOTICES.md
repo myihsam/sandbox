@@ -10,6 +10,10 @@ This project includes third-party icons, visual patterns, and assets from the my
   - Source: https://phosphoricons.com
   - License: MIT License
   - Copyright: Copyright (c) 2023 Phosphor Icons
+- **Material Icons** — used in the product demo workspace (`assets/tour/workspace.js`)
+  - Source: https://fonts.google.com/icons
+  - License: Apache License 2.0
+  - Copyright: Google LLC
 - **Lucide Icons** — arrow icons used in CTA shine buttons (`[05]` in `index.html`)
   - Source: https://lucide.dev
   - License: ISC License

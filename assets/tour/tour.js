@@ -102,8 +102,12 @@ timeDisplay.onclick = () => {
 };
 
 const sssSamples = [
-  {id:'#1-SG-Test', subject:'Mark S', hazard:'1,1,1,2-Tetrachloro-2,2-difluoroethane', result:'Result on file', details:{
-    equipment:[], results:[], start:'08:00 (08:00 am)', end:'', duration:null}},
+  {id:'#1-SG-Test', subject:'Mark S', hazard:'1,1,1,2-Tetrachloro-2,2-difluoroethane', result:'0.50000 ppm', details:{
+    equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Aircheck 52-','Sample media serial number: 1234'],
+    cas:'76-11-9', start:'08:00 (08:00 am)', end:'20:00 (08:00 pm)', duration:720, twa:'TWA: N/A',
+    flow:['Initial flowrate: 0.050 L/min','Final flowrate: 0.050 L/min','Average flowrate: 0.050 L/min','Volume (Liters): 36.000'],
+    results:['Sample result: 0.50000 ppm','TWA result: 0.50000 ppm','Method: TBD','Volume: 36.000 L',
+      'Total time: 720 (minutes)','Occupational Exposure Limits: 500.00000']}},
   {id:'#BerylliumSample1', subject:'Sam', hazard:'Beryllium', result:'0.00010 μg/m3', details:{
     equipment:['Serial: 12434','Calibrated using: XYZ Company 32','Sample media: Aircheck 52-','Sample media serial number: 12341223'],
     cas:'7440-41-7', start:'08:00 (08:00 am)', end:'16:00 (04:00 pm)', duration:480, twa:'TWA: N/A',
@@ -253,64 +257,8 @@ document.addEventListener('click', event => {
     results:completed?['Manganese · 0.014 mg/m³ (example result)']:['No laboratory result entered.']});
 });
 
-// The workspace editor configures reusable questions. Project responses are kept separately.
+// Question groups saved in this browser, keyed by their position in the list.
 const groupDrafts = new Map();
-function editQuestionGroup(host, index, prompts) {
-  const [groupName,,daily] = MOCK.qgroups[index];
-  const saved = groupDrafts.get(index) || {
-    name:groupName, all:false, frequency:daily ? 'each' : 'once',
-    questions:prompts.map(text=>({type:'Free text',text,options:''}))
-  };
-  const types = ['Free text','Select','Multi-select','Checkbox','Radio'];
-  host.innerHTML = '<button class="questionLink" type="button">‹ Back</button><section class="groupEditor"><h2></h2><p>Drag a question type from the right into the group, or select a type to add it.</p><form><button class="btn groupSave">Update group</button><article><h3></h3><div class="groupSettings"><h4>Group configuration</h4><label>Group title<input name="title" required maxlength="120"></label><label><input name="all" type="checkbox"> Ask these questions across all projects, one time</label><fieldset><legend>Ask these questions *</legend><label><input type="radio" name="frequency" value="each"> Every survey moment, per project assigned</label><label><input type="radio" name="frequency" value="once"> One time, per project assigned</label></fieldset></div><div class="editQuestions"></div></article></form><aside aria-label="Question types"></aside></section>';
-  const back = host.querySelector('button');
-  back.onclick = ()=>showTab('questions');
-  const form = host.querySelector('form'), list = form.querySelector('.editQuestions');
-  host.querySelector('h2').textContent = 'Update '+saved.name;
-  host.querySelector('h3').textContent = saved.name;
-  form.elements.title.value = saved.name;
-  form.elements.all.checked = saved.all;
-  form.elements.frequency.value = saved.frequency;
-  const frequency = form.querySelector('fieldset');
-  frequency.disabled = saved.all;
-  form.elements.all.onchange = ()=>{frequency.disabled=form.elements.all.checked;};
-  function add(question, focus) {
-    const card = document.createElement('section');
-    card.dataset.type = question.type;
-    card.innerHTML = '<header><strong></strong><button type="button" aria-label="Remove question">×</button></header><label>What’s your question?<input required maxlength="300" name="prompt"></label>';
-    card.querySelector('strong').textContent = question.type+' Question';
-    card.querySelector('button').onclick = ()=>card.remove();
-    const prompt = card.querySelector('input');
-    prompt.value = question.text;
-    if (['Select','Multi-select','Radio'].includes(question.type)) {
-      const label=document.createElement('label'),options=document.createElement('textarea');
-      label.textContent='Answer options (one per line)';options.name='options';options.value=question.options;
-      label.append(options);card.append(label);
-    }
-    list.append(card);
-    if(focus) prompt.focus();
-  }
-  saved.questions.forEach(q=>add(q,false));
-  for(const type of types) {
-    const btn=document.createElement('button');
-    btn.type='button';btn.textContent=type;btn.draggable=true;
-    btn.onclick=()=>add({type,text:'',options:''},true);
-    btn.ondragstart=e=>e.dataTransfer.setData('text/plain',type);
-    host.querySelector('aside').append(btn);
-  }
-  form.ondragover=e=>e.preventDefault();
-  form.ondrop=e=>{e.preventDefault();const type=e.dataTransfer.getData('text/plain');if(types.includes(type))add({type,text:'',options:''},true);};
-  form.onsubmit=e=>{
-    e.preventDefault();
-    const name=form.elements.title.value.trim();if(!name){form.elements.title.focus();return;}
-    const questions=[...list.children].map(card=>({type:card.dataset.type,text:card.querySelector('input').value.trim(),options:card.querySelector('textarea')?.value||''}));
-    groupDrafts.set(index,{name,all:form.elements.all.checked,frequency:form.elements.frequency.value,questions});
-    MOCK.qgroups[index]=[esc(name),String(questions.length),!form.elements.all.checked && form.elements.frequency.value==='each'?'Daily':''];
-    portal.saveGroups();
-    showTab('questions');
-  };
-  back.focus();
-}
 
 // The marketing page loads the tour after its inline workspace initialization.
 const defaultPrompts=[
@@ -324,7 +272,6 @@ const defaultPrompts=[
  ['Which welding tasks and controls were observed?'],
  ['Which area was sampled?','What was the sample ID?','When did sampling finish?','What field observations were recorded?']
  ];
-const initialShowTab = window.showTab;
 const initialSwitchTab = window.switchSubTab;
 const initialQuestionForms = window.renderQuestionGroups;
 const areaSubjects=new Set(['Garage','Welding Bay A','Boiler Room','Paint Booth 2','Loading Dock']);
@@ -368,11 +315,13 @@ function renderProjectDownloads(container){
   const heading = document.createElement('h2');
   heading.textContent = portal.name(project);
   container.replaceChildren(heading);
+  const editable = portal.project(project);
+  if(editable){heading.className='plain';const top=WS.h('div',{class:'wsHead'});heading.replaceWith(top);top.append(heading,WS.btn('Edit Project',()=>portal.wizard(project),'','edit'));}
 
   for(const [title,kind,include] of kinds){
     const form=document.createElement('form');
     form.className='configDownload';
-    form.innerHTML=`<h3>${title}</h3><div><label>From<input required type="date" name="from"></label><label>To<input required type="date" name="to"></label>${kind==="noise"?'<label>Report Type<select><option>Statutory</option></select></label>':''}<button disabled class="btn" type="submit">Download</button></div><p role="status"></p>`;
+    form.innerHTML=`<h3>${title}</h3><div><label>From<input required type="date" name="from"></label><label>To<input required type="date" name="to"></label>${kind==="noise"?'<label>Report Type<select><option>Statutory</option><option>Non-statutory</option></select></label>':''}<button disabled class="btn" type="submit">Download</button></div><p role="status"></p>`;
     const {from,to}=form.elements;
     const dates=()=>{to.min=from.value;form.querySelector('button').disabled=!(from.value && to.value && from.value<=to.value);};
     to.addEventListener('input',dates);
@@ -400,13 +349,14 @@ function renderProjectDownloads(container){
   container.append(notifications);
   const upload=document.createElement('section');upload.className='configDownload';
   upload.innerHTML='<h3>Upload Autoload Lab Results</h3><button class="btn" type="button">Autoload lab results</button><p hidden>Lab imports are available in the myIH portal. This demo uses example results.</p>';
-  upload.querySelector('button').onclick=()=>{upload.querySelector('p').hidden=false;};container.append(upload);
+  upload.querySelector('button').onclick=()=>{if(editable)WS.autoload();else upload.querySelector('p').hidden=false;};container.append(upload);
 }
 function expandProjectSurvey(projName){
  const project=portal.project(projName);
  if(!project)return;
  if(!document.getElementById('sandboxModal').open){openSandbox();enterExplore();showTab('projects');}
  const main=document.getElementById('exMain');
+ WS.setBack(null);main.classList.remove('dashboardView');
  main.innerHTML=`<button type="button" class="questionLink" onclick="showTab('projects')">← Projects</button>`+svHTML('ex');
  const title=main.querySelector('.svTitle');
  title.textContent=project.name;
@@ -439,15 +389,15 @@ function planChart(samples,days,planned){
  return `<svg class="planChart" viewBox="0 0 425 154" role="img" aria-label="${samples.length} samples taken of ${planned} planned"><path d="${path} H385 V125 H40Z" fill="#e2edec"/><path d="${path}" fill="none" stroke="#73a2a2" stroke-width="3"/><path d="M40 20V125H385" fill="none" stroke="#777"/><path d="M40 ${y(planned)}H385" stroke="#666" stroke-dasharray="4 4"/><g fill="#4d4b57" font-size="11"><text x="17" y="129">0</text><text x="15" y="${Number(y(planned))+4}">${planned}</text><text x="40" y="148">${days[0]}</text><text x="385" y="148" text-anchor="end">${days.at(-1)}</text></g></svg>`;
 }
 function projectWorkspace(container,tab){
- const project=container.dataset.project, samples=records.filter(r=>r.project===project);
+ const project=container.dataset.project, samples={filter:test=>records.filter(r=>r.project===project&&test(r)),map:fn=>records.filter(r=>r.project===project).map(fn)};
  const data=portal.project(project);
  if(tab==='loc_info')return portal.drawing(container,data);
- if(tab==='project_dash')return portal.overview(container,data,samples);
+ if(tab==='project_dash')return WS.overview(container,data);
  const day=document.createElement('select');day.setAttribute('aria-label','Survey date');
  const dates=[...new Set([portal.shortDate(data.day),...samples.map(r=>r.date)])];
  dates.sort((a,b)=>portal.isoDate(b).localeCompare(portal.isoDate(a))).forEach(date=>day.add(new Option(date,date)));
  day.value=portal.shortDate(data.day);
- container.innerHTML='<div class="surveyDate"><h2>Survey Dashboard</h2><div class="dayPick"></div></div><div class="svGrid"><section><h3>Samples &amp; Subjects</h3><div class="panelBd"></div></section><section><div class="panel"><div class="panelHd">Daily log</div><details><summary>Daily log information <i aria-hidden="true">i</i></summary><p>Use @ for a person, # for a sample and $ for an instrument.</p></details><div class="dlFeed"></div></div><div class="panel"><div class="panelHd">Weather conditions</div><p>No weather conditions added</p></div></section></div>';
+ container.innerHTML='<div class="surveyDate"><h2>Survey Dashboard</h2><div class="dayPick"></div></div><div class="svGrid"><section><h3>Samples &amp; Subjects</h3><div class="panelBd"></div></section><section><div class="panel"><div class="panelHd">Daily log</div><details><summary>Daily log information <i aria-hidden="true">i</i></summary><ul class="wsLogHelp"><li><b>@</b> Tag a Person or an Area.</li><li><b>#</b> Tag a Sample or ALL Samples</li><li><b>✓</b> Checked a Sample or ALL Samples</li></ul></details><div class="dlFeed"></div></div><div class="panel"><div class="panelHd">Weather conditions</div><p>No weather conditions added</p></div></section></div>';
  container.querySelector('.dayPick').append(day);
  const actions=document.createElement('div');actions.className='subjectActions';
  const logHeader=container.querySelector('.panelHd');
@@ -464,23 +414,10 @@ function projectWorkspace(container,tab){
   if(!surveyDrafts.has(noteKey()))surveyDrafts.set(noteKey(),new Map());
   return surveyDrafts.get(noteKey());
  }
- function entryForm(label,fields,save){
-  const {dialog,body}=tourDialog(label), form=document.createElement('form');
-  form.className='weatherForm';
-  const inputs=fields.map(([text,choices])=>{
-   const wrap=document.createElement('label'), field=document.createElement(choices?'select':'input');
-   if(choices)choices.forEach(choice=>field.add(new Option(choice)));
-   else field.maxLength=100;
-   field.required=true;wrap.append(text,field);form.append(wrap);return field;
-  });
-  const submit=document.createElement('button');submit.className='btn';submit.textContent=label;
-  form.append(submit);body.append(form);
-  form.onsubmit=e=>{e.preventDefault();if(portal.locked(data))return;const values=inputs.map(input=>input.value.trim());if(values.every(Boolean)){save(values);portal.saveSurvey();dialog.close();render();applyLock();}};
-  dialog.showModal();inputs[0].focus();
- }
+ const refreshDay=()=>{render();applyLock();};
  for(const type of ['area','person']){
   const btn=document.createElement('button');btn.type='button';btn.className='btn';btn.textContent='Add '+type;actions.append(btn);
-  btn.onclick=()=>entryForm(btn.textContent,[[type==='area'?'Area name':'Employee name']],([name])=>{if(!drafts().has(name))drafts().set(name,[]);});
+  btn.onclick=()=>WS.subjectForm(data,day.value,type,undefined,refreshDay);
  }
  const noteKey=()=>project+'|'+day.value;
  function seededNotes(list){
@@ -543,29 +480,26 @@ function projectWorkspace(container,tab){
   const format=(weekday,month)=>when.toLocaleDateString('en-GB',{weekday,day:'numeric',month,year:'numeric'}).replace(',','');
   container.querySelector('.surveyDate h2').textContent='Survey Dashboard, '+format('short','short');
   for(const option of day.options)option.textContent=new Date(portal.isoDate(option.value)+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).replace(',','');
-  const subjects=[...new Set([...list.map(r=>r.subject),...drafts().keys()])];
+  const planned=Object.keys(data.subjectInfo||{}).filter(k=>k.startsWith(day.value+'|')).map(k=>k.slice(day.value.length+1));
+  const subjects=[...new Set([...list.map(r=>r.subject),...drafts().keys(),...planned])];
   const cards=container.querySelector('.panelBd');cards.replaceChildren();
   subjects.forEach((subject,index)=>{
    const card=document.createElement('article');card.className='ssCard';
    const head=document.createElement('div');head.className='ssHd';
-   const sss=project==='SSS Inc.',label=data.subjectLabels?.[subject] || ((sss&&subject==='Mark S')?'#444555 | Mark S':(sss&&subject==='Sam')?'#321123 | Sam':subject);
-   if(sss&&subject==='Sam'){head.classList.add('incomplete');const warning=document.createElement('b');warning.textContent='⚠　 Not all data is filled in.';head.append(warning);}
+   const info=data.subjectInfo?.[day.value+'|'+subject],label=data.subjectLabels?.[subject]||WS.subjectLabel(data,subject);
+   if(project==='SSS Inc.'&&subject==='Sam'&&!info||info?.kind==='person'&&!info.ppe?.respirator?.length){head.classList.add('incomplete');const warning=document.createElement('b');warning.textContent='⚠　 Not all data is filled in.';head.append(warning);}
    head.append(uiButton('Download subject',async()=>{try{const {downloadTable}=await import('./report-export.js');await downloadTable(label,['Sample ID','Subject','Hazard','Sample type','Survey date','Result'],list.filter(r=>r.subject===subject).map(sampleRow));}catch{head.append(' Download unavailable.');}},'iconOnly','download'));
    const title=uiButton(label+' →',()=>{const {dialog,body}=tourDialog(label);const heading=document.createElement('h2');heading.textContent=label;body.append(heading);
     for(const r of list.filter(r=>r.subject===subject))body.append(uiButton(r.id,()=>{dialog.close();openFinished(r.id);},'openS'));dialog.showModal();},'subjectName');
-   const edit=uiButton('Edit subject',()=>editFields('Edit subject',[{label:'Display name',value:label}],([value])=>{
-    if(portal.locked(data))return 'This date is locked.';(data.subjectLabels||={})[subject]=value;portal.saveSurvey();render();
-   }),'iconOnly','edit');edit.disabled=portal.locked(data);head.append(title,edit);
+   const kind=WS.isArea(data,subject)?'area':'person',edit=uiButton('Edit subject',()=>WS.subjectForm(data,day.value,kind,subject,refreshDay),'iconOnly','edit');edit.disabled=portal.locked(data);head.append(title,edit);
    const area=document.createElement('div');area.className='ssBody';
-   const add=uiButton('Add sample',()=>entryForm('Add sample',[['Sample ID'],['Hazard'],['Sample type',shiftTypes]],values=>{
-    if(!drafts().has(subject))drafts().set(subject,[]);drafts().get(subject).push(values);
-   }),'btn subjectAdd');add.disabled=portal.locked(data);area.append(add);
+   const add=uiButton('Add sample',()=>WS.sampleForm(null,undefined,{project,subject,kind,date:day.value}),'btn subjectAdd');add.disabled=portal.locked(data);area.append(add);
    for(const [id,hazard,shift] of drafts().get(subject)||[]){const tile=document.createElement('div');tile.className='sampleCard';tile.innerHTML='<b>'+esc(id)+'</b><div class="sampleLines">Sample type: '+esc(shift)+'<br>Hazards: '+esc(hazard)+'<br>Awaiting collection</div>';area.append(tile);}
    for(const r of list.filter(r=>r.subject===subject)){
     const tile=document.createElement('div');tile.className='sampleCard';
-    tile.innerHTML='<div class="sampleTop"><b>'+esc(r.id)+'</b><span>'+esc(r.instrument)+'</span></div><div class="sampleLines"></div>';
+    if(r.category===null||r.category===undefined)tile.classList.add('pending');tile.innerHTML='<div class="sampleTop"><b>'+esc(r.id)+'</b><span>'+esc(r.instrument)+'</span></div><div class="sampleLines"></div>';
     tile.firstChild.append(uiButton('Open sample',()=>openFinished(r.id),'openS'));
-    const lines=['Sample type: '+r.shift,'Hazards: '+r.hazard+',','Start time: '+(r.start||'7:00 AM'),'Last check: '+(r.details?.lastCheck||'Has not been checked'),'Sample has finished.','Sample has finished and has results.'];
+    const done=!r.running,scored=r.category!==null&&r.category!==undefined;const lines=['Sample type: '+r.shift.toLowerCase(),'Hazards: '+r.hazard+',','Start time: '+((r.start||'').match(/\((.+)\)/)?.[1]||r.start||'07:00 am')+'.','Last check: '+(r.details?.lastCheck||'Has not been checked'),done?'Sample has finished.':'Sample is running.'];if(done&&scored)lines.push('Sample has finished and has results.');
     tile.lastChild.textContent=lines.join('\n');area.append(tile);
    }
    card.append(head,area);cards.append(card);
@@ -577,16 +511,7 @@ function projectWorkspace(container,tab){
  const weather=container.querySelector('.svGrid section:last-child .panel:last-child');
  const weatherButton=document.createElement('button');weatherButton.className='openS';weatherButton.textContent='Add condition';weather.append(weatherButton);
  const paintWeather=()=>{weather.querySelector('p').textContent=(weatherEntries.get(noteKey())||[]).join(' · ')||'No weather conditions added';};
- weatherButton.onclick=()=>{
-  const {dialog,body}=tourDialog('Add Weather condition');
-  const form=document.createElement('form');
-  form.className='weatherForm';
-  form.innerHTML='<fieldset><legend>Time of day</legend>'+['Start of the day','During the day','End of the day'].map((label,i)=>`<label><input type="radio" required name="period" value="${label}"> ${label}</label>`).join('')+'</fieldset>'+
-   [['Temperature Fahrenheit','°F'],['Relative Humidity','%RH'],['Wind Speed','MPH']].map(([label,unit])=>`<label>${label}<input name="${unit}" type="number" step="any" aria-label="${label}"> ${unit}</label>`).join('')+
-   '<label>Wind Direction<select name="direction"><option></option>'+['N','NE','E','SE','S','SW','W','NW'].map(x=>'<option>'+x+'</option>').join('')+'</select></label><label>Pressure<input name="inHg" type="number" step="any"> inHg</label><fieldset><legend>Precipitation</legend><label><input type="checkbox" name="snow" value="Snow"> Snow</label><label><input type="checkbox" name="rain" value="Rain"> Rain</label></fieldset><button class="btn">Add new weather condition</button>';
-  body.append(form);dialog.showModal();
-  form.onsubmit=e=>{e.preventDefault();if(portal.locked(data))return;const fields=[...new FormData(form)].filter(([,v])=>v);const entry=fields.map(([k,v])=>['°F','%RH','MPH','inHg'].includes(k)?v+' '+k:v).join(', ');weatherEntries.set(noteKey(),[...(weatherEntries.get(noteKey())||[]),entry]);portal.saveSurvey();paintWeather();dialog.close();};
- };
+ weatherButton.onclick=()=>WS.weatherForm(entry=>{if(portal.locked(data))return;weatherEntries.set(noteKey(),[...(weatherEntries.get(noteKey())||[]),entry]);portal.saveSurvey();paintWeather();});
  const dateInput=document.createElement('input');dateInput.type='date';dateInput.value=data.day;dateInput.setAttribute('aria-label','Choose survey date');const picker=document.createElement('label');picker.className='calendarPick';picker.innerHTML=icon('calendar');picker.append(dateInput);day.after(picker);
  for(const delta of [-1,1]){
   const b=uiButton(delta<0?'Previous day':'Next day',()=>{const d=new Date(data.day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+delta);changeDate(d.toISOString().slice(0,10));},'dayArrow');b.textContent=delta<0?'‹':'›';picker.parentElement.append(b);
@@ -605,57 +530,6 @@ function projectWorkspace(container,tab){
  day.onchange=()=>changeDate(portal.isoDate(day.value));dateInput.onchange=()=>changeDate(dateInput.value);
  render();paintWeather();applyLock();
 }
-function openInventory(tab,index){
- const main=document.getElementById('exMain'),[name,detail,status]=MOCK[tab][index];
- const label={media:'Sample Media',instruments:'Instruments',calibration:'Calibration devices'}[tab];
- main.innerHTML='<button class="questionLink" type="button">‹ Back</button><section class="inventoryPage"><h2></h2><div class="inventoryBody"></div></section>';
- const back=main.querySelector('button');back.onclick=()=>{showTab(tab);main.querySelectorAll('tbody button')[index]?.focus();};back.focus();
- const heading=main.querySelector('h2'), card=main.querySelector('.inventoryBody');
- heading.textContent=name;
- if(tab==='media'){
-  heading.textContent='Update '+name;
-  card.innerHTML='<form><label>Sample media name *<input required maxlength="100"></label><button class="btn">Save sample media</button></form>';
-  const field=card.querySelector('input');field.value=name;
-  card.querySelector('form').onsubmit=e=>{e.preventDefault();const value=field.value.trim();if(!value)return;MOCK[tab][index][0]=esc(value);back.click();};return;
- }
- const key='myih-inventory-'+tab+'-'+index;
- let serials=inventorySerials.get(key)||[(tab==='instruments'?'INS':'CAL')+'-'+String(index+101)];
- try{serials=JSON.parse(sessionStorage.getItem(key))||serials;}catch{}
-
- card.insertAdjacentHTML('beforeend','<h3>Serial numbers</h3><ul></ul><button type="button" class="btn">Add serial number</button><form hidden><label>Serial number <input required maxlength="80"></label> <button class="btn">Save</button></form><p role="status"></p>');
- const list=card.querySelector('ul'),form=card.querySelector('form'),input=form.querySelector('input'),add=card.querySelector('button');
- const draw=()=>list.replaceChildren(...serials.map(value=>{const li=document.createElement('li');li.textContent=`Serial number: '${value}'`;return li;}));
- draw();add.onclick=()=>{form.hidden=false;input.focus();};
- form.onsubmit=e=>{
-  e.preventDefault();const value=input.value.trim(),message=card.querySelector('[role=status]');
-  if(!value||serials.some(v=>v.toLowerCase()===value.toLowerCase())){message.textContent=value?'This serial number already exists.':'Enter a serial number.';input.focus();return;}
-  serials.push(value);inventorySerials.set(key,serials);try{sessionStorage.setItem(key,JSON.stringify(serials));}catch{}
-  draw();form.reset();form.hidden=true;add.focus();message.textContent='Serial number added.';
- };
-}
-
-window.showTab=function(tab){
- initialShowTab(tab);
- const main=document.getElementById('exMain');
- if(tab==='projects'||tab==='clients')portal.directory(main,tab);
- if(tab==='dashboard'){
-  const heading=main.querySelector('.dashboardHeading');
-  if(heading)heading.className='visually-hidden';
-  const old=main.querySelector('#dashClientQ'), clients=document.createElement('select');
-  clients.id=old.id;clients.add(new Option('Select Clients',''));
-  MOCK.clients.forEach(([name])=>clients.add(new Option(name)));
-  clients.onchange=drawHDash;old.replaceWith(clients);
- }
- if(tab==='questions'){
-
-
-  main.querySelectorAll('tbody tr').forEach((row,index)=>{
-    const button=row.querySelector('button');
-    button.textContent=groupDrafts.get(index)?.name || MOCK.qgroups[index][0];
-    button.onclick=()=>editQuestionGroup(main,index,defaultPrompts[index] || []);
-  });
- }
-};
 document.querySelectorAll('#svGuided .panelHd').forEach(header=>{
  if(header.textContent==='Live Track Log')header.textContent='Daily log';
 });
@@ -763,7 +637,7 @@ const sssPlan = [
   "12",
   "person",
   "Routine Duties",
-  "52- TES #0514",
+  "52- #0514",
   "full shift",
   "0000-0000-0000",
   "Noise Dose",
@@ -804,8 +678,8 @@ const sssPlan = [
  const xyz={name:'XYZ Questions',frequency:'once',all:false,questions:[
   {text:'What was the production rate for the day?',type:'Free text'},
   {text:'What was the employee’s body positioning?',type:'Select',options:'Standing\nSeated\nKneeling\nReaching overhead'},
-  {text:'Which tasks were performed while sampling?',type:'Multi-select',options:'Answer X\nAnswer Y\nAnswer Z'},
-  {text:'Was there any product drip from the liquid line?',type:'Radio',options:'Yes\nNo'}
+  {text:'What tasks did the employee perform while sampling?',type:'Multi-select',options:'Answer X\nAnswer Y\nAnswer Z'},
+  {text:'Did any product drip from the liquid line?',type:'Radio',options:'Yes\nNo'}
  ]};
  MOCK.qgroups.push([xyz.name,'4','']);groupDrafts.set(xyzIndex,xyz);
  const shortDate=iso=>iso.slice(5,7)+'/'+iso.slice(8,10)+'/'+iso.slice(2,4);
@@ -879,155 +753,119 @@ const sssPlan = [
   const label=el('label',undefined,'portalCheck'),input=el('input');input.type='checkbox';input.checked=!!checked;
   input.onchange=()=>change(input.checked);label.append(input,document.createTextNode(text));return label;
  }
- function page(title,back){
-  const host=main();host.replaceChildren();
-  if(back)host.append(button('‹ Back',back,'questionLink'));
-  const box=el('div',undefined,'portalPage');box.append(el('h2',title));host.append(box);host.scrollTop=0;return box;
- }
- function directory(host,tab){
-  const isProject=tab==='projects', rows=[...(isProject?projectList:clients).values()];
-  host.replaceChildren();const head=el('div',undefined,'platformToolbar'), search=el('input');search.type='search';search.placeholder=isProject?'Search projects':'Search clients';search.setAttribute('aria-label',search.placeholder);
-  head.append(el('h2',isProject?'Projects':'Client'),search,button(isProject?'New project':'New client',()=>isProject?wizard():editClient()));host.append(head);
-  const table=el('table'), tr=table.createTHead().insertRow();for(const name of (isProject?['Project name','Job number','Client name','Recent activity','Actions']:['Name','Address','Recent activity']))tr.append(el('th',name));
-  const body=table.createTBody(),pager=el('p',undefined,'platformPager');
-  function render(){body.replaceChildren();
-   for(const item of rows){
-    const values=isProject?[item.name,item.job,clientName(item.client),item.recent]:[item.name,addressText(item.address),item.recent];
-    if(!values.join(' ').toLowerCase().includes(search.value.toLowerCase()))continue;
-    const row=body.insertRow(),open=()=>isProject?expandProjectSurvey(item.id):clientPage(item.id);
-    row.insertCell().append(button(item.name,open,'questionLink'));
-    values.slice(1).forEach(v=>row.insertCell().textContent=v||'');
-    if(isProject)row.insertCell().append(button('Edit',()=>wizard(item.id),'questionLink'));
-    row.onclick=e=>{if(!e.target.closest('button'))open();};
-   }
-   pager.textContent=body.rows.length+' of '+rows.length;
-  }
-  search.oninput=render;render();host.append(table,pager);
+ const page=(title,back,options)=>WS.page(title,back,options);
+ function directory(tab){
+  const isProject=tab==='projects',recent=v=>v||'';
+  const rows=[...(isProject?projectList:clients).values()].map(item=>isProject?
+   {cells:[item.name,'# '+String(item.job).replace(/^#\s*/,''),clientName(item.client),recent(item.recent),WS.iconBtn('Edit '+item.name,'edit',()=>wizard(item.id))],open:()=>expandProjectSurvey(item.id)}:
+   {cells:[item.name,item.address.city?[item.address.city,item.address.country].filter(Boolean).join(', '):item.address.line1||'',recent(item.recent)],open:()=>clientPage(item.id)});
+  WS.listPage(isProject?'Projects':'Client',isProject?'Search projects':'Search on client',isProject?['Project name','Job number','Client name','Recent activity','Actions']:['Name','Address','Recent Activity'],rows,WS.btn(isProject?'New Project':'New client',()=>isProject?wizard():editClient(),'','plus'));
  }
  function clientPage(id){
-  const c=clients.get(id),box=page(c.name,()=>showTab('clients'));box.append(bar(button('Edit client',()=>editClient(id))));
-  const info=card();info.append(bar(el('h3','Client: '+c.name),button('Send account invite',()=>{
-    const {dialog,body}=tourDialog('Send account invite');
-    body.append(el('p',c.contact.email?'Preview invitation for '+c.contact.email:'Add a contact email to preview an invitation.'));
-    body.append(el('p','Demo invitations stay in this browser.'));
-    if(c.contact.email)body.append(button('Simulate invite',()=>{c.invited=true;save();dialog.close();clientPage(id);}));
-    dialog.showModal();
-  })));
-  const cols=el('div',undefined,'portalColumns');for(const [title,value] of [[c.name,addressText(c.address)],['Contact information',[c.contact.person,c.contact.phone,c.contact.email].filter(Boolean).join('\n')]]){
-   const section=el('div');section.append(el('strong',title),el('p',value,'portalLines'));cols.append(section);
-  }info.append(cols);if(c.invited)info.append(el('p','Demo invitation recorded.'));box.append(info);
-  const list=card();list.append(bar(el('h3','Projects'),button('Start new project',()=>wizard(null,id))));
-  for(const p of projectList.values())if(p.client===id)list.append(button(p.name+'\nJob number: '+p.job,()=>expandProjectSurvey(p.id),'portalRow'));
-  box.append(list);
+  const c=clients.get(id),h=WS.h,box=page(c.name,()=>showTab('clients'),{wide:true,plain:true,actions:WS.btn('Edit client',()=>editClient(id),'','edit')});
+  const invite=()=>{
+   const {dialog,body}=WS.popup('Send account invite',{size:'small'});
+   body.append(h('p',{text:c.contact.email?'Preview invitation for '+c.contact.email:'Add a contact email to preview an invitation.'}),h('p',{text:'Demo invitations stay in this browser. No email is sent.'}));
+   if(c.contact.email)body.append(WS.right(WS.btn('Simulate invite',()=>{c.invited=true;save();dialog.close();clientPage(id);})));
+  };
+  const a=c.address,k=c.contact,lines=[a.line1,a.line2,[a.zip,a.city].filter(Boolean).join(' '),a.country].filter(Boolean);
+  const info=h('section',{class:'wsCard client'},h('div',{class:'wsRowHead'},h('span',{text:'Client: '+c.name}),WS.btn('Send account invite',invite)),h('div',{class:'wsSplit left'},h('div',{},h('b',{text:c.name}),lines.map(t=>h('p',{text:t}))),h('div',{},h('b',{text:'Contact information'}),h('p',{text:k.person||'No contact added'}),k.phone&&h('p',{class:'wsContact'},WS.ico('phone',16),k.phone),k.email&&h('p',{class:'wsContact'},WS.ico('mail',16),k.email))));
+  if(c.invited)info.append(h('p',{class:'wsNote',text:'Demo invitation recorded.'}));
+  const mine=[...projectList.values()].filter(p=>p.client===id);
+  box.append(h('div',{class:'wsNarrow'},info,h('section',{class:'wsCard client'},h('div',{class:'wsRowHead line'},h('h3',{class:'strong',text:'Projects'}),WS.btn('Start new project',()=>wizard(null,id))),mine.length?mine.map(p=>h('button',{type:'button',class:'wsProjectRow',onclick:()=>expandProjectSurvey(p.id)},h('span',{},p.name,h('small',{text:'Job number: '+String(p.job).replace(/^#\s*/,'')})),WS.ico('arrow'))):h('p',{class:'wsNone',text:'No items found yet.'}))));
  }
  const personFields=[['person','Contact person'],['phone','Phone'],['email','Email']];
  const addressFields=[['line1','Address line 1'],['line2','Address line 2'],['city','City'],['state','State'],['zip','Postal code'],['country','Country']];
  const recipientFields=[['person','Client contact name'],['email','Email address'],['phone','Telephone'],['company','Company name'],['location','Company address']];
- function fields(root,data,defs,disabled=false){
-  for(const [key,label] of defs)field(root,label,data[key],{key,disabled,type:key==='email'?'email':'text',multi:key==='location',oninput:v=>data[key]=v});
+ /* Groups of two field names share a row, as they do in the software. */
+ function fields(root,data,defs,{disabled=false,required=[],labels={}}={}){
+  const made=Object.fromEntries(defs.map(([key,label])=>[key,WS.input({label:labels[key]||label,value:data[key],disabled,required:required.includes(key),type:key==='email'?'email':'text',multi:key==='location',max:key==='location'?400:160,oninput:v=>{data[key]=v;}})]));
+  const pairs={city:'state',zip:'country',...(made.company?{email:'phone'}:{})},used=new Set();
+  for(const [key] of defs){if(used.has(key))continue;const mate=made[pairs[key]];if(mate){used.add(pairs[key]);root.append(WS.row(made[key],mate));}else root.append(made[key]);}
+  return Object.values(made);
  }
  function editClient(id){
-  const old=clients.get(id),c=old?copy(old):{id:crypto.randomUUID(),name:'',address:{},contact:{}};
-  const box=page(old?'Edit '+c.name:'New client',()=>old?clientPage(id):showTab('clients'));
-  const form=el('form',undefined,'portalCard');field(form,'Client name',c.name,{required:true,oninput:v=>c.name=v});
-  fields(form,c.contact,personFields);fields(form,c.address,addressFields);
-  const submit=el('button','Save client','btn');form.append(submit);box.append(form);
-  form.onsubmit=e=>{e.preventDefault();if(!c.name.trim())return;c.name=c.name.trim();clients.set(c.id,c);save();clientPage(c.id);};
+  const old=clients.get(id),c=old?copy(old):{id:crypto.randomUUID(),name:'',address:{},contact:{}};c.recipient||={};
+  const box=page(old?'Update '+c.name:'Add new Client',()=>old?clientPage(id):showTab('clients'));
+  const name=WS.input({label:'Company name',value:c.name,required:true,oninput:v=>{c.name=v;}}),where=WS.card(),who=WS.card('Client Contact Details'),coc=WS.card('Chain of Custody Recipient Details',WS.h('small',{class:'wsHelp',text:'Note: Telephone (without international code)'}));
+  const needed=[name,...fields(where,c.address,addressFields,{required:['line1','city','state','zip','country'],labels:{state:'State/Province'}}),...fields(who,c.contact,[['person','Contact person'],['email','Email address'],['phone','Phone number']],{required:['person','email']}),...fields(coc,c.recipient,recipientFields)];
+  const submit=WS.btn('Save client',()=>{
+   c.name=c.name.trim();if([...clients.values()].some(x=>x.id!==c.id&&x.name.toLowerCase()===c.name.toLowerCase()))return WS.toast('A client with that name already exists.');
+   c.recent=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});
+   if(old&&old.name!==c.name)records.forEach(r=>{if(projectList.get(r.project)?.client===c.id)r.client=c.name;});
+   clients.set(c.id,c);save();clientPage(c.id);});
+  box.append(WS.card(null,name),where,who,coc,WS.right(submit));WS.gate(submit,box,()=>needed);
  }
- const agencies=['OSHA','NIOSH','ACGIH'];
+ const agencies=['OSHA','NIOSH','ACGIH','ACGIH Calculated','DFG','EPA','MSHA','OARS','TNOSHA'];
  const noiseFlags=['Scale Regulatory OEL (For OSHA PEL)','Scale Regulatory Action Level (For OSHA HCP)','Scale non-Regulatory OEL (For ACGIH/NIOSH)'];
  const chemicalFlags=['Apply Brief and Scala method to OEL','Apply Brief and Scala method to Action Level'];
  function wizard(id,clientId){
-  const original=projectList.get(id),p=original?copy(original):makeProject(crypto.randomUUID(),'','',clientId||clients.keys().next().value);
-  if(!original)p.groups=[];
-  const exit=()=>clientId?clientPage(clientId):showTab('projects');
+  const original=projectList.get(id),p=original?copy(original):{...makeProject(crypto.randomUUID(),'','',clientId||clients.keys().next().value),client:clientId||'',contact:{},address:{},noise:'',chemical:'',groups:[]};
+  const exit=()=>clientId?clientPage(clientId):showTab('projects'),h=WS.h;
   const names=['Project information','Contact information','Question information','Hazards'];
   let step=0;
   function draw(){
-   const box=page(original?'Update '+original.name:'New project',exit);
-   const nav=el('nav',undefined,'portalSteps');nav.setAttribute('aria-label','Project setup');
-   names.forEach((label,i)=>{const b=button((i+1)+'  '+label,()=>go(i),'portalStep');if(step===i)b.setAttribute('aria-current','step');nav.append(b);});box.append(nav);
-   const form=el('form');form.onsubmit=e=>{e.preventDefault();commit();};box.append(form);
-   const status=el('p');status.setAttribute('role','status');
-   function go(i){if(i>step&&!form.reportValidity())return;step=i;draw();}
-   function commit(){
-    if(!form.reportValidity())return;
-    p.name=p.name.trim();p.job=p.job.trim();
-    if(!p.name||!p.job){step=0;draw();return;}
-    if([...projectList.values()].some(other=>other.id!==p.id&&other.name.toLowerCase()===p.name.toLowerCase())){
-     status.textContent='Choose a unique project name.';return;
-    }
-    p.recent=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});
-    projectList.set(p.id,p);save();expandProjectSurvey(p.id);switchSubTab('ex','project_dash');
-   }
+   const box=page(original?'Update '+original.name:'Add new Project',exit),area=h('div'),go=i=>{step=i;draw();};
+   box.append(WS.steps(names,step,go),area);
+   const text=(label,key,extra={})=>WS.input({label,value:p[key],oninput:v=>{p[key]=v;},...extra});
    if(step===0){
-    const section=card();field(section,'Project name *',p.name,{key:'name',required:true,oninput:v=>p.name=v});
-    field(section,'Client *',p.client,{key:'client',required:true,choices:[...clients].map(([key,c])=>[key,c.name]),oninput:v=>p.client=v});
-    field(section,'Job number *',p.job,{key:'job',required:true,oninput:v=>p.job=v});
-    field(section,'Project description (if applicable)',p.description,{key:'description',multi:true,oninput:v=>p.description=v});form.append(section);
+    area.append(WS.card(null,text('Project name','name',{required:true}),WS.pick({label:'Client',search:true,required:true,value:p.client,options:[...clients].map(([key,c])=>[key,c.name]),onchange:v=>{p.client=v;}}),text('Job number','job',{required:true}),text('Project description (if applicable)','description',{multi:true,max:1000})));
    }else if(step===1){
     const c=clients.get(p.client);
     for(const [flag,key,label,defs,inherited] of [
-     ['sameContact','contact','Is the contact information the same as the client?',personFields,c.contact],
-     ['sameAddress','address','Is the address information the same as the client?',addressFields,c.address],
-     ['sameRecipient','recipient','Is the chain of custody recipient the same as the client?',recipientFields,{...c.contact,company:c.name,location:addressText(c.address)}]
+     ['sameContact','contact','Is the contact information the same as the client?',personFields,c?.contact],
+     ['sameAddress','address','Is the address information the same as the client?',addressFields,c?.address],
+     ['sameRecipient','recipient','Is the chain of custody recipient the same as the client?',recipientFields,c&&clientRecipient(c)]
     ]){
-     const section=card();section.append(checkbox(label,p[flag],checked=>{p[flag]=checked;draw();}));
-     if(key==='recipient')section.append(el('small','Enter the telephone number without the international code.'));
-     fields(section,p[flag]?inherited:p[key],defs,p[flag]);form.append(section);
+     const section=WS.card(null,WS.tick(label,p[flag],checked=>{p[flag]=checked;draw();},!c));
+     if(key==='recipient')section.append(h('small',{class:'wsHelp',text:'Note: Telephone (without international code)'}));
+     const same=p[flag]&&c;fields(section,same?{...inherited}:p[key],defs,{disabled:!!same});area.append(section);
     }
    }else if(step===2){
     for(const frequency of ['once','each']){
-     const section=card(frequency==='once'?'Select a global question group':'Select a daily question group');
      const candidates=MOCK.qgroups.map((_,i)=>i).filter(i=>(group(i).all?'once':group(i).frequency)===frequency);
      const ordered=[...p.groups.filter(i=>candidates.includes(i)),...candidates.filter(i=>!p.groups.includes(i))];
-     for(const [index,i] of ordered.entries()){
-      const g=group(i),row=el('div',undefined,'portalGroup');
-      row.append(checkbox(g.name,g.all||p.groups.includes(i),checked=>{p.groups=checked?[...p.groups,i]:p.groups.filter(x=>x!==i);draw();}));
-      if(g.all)row.querySelector('input').disabled=true;
-      const move=(from,to)=>{
-       const order=p.groups.filter(x=>x!==from),pos=order.indexOf(to);if(pos<0)return;
-       order.splice(pos+(p.groups.indexOf(from)<p.groups.indexOf(to)?1:0),0,from);p.groups=order;draw();
-      };
-      if(p.groups.includes(i)){
-       row.draggable=true;row.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));
-       row.ondragover=e=>e.preventDefault();row.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));if(from!==i&&ordered.includes(from)&&p.groups.includes(from))move(from,i);};
-       for(const [label,delta] of [['↑',-1],['↓',1]]){
-        const dest=ordered[index+delta],b=button(label,()=>move(i,dest),'portalSmall');b.disabled=!p.groups.includes(dest);
-        b.setAttribute('aria-label',(delta<0?'Move up ':'Move down ')+g.name);row.append(b);
-       }
-      }
-      section.append(row);
-     }form.append(section);
+     const move=(from,to)=>{
+      const order=p.groups.filter(x=>x!==from),pos=order.indexOf(to);if(pos<0)return;
+      order.splice(pos+(p.groups.indexOf(from)<p.groups.indexOf(to)?1:0),0,from);p.groups=order;draw();
+     };
+     area.append(WS.card(null,h('p',{class:'wsType',text:frequency==='once'?'Select a global question group':'Select a daily question group'}),h('table',{class:'wsPlain wsOrder'},h('thead',{},h('tr',{},['Ordering','Question groups','Group type'].map(t=>h('th',{text:t})))),h('tbody',{},ordered.map((i,index)=>{
+      const g=group(i),on=g.all||p.groups.includes(i),box=WS.tick('',on,checked=>{p.groups=checked?[...p.groups,i]:p.groups.filter(x=>x!==i);draw();},g.all);box.querySelector('input').setAttribute('aria-label','Use '+g.name);
+      const grip=WS.iconBtn('Reorder '+g.name+'. Use the arrow keys.','drag',null);grip.disabled=!p.groups.includes(i);
+      grip.onkeydown=e=>{const d={ArrowUp:-1,ArrowDown:1}[e.key];if(!d)return;e.preventDefault();const to=ordered[index+d];if(p.groups.includes(to)){move(i,to);[...document.querySelectorAll('.wsOrder button')].find(b=>b.title===grip.title)?.focus();}};
+      const line=h('tr',{},h('td',{},h('span',{class:'wsGrip'},grip,box)),h('td',{text:g.name}),h('td',{text:g.all?'All projects':frequency==='each'?'Daily':''}));
+      if(p.groups.includes(i)){line.draggable=true;line.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));line.ondragover=e=>e.preventDefault();line.ondrop=e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));if(from!==i&&ordered.includes(from)&&p.groups.includes(from))move(from,i);};}
+      return line;
+     })))));
     }
    }else{
-    for(const [title,key,choices,flags] of [['Default Noise OEL','noise',['OSHA HCP','OSHA PEL','ACGIH','NIOSH'],noiseFlags],['Default Chemical OEL','chemical',agencies,chemicalFlags]]){
-     const section=card(title);field(section,'OEL agency',p[key],{choices,oninput:v=>p[key]=v});
-     for(const text of flags){const cb=checkbox(text,p.flags[text],v=>p.flags[text]=v);cb.classList.add('portalToggle');section.append(cb);}form.append(section);
+    for(const [title,key,empty,list,flags] of [['Default Noise OEL','noise','Select Noise OEL agency',WS.noiseNames(),noiseFlags],['Default Chemical OEL','chemical','Select OEL agency',WS.agencyNames(),chemicalFlags]]){
+     const options=[['',empty],...new Set([...list,p[key]].filter(Boolean))];
+     area.append(h('h3',{class:'wsAgency',text:title}),h('div',{class:'wsAgencyPick'},WS.pick({label:'OEL agency',value:p[key],empty,options,onchange:v=>{p[key]=v;draw();}})),...flags.map(t=>WS.toggle(t,p.flags[t],v=>{p.flags[t]=v;},!p[key])));
     }
-    const ex=card('Hazards of concern');
-    for(const [i,item] of p.exceptions.entries())ex.append(bar(el('span',item.hazard+' · '+item.agency),button('Remove',()=>{p.exceptions.splice(i,1);draw();},'questionLink')));
-    ex.append(button('Add exceptions',()=>{
-     const {dialog,body}=tourDialog('Add exception'),f=el('form');
-     const hazard=field(f,'Hazard','',{choices:['',...catalog.map(pair=>pair[1])],required:true}),agency=field(f,'OEL agency',p.chemical,{choices:agencies});
-     f.append(el('button','Add exception','btn'));body.append(f);dialog.showModal();
-     f.onsubmit=e=>{e.preventDefault();if(!f.reportValidity())return;const entry={hazard:hazard.value,agency:agency.value};p.exceptions=p.exceptions.filter(x=>x.hazard!==entry.hazard);p.exceptions.push(entry);dialog.close();draw();};
-    }));form.append(ex);
+    area.append(h('h3',{class:'wsAgency',text:'Hazards of concern'}));
+    p.exceptions.forEach((item,i)=>{
+     const inner=h('div',{},WS.row(WS.pick({label:'Search hazard',search:true,value:item.hazard,options:item.hazard&&!WS.HAZ[item.hazard]?[[item.hazard,item.hazard],...WS.hazardOptions()]:WS.hazardOptions(),onchange:v=>{item.hazard=v;}}),WS.pick({label:'OEL source',value:item.agency,options:[...new Set([...WS.agencyNames(),item.agency].filter(Boolean))],onchange:v=>{item.agency=v;}})),...[['scaleOel',chemicalFlags[0]],['scaleAl',chemicalFlags[1]]].map(([k,t])=>WS.toggle(t,item[k],v=>{item[k]=v;})));
+     area.append(h('section',{class:'wsCard'},h('div',{class:'wsRowHead'},h('b',{text:'Hazard '+(i+1)}),h('span',{class:'gap'}),WS.iconBtn('Remove hazard '+(i+1),'trash',()=>{p.exceptions.splice(i,1);draw();}),WS.iconBtn('Collapse hazard '+(i+1),'down',e=>{inner.hidden=!inner.hidden;e.currentTarget.setAttribute('aria-expanded',String(!inner.hidden));})),inner));
+    });
+    area.append(h('div',{class:'wsCenter'},WS.btn('Add exceptions',()=>{p.exceptions.push({hazard:'',agency:''});draw();})));
    }
-   const prev=button('Previous',()=>go(step-1)),next=button('Next',()=>go(step+1));prev.disabled=step===0;next.disabled=step===3;form.append(bar(prev,next));
-   const footer=bar();if(original){
-    footer.append(button('Delete project',()=>{
-     const {dialog,body}=tourDialog('Delete project');body.append(el('p','Delete '+original.name+' and its records from this demo?'),bar(button('Cancel',()=>dialog.close()),button('Delete project',()=>{
-      projectList.delete(id);removeDeletedSamples();save();dialog.close();exit();
-     },'portalDanger')));dialog.showModal();
-    },'portalDanger'));
-   }
-   if(original?.locks.length){
-    const del=footer.querySelector('.portalDanger');del.disabled=true;del.title='This project contains locked dates.';
-   }
-   footer.append(button('Save project',commit));form.append(footer,status);
+   const prev=WS.btn('Previous',()=>go(step-1),'teal'),next=WS.btn('Next',()=>go(step+1));prev.disabled=step===0;next.disabled=step===3;
+   const commit=WS.btn(original?'Save project':'Save new project',()=>{
+    p.name=p.name.trim();p.job=p.job.trim();p.exceptions=p.exceptions.filter(x=>x.hazard);
+    if([...projectList.values()].some(other=>other.id!==p.id&&other.name.toLowerCase()===p.name.toLowerCase()))return WS.toast('Choose a unique project name.');
+    if(!original){const c=clients.get(p.client);if(!p.contact.person&&!p.sameContact)p.sameContact=true;if(!p.address.line1&&!p.sameAddress)p.sameAddress=true;p.noise||='OSHA HCP';p.chemical||='OSHA';c.recent=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});}
+    records.forEach(r=>{if(r.project===p.id)r.client=clientName(p.client);});
+    p.recent=new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'});
+    projectList.set(p.id,p);save();expandProjectSurvey(p.id);switchSubTab('ex','project_dash');
+   });
+   const remove=original&&WS.btn('Delete project',()=>WS.confirmBox('Delete '+original.name+' and its records from this demo?',()=>{projectList.delete(id);removeDeletedSamples();save();exit();}),'danger');
+   if(remove&&original.locks.length){remove.disabled=true;remove.title='This project contains locked dates.';}
+   box.append(WS.right(prev,next),h('div',{class:'wsFoot'},remove||h('span'),commit));
+   WS.gate(commit,box,()=>[{ok:()=>!!p.name.trim()&&!!p.job.trim()&&clients.has(p.client)}]);
   }draw();
  }
+ const clientRecipient=c=>{const own=c.recipient||{};return Object.values(own).some(Boolean)?own:{...c.contact,company:c.name,location:addressText(c.address)};};
  function removeDeletedSamples(){for(let i=records.length-1;i>=0;i--)if(!projectList.has(records[i].project))records.splice(i,1);}
  removeDeletedSamples();
  for(const r of records){const saved=projectList.get(r.project)?.recordChanges?.[r.originalId];if(saved)Object.assign(r,saved);}
@@ -1035,37 +873,15 @@ const sssPlan = [
   host.querySelector('.portalLockNotice')?.remove();
   if(locked(p)){const n=el('p','Project locked for '+p.day+'. Records for this date are read-only.','portalLockNotice');n.setAttribute('role','status');host.prepend(n);}
  }
- function lockDialog(container,p){
-  const {dialog,body}=tourDialog('Project lock');body.classList.add('portalDialog');
-  body.append(el('h2','Project lock'),el('p','Lock a project for an inclusive date range. During a locked period, subjects, samples, analysis results, sampling plan scenarios, log notes, weather conditions and question answers are read-only.'),el('p','Project administrators can add multiple lock periods.'));
-  const list=el('ul');body.append(list);
-  const f=el('form');f.className='portalCard';const from=field(f,'Start date','',{type:'date',required:true}),to=field(f,'End date','',{type:'date',required:true});
-  const msg=el('p');msg.setAttribute('role','status');
-  from.oninput=()=>{to.min=from.value;};f.append(el('button','Add project lock','btn'),msg);body.append(f);
-  function paint(){
-   list.replaceChildren();for(const [start,end] of p.locks)list.append(el('li',start+' – '+end));
-  }
-  f.onsubmit=e=>{e.preventDefault();if(!f.reportValidity())return;
-   if(p.locks.some(([a,b])=>a<=to.value&&from.value<=b)){msg.textContent='This period overlaps an existing lock.';return;}
-   p.locks.push([from.value,to.value]);p.locks.sort();save();paint();lockNotice(container,p);f.reset();to.min='';msg.textContent='Project lock added.';
-  };paint();dialog.showModal();
- }
- function overview(host,p,samples){
-  host.replaceChildren(el('h2',p.name));const grid=el('div',undefined,'projectOverview');
-  const info=card(p.job);info.append(el('strong',p.name),el('p',addressText(address(p)),'portalLines'),button('Edit project',()=>wizard(p.id),'questionLink'));
-  const info2=card('Contact information');info2.append(el('p',Object.values(contact(p)).filter(Boolean).join('\n'),'portalLines'));grid.append(info,info2);
-  const plan=card('Sampling Plan'),days=[...new Set(samples.map(s=>s.date))].sort((a,b)=>isoDate(a).localeCompare(isoDate(b)));
-  const planned=p.plan.reduce((total,row)=>total+(Number(row[9])||0),0);
-  plan.append(button('Manage sampling plan',()=>planDialog(host,p)),el('p','First survey date: '+(days[0]||'—')),el('p','Samples taken: '+samples.length+' / '+planned));
-  if(days.length)plan.insertAdjacentHTML('beforeend',planChart(samples,days,planned));
-  const employees=card('Employee Plan');const counts=new Map();
-  for(const r of p.plan)if(String(r[3]).toLowerCase()==='person')counts.set(r[1],(counts.get(r[1])||0)+(Number(r[9])||0));
-  for(const [name,n] of counts)employees.append(bar(el('span',name),el('span',String(n))));
-  if(!counts.size)employees.append(el('p','No employees planned.'));
-  grid.append(plan,employees);host.append(grid,el('h3','Survey days'));
-  host.insertAdjacentHTML('beforeend',tbl(['Survey date','Sampler','Finished samples'],days.map(date=>[date,'Sam Davidson',samples.filter(s=>s.date===date).length])));
-  if(!days.length)host.append(el('p','No survey days recorded.'));
-  host.append(el('h3','Finished samples'));host.insertAdjacentHTML('beforeend',finishedTable(samples));
+ function lockDialog(container,p,done){
+  const {dialog,body}=WS.popup('Project lock',{size:'wide'}),h=WS.h;
+  const from=WS.input({label:'Start date',type:'date',required:true}),to=WS.input({label:'End date',type:'date',required:true});
+  const add=WS.btn('Add project lock',()=>{
+   const a=from.read(),b=to.read();if(!a||!b)return WS.toast('Choose a start date and an end date.');if(b<a)return WS.toast('The end date must be on or after the start date.');
+   if(p.locks.some(([x,y])=>x<=b&&a<=y))return WS.toast('This period overlaps an existing lock.');
+   p.locks.push([a,b]);p.locks.sort();save();dialog.close();lockNotice(container,p);done?.();
+  });
+  body.append(h('div',{class:'wsLockText'},h('p',{text:'This feature allows you to define a period during which the project is closed (locked). During a locked period, data within the project can no longer be added, edited or deleted.'}),h('p',{},h('b',{text:'Important:'})),h('p',{text:'Only admin users can add multiple locked periods. A project can have multiple separate locked periods.'}),h('p',{text:'Once a period is locked, the following items can no longer be added, modified or removed:'}),h('ul',{},['Subjects','Samples','Analysis results','Sample plan scenarios','Log notes','Weather conditions','Question answers'].map(t=>h('li',{text:t})))),WS.row(from,to),WS.right(add));
  }
  function drawing(host,p){
   host.replaceChildren();const title=el('h2','Drawing of the work area'),frame=el('div',undefined,'portalDrawing');
@@ -1123,41 +939,38 @@ const sssPlan = [
    }
    try{const {downloadTable}=await import('./report-export.js');await downloadTable('Prompted Questions',['Project','Survey date','Group','Question','Answer'],rows);status.textContent='Download ready.';}catch{status.textContent='Download unavailable.';}
   }
-  host.append(bar(title,bar(button('Download selected daily questions',()=>download(false)),button('Download all questions',()=>download(true)))),status);
-  const dayNav=bar(),picker=field(dayNav,'Survey date',p.day,{type:'date'});
-  function change(value){if(value){setDay(p,value);questionsView(host,p);badge(host,p);}}
-  function offset(n){const date=new Date(p.day+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+n);change(date.toISOString().slice(0,10));}
-  dayNav.prepend(button('‹',()=>offset(-1),'portalSmall'));dayNav.append(button('›',()=>offset(1),'portalSmall'));picker.onchange=()=>change(picker.value);
-  host.append(dayNav);const viewDay=p.day;
+  title.className='plain';host.append(WS.h('div',{class:'wsHead'},title,WS.h('div',{class:'wsInline'},WS.btn('Download selected daily questions',()=>download(false)),WS.btn('Download all questions',()=>download(true)))),status);
+  host.append(WS.dayNav(p,value=>{setDay(p,value);questionsView(host,p);badge(host,p);}));const viewDay=p.day;
   for(const daily of [true,false]){
    host.append(el('h3',daily?'Daily Questions':'One time Questions'));
    const matches=activeGroups.filter(([,g])=>isDaily(g)===daily);
-   if(!matches.length)host.append(el('p','No question groups assigned.'));
-   for(const [i,g] of matches){
-    const details=el('details',undefined,'portalCard'),summary=el('summary',g.name),f=el('form');
-    details.open=matches.length===1;details.append(summary,f);host.append(details);
+    for(const [i,g] of matches){
+    const details=el('details',undefined,'wsQuestions'),summary=el('summary',g.name),f=el('form');
+    details.open=matches.length===1;summary.append(WS.ico('down'));details.append(summary,f);host.append(details);
     const key=answerKey(i,g,viewDay),saved=p.answers[key],controls=[];
     const blocked=()=>locked(p,viewDay)||!!(p.answers[key]?.day&&locked(p,p.answers[key].day));
     for(const q of g.questions){
-     const id=answerId(q),value=saved?.values[id],section=el('fieldset');section.append(el('legend',q.text));f.append(section);
+     const id=answerId(q),value=saved?.values[id],stamp=el('small',saved?.at||'','wsStamp'),section=el('fieldset');f.append(section);
      const options=(q.options||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
      let read;
-     if(q.type==='Free text'||q.type==='Select'){
-      const input=el(q.type==='Free text'?'textarea':'select');input.setAttribute('aria-label',q.text);
-      if(q.type==='Select'){input.add(new Option('Select an answer',''));options.forEach(o=>input.add(new Option(o)));}
-      input.value=value||'';section.append(input);read=()=>input.value.trim();
+     if(q.type==='Free text'){const input=WS.input({label:q.text,value,multi:true,max:2000});section.append(input);read=input.read;}
+     else if(q.type==='Select'){const input=WS.pick({label:q.text,value:value||'',options});section.append(input);read=input.read;}
+     else if(q.type==='Select other'){
+      const known=!value||options.includes(value),other=WS.input({label:'Other',value:known?'':value}),input=WS.pick({label:q.text,value:known?value||'':'Other',options:[...options.filter(o=>o!=='Other'),'Other'],onchange:v=>{other.hidden=v!=='Other';}});
+      other.hidden=known;section.append(input,other);read=()=>input.read()==='Other'?other.read():input.read();
      }else{
-      const inputs=[];for(const option of (options.length?options:['Yes','No'])){
-       const label=el('label',undefined,'portalCheck'),input=el('input');input.type=q.type==='Multi-select'?'checkbox':'radio';input.name=id;input.value=option;
+      section.append(el('legend',q.text));const inputs=[];for(const option of (options.length?options:['Yes','No'])){
+       const label=el('label',undefined,'wsTickRow'),input=el('input');input.type=q.type==='Multi-select'?'checkbox':'radio';input.name=id;input.value=option;
        input.checked=Array.isArray(value)?value.includes(option):value===option;label.append(input,document.createTextNode(option));section.append(label);inputs.push(input);
       }
       read=()=>{const vals=inputs.filter(n=>n.checked).map(n=>n.value);return q.type==='Multi-select'?vals:vals[0]||'';};
      }
+     section.append(stamp);
      section.disabled=blocked();controls.push([id,read]);
     }
-    const submit=el('button','Submit','btn'),feedback=el('p');feedback.setAttribute('role','status');submit.disabled=blocked();f.append(submit,feedback);
+    const submit=el('button','Submit','wsBtn'),feedback=el('p');feedback.setAttribute('role','status');submit.disabled=blocked();f.append(submit,feedback);
     f.onsubmit=e=>{e.preventDefault();if(blocked()){feedback.textContent='This survey date is locked.';return;}
-     p.answers[key]={day:viewDay,values:Object.fromEntries(controls.map(([id,read])=>[id,read()]))};save();badge(host,p);feedback.textContent='Answers saved.';
+     p.answers[key]={day:viewDay,at:new Date().toLocaleString('en-US',{month:'short',day:'2-digit',year:'numeric',hour:'numeric',minute:'2-digit'}),values:Object.fromEntries(controls.map(([id,read])=>[id,read()]))};save();badge(host,p);f.querySelectorAll('.wsStamp').forEach(n=>{n.textContent=p.answers[key].at;});feedback.textContent='Answers saved.';
     };
    }
   }lockNotice(host,p);
@@ -1165,23 +978,12 @@ const sssPlan = [
  const catalog=[...new Map([...sssPlan,...xyPlan].map(row=>[row[7],[row[7],row[8]]])).values(),
   ['71-43-2','Benzene'],['7439-96-5','Manganese'],['67-63-0','Isopropyl Alcohol'],['630-08-0','Carbon Monoxide'],['50-00-0','Formaldehyde']];
  const optionalHeaders=['OEL Source','Action level Source'];
- function planDialog(host,p){
-  const {dialog,body}=tourDialog('Sampling Plan');body.classList.add('portalDialog');
-  dialog.classList.add('planWindow');const status=el('p');status.setAttribute('role','status');
-  function list(){
-   body.replaceChildren(bar(el('h2','Sampling Plan'),button('Import / Export',exchange)));
-   if(p.plan.length){
-    const t=el('table'),head=t.createTHead().insertRow();
-    for(const name of ['Scenario title','Job title','Hazard','Target amount'])head.append(el('th',name));
-    const tbody=t.createTBody();for(const row of p.plan){const tr=tbody.insertRow();for(const idx of [0,1,8,9])tr.insertCell().textContent=row[idx]??'';}
-    const scroller=el('div',undefined,'portalTable');scroller.append(t);body.append(scroller);
-   }else body.append(el('p','No scenarios in this plan.'));
-  }
+ function planIO(p,status){
   async function download(template){
    try{
     const {writePlan}=await import('./sampling-plan.js');const res=await fetch('assets/tour/empty-plan.xlsx');if(!res.ok)throw Error('Template unavailable.');
     const headers=template?planHeaders:p.headers;
-    const lists={'Subject type':['person','area'],'Sample type':['full shift','short term','task'],'Media':[...new Set([...xyPlan,...sssPlan].map(r=>r[5]))],
+    const lists={'Subject type':['person','area'],'Sample type':['full shift','excursion','short term','grab sample'],'Media':[...new Set([...xyPlan,...sssPlan].map(r=>r[5]))],
      'Hazard CAS-number':catalog.map(pair=>pair[0]),'Hazard':catalog.map(pair=>pair[1])};
     const bytes=writePlan(new Uint8Array(await res.arrayBuffer()),headers,template?[]:p.plan,template?lists:{});
     const a=el('a'),url=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
@@ -1203,37 +1005,28 @@ const sssPlan = [
     const rows=p.plan.map(r=>align(r,p.headers));
     const keys=new Set(rows.map(r=>JSON.stringify(r.map(String))));let added=0;
     for(const incoming of parsed.rows){const row=align(incoming,parsed.headers),key=JSON.stringify(row.map(String));if(!keys.has(key)){keys.add(key);rows.push(row);added++;}}
-    p.plan=rows;p.headers=headers;save();overview(host,p,records.filter(r=>r.project===p.id));
+    p.plan=rows;p.headers=headers;save();
     status.textContent=added+' scenario'+(added===1?'':'s')+' imported. '+(parsed.rows.length-added)+' already in the plan.';
    }catch(err){status.textContent=err.message||'Could not read this Excel file.';}finally{importing=false;}
   }
-  function exchange(){
-   body.replaceChildren(button('‹ Sampling Plan',list,'questionLink'),el('h2','Import / Export of the sampling plan'),el('p','Export all scenarios linked to this project or upload an Excel workbook to add scenarios.'),
-    el('p','Use the exact hazard names, CAS numbers and sources available in the demo.'),el('h3','Template'),button('Download the Excel template',()=>download(true)));
-   const cols=el('div',undefined,'portalColumns'),left=card('Export of the current sampling plan'),right=card('Import of the sampling plan');
-   left.append(button('Export',()=>download(false)));
-   const label=el('label','Import sampling plan','portalDrop'),input=el('input');input.type='file';input.accept='.xlsx';input.disabled=locked(p);
-   input.onchange=async()=>{await upload(input.files?.[0]);input.value='';};label.append(input);right.append(label);
-   label.ondragover=e=>e.preventDefault();label.ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0]);};
-   cols.append(left,right);body.append(cols,status);lockNotice(body,p);
-  }list();dialog.showModal();
+  return {download,upload};
  }
  function decorate(host,view){
   const p=projectList.get(host.dataset.project);if(!p)return;
   if(view==='questions')questionsView(host,p);
   if(view==='proj_info'){
-   const section=card('Project lock');section.append(button('Project lock',()=>lockDialog(host,p)));host.append(section);lockNotice(host,p);
+   WS.locks(host,p);lockNotice(host,p);
   }badge(host,p);
  }
  function recipient(id){
   const p=projectList.get(id);if(!p)return {};
-  const c=clients.get(p.client);return p.sameRecipient?{...c.contact,company:c.name,location:addressText(c.address)}:p.recipient;
+  const c=clients.get(p.client);return p.sameRecipient?clientRecipient(c):p.recipient;
  }
- return {recipient,saveSurvey:save,name:key=>projectList.get(key)?.name||key,project:key=>projectList.get(key),directory,contact,address,clientName,locked,lockNotice,setDay,shortDate,isoDate,drawing,overview,decorate,badge,saveGroups:save};
+ return {recipient,saveSurvey:save,name:key=>projectList.get(key)?.name||key,project:key=>projectList.get(key),directory,contact,address,clientName,locked,lockNotice,setDay,shortDate,isoDate,drawing,wizard,group,planIO,lockDialog,all:()=>[...projectList.values()],decorate,badge,saveGroups:save};
 })();
 
 function openSurveyLink(){
  if(location.hash==='#survey-dashboard' && portal.project('SSS Inc.'))expandProjectSurvey('SSS Inc.');
 }
 window.addEventListener('hashchange',openSurveyLink);
-openSurveyLink();
+// workspace.js opens a #survey-dashboard link once its screens are ready.

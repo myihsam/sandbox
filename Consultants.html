@@ -1449,8 +1449,10 @@ details[open] .sampleToggle:after{content:'Close sample −'}
   .brandProof { margin-top: 10px; gap: 4px 8px; font-size: .85rem; line-height: 1.4; }
 }
 </style>
-<link rel="stylesheet" href="assets/tour/tour.css">
-<script defer src="assets/tour/tour.js"></script>
+<link rel="stylesheet" href="assets/tour/tour.css?v=20261223b">
+<link rel="stylesheet" href="assets/tour/workspace.css?v=20261223b">
+<script defer src="assets/tour/tour.js?v=20261223b"></script>
+<script defer src="assets/tour/workspace.js?v=20261223b"></script>
 <link rel="stylesheet" href="/assets/card-light.css">
 <script defer src="/assets/card-light.js"></script>
 <link rel="stylesheet" href="assets/upgrade.css?v=20261223">
@@ -1727,13 +1729,14 @@ details[open] .sampleToggle:after{content:'Close sample −'}
             <div class="who"><b>Bridget Shelton</b><span>DEMO</span></div>
             <ul class="exNav" id="exNav">
               <li data-tab="dashboard" class="on"><button type="button"><span class="txt">Dashboard</span></button></li>
-              <li data-tab="clients"><button type="button"><span class="txt">Clients</span></button></li>
+              <li data-tab="clients"><button type="button"><span class="txt">Client</span></button></li>
               <li data-tab="projects"><button type="button"><span class="txt">Projects</span></button></li>
               <li data-tab="samples"><button type="button"><span class="txt">Samples</span></button></li>
               <li data-tab="media"><button type="button"><span class="txt">Sample Media</span></button></li>
               <li data-tab="instruments"><button type="button"><span class="txt">Instruments</span></button></li>
               <li data-tab="calibration"><button type="button"><span class="txt">Calibration</span></button></li>
               <li data-tab="questions"><button type="button"><span class="txt">Question groups</span></button></li>
+              <li data-tab="oel"><button type="button"><span class="txt">OEL Table</span></button></li>
             </ul>
           </div>
           <div class="exMain" id="exMain"></div>
@@ -2504,7 +2507,7 @@ return `<table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><
 function pager(total){
 return `<div style="display:flex;justify-content:flex-end;align-items:center;gap:26px;font-size:1rem;color:var(--ink-soft);padding:14px 6px"><span>Rows per page: 10</span><span>1–10 of ${total.toLocaleString()}</span><span>&lt;&nbsp;&nbsp;&nbsp;&gt;</span></div>`;
 }
-const shiftTypes=['Full Shift','Short Term','Task'];
+const shiftTypes=['Full Shift','Short Term','Excursion'];
 const originalOwners=[0,0,3,5,2,4,0,1];
 const records=[];
 function addFinished(projectIndex,row){
@@ -2512,9 +2515,9 @@ function addFinished(projectIndex,row){
  const [id,subject,hazard,shift,date,result]=row;
  const percent=parseFloat(result)||0;
  const category=percent>100?0:percent>=50?1:percent>=10?2:percent>=1?3:4;
- const duration={'Full Shift':480,'Short Term':15,'Task':90}[shift];
+ const duration={'Full Shift':480,'Short Term':15,'Excursion':30}[shift];
  records.push({project,client,id,subject,hazard,shift,date,result,category,duration,
-  end:duration===480?'3:00 PM':duration===15?'7:15 AM':'8:30 AM',
+  end:duration===480?'3:00 PM':duration===15?'7:15 AM':'7:30 AM',
   instrument:hazard.startsWith('Noise')?'Noise dosimeter':hazard==='Carbon Monoxide'?'CO monitor':'Personal sampling pump'});
 }
 MOCK.samples.forEach((row,i)=>addFinished(originalOwners[i],[...row.slice(0,2),row[2]==='Noise'?'Noise Dose':row[2],row[3]==='Full shift'?'Full Shift':'Short Term',...row.slice(4)]));
@@ -3023,7 +3026,7 @@ instruments:'<path d="M232,152v24a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V153.13C24,95.65
 calibration:'<path d="M128,80a24,24,0,1,1-24-24A24,24,0,0,1,128,80Zm40,72a24,24,0,1,0,24,24A24,24,0,0,0,168,152Z" opacity="0.2"/><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/>',
 questions:'<path d="M216,64V192H128V64Z" opacity="0.2"/><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/>'
 };
-document.querySelectorAll('#exNav li').forEach(li=>{li.querySelector('button').insertAdjacentHTML('afterbegin','<svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+icons[li.dataset.tab]+'</svg>');});
+document.querySelectorAll('#exNav li').forEach(li=>{li.querySelector('button').insertAdjacentHTML('afterbegin','<svg class="k24-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">'+(icons[li.dataset.tab]||'')+'</svg>');});
 })();
 </script>
 
