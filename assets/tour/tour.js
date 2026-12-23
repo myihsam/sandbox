@@ -258,23 +258,11 @@ document.addEventListener('click', event => {
 });
 
 // Question groups saved in this browser, keyed by their position in the list.
-const groupDrafts = new Map();
+const groupDrafts = new Map(DEMO.groups.map((g,i)=>[i,g]));
 
-// The marketing page loads the tour after its inline workspace initialization.
-const defaultPrompts=[
- ['Are there 5 workers in the confined space?','What is the catalyst?'],
- ['What changed during the survey?'],
- ['What did the crew ask?','How was the question resolved?'],
- ['Where did blasting occur?','Which media were used?','Who was observed?','Which controls were in use?'],
- ['Which tasks were sampled?','When did the shift start?','Were there interruptions?'],
- ['Who was on site?','What work took place?','What follow-up is needed?'],
- ['Which samples are planned for the turnaround?'],
- ['Which welding tasks and controls were observed?'],
- ['Which area was sampled?','What was the sample ID?','When did sampling finish?','What field observations were recorded?']
- ];
 const initialSwitchTab = window.switchSubTab;
 const initialQuestionForms = window.renderQuestionGroups;
-const areaSubjects=new Set(['Garage','Welding Bay A','Boiler Room','Paint Booth 2','Loading Dock']);
+const areaSubjects=new Set(DEMO.areas);
 const weatherEntries=new Map();
 const surveyDrafts=new Map();
 
@@ -423,20 +411,25 @@ function projectWorkspace(container,tab){
  function seededNotes(list){
   if(projectNotes.has(noteKey()))return projectNotes.get(noteKey());
   if(!list.length)return [];
-  const subject=list[0].subject,sample=list[0].id;
-  const rows=project==='SSS Inc.'?[
+  if(project!=='SSS Inc.'||day.value!=='11/19/26')return DEMO.notes(list.filter(r=>r.data&&!r.added));
+  const rows=[
+   ['08:04','S','Sam Garrison','Started #1-SG-Test on @Mark S and #BerylliumSample1 on @Sam. Both pumps pre-calibrated.'],
+   ['11:30','S','Sam Garrison','Checked $BerylliumSample1, 2.000 L/min and holding.'],
    ['13:12','S','Sam Garrison','@Mark S Which station did you move to after lunch?'],
    ['13:18','M','Mark S','Packing station 2. I moved over at 13:15.'],
-   ['16:20','S','Sam Garrison',sample+' is labeled. The field sheet is in the sample bag.']
-  ]:[
-   ['08:05','S','Sam Davidson','Field sheet started for '+subject+'.'],
-   ['08:12','S','Sam Davidson','Recorded '+sample+' on the field sheet.']
+   ['16:20','S','Sam Garrison','#1-SG-Test is labeled. The field sheet is in the sample bag.']
   ];
   return rows;
  }
  const composer=document.createElement('form');composer.className='dlComposer';
  composer.innerHTML='<input aria-label="Daily log entry" placeholder="Type a message…"><input type="file" hidden aria-label="Select attachment">';
  const field=composer.firstElementChild,file=composer.lastElementChild;
+ const dayList=()=>samples.filter(r=>r.date===day.value);
+ const tags=WS.tagger(field,()=>{
+  const list=dayList(),subjects=[...new Set([...list.map(r=>r.subject),...Object.keys(data.subjectInfo||{}).filter(k=>k.startsWith(day.value+'|')).map(k=>k.slice(day.value.length+1))])];
+  const runs=list.map(r=>[r.id.slice(1),r.subject+' · '+r.hazard]),tools=[...new Set(list.map(r=>r.instrument))].map(n=>[n,'Instrument · '+list.filter(r=>r.instrument===n).length+' sample'+(list.filter(r=>r.instrument===n).length===1?'':'s')]);
+  return {'@':subjects.map(n=>[n,WS.isArea(data,n)?'Area':'Person'+(WS.people(data)[n]?' · #'+WS.people(data)[n]:'')]),'#':[...(runs.length?[['ALL Samples','Everything collected today']]:[]),...runs],'$':[...(runs.length?[['ALL Samples','Mark every sample checked']]:[]),...runs,...tools]};
+ });
  const attach=uiButton('Attach file',()=>file.click(),'iconOnly','clip'),send=uiButton('Send message',null,'iconOnly','send');send.type='submit';
  composer.append(attach,send);
  const attachment=document.createElement('span');attachment.className='attachmentName';attachment.hidden=true;
@@ -454,8 +447,9 @@ function projectWorkspace(container,tab){
    finally{send.disabled=portal.locked(data);}
   }
   if(key!==noteKey()||portal.locked(data,iso))return;
-  const notes=seededNotes(samples.filter(r=>r.date===day.value)).slice(),sender=project==='SSS Inc.'?'Sam Garrison':'Sam Davidson';
-  notes.push([new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),'S',sender,value,asset]);
+  const notes=seededNotes(samples.filter(r=>r.date===day.value)).slice(),sender=WS.me().name;
+  const time=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});notes.push([time,sender[0],sender,value,asset]);
+  for(const [mark,name] of tags.find(value))if(mark==='$')for(const r of dayList())if(name==='ALL Samples'||r.id.slice(1)===name||r.instrument===name)WS.checkSample(r,time);
   projectNotes.set(key,notes);portal.saveSurvey();field.value='';file.value='';file.onchange();render();const feed=container.querySelector('.dlFeed');feed.scrollTop=feed.scrollHeight;
  };
  function paintNotes(list,when){
@@ -465,9 +459,9 @@ function projectWorkspace(container,tab){
    const meta=document.createElement('header');meta.innerHTML='<i></i><span></span><time></time>';
    meta.children[0].textContent=initial.slice(0,1);meta.children[1].textContent=name;
    meta.children[2].textContent=when.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+time;
-   const bubble=document.createElement('div');bubble.className='logBubble';const words=document.createElement('span');words.textContent=text;bubble.append(words);
+   const bubble=document.createElement('div');bubble.className='logBubble';const words=document.createElement('span');words.append(...tags.paint(text,(mark,tag)=>{const r=list.find(x=>x.id.slice(1)===tag);if(mark==='@')WS.subjectView(data,day.value,WS.isArea(data,tag)?'area':'person',tag,()=>{});else if(r)openFinished(r.id);}));bubble.append(words);
    if(asset?.url?.startsWith('data:')){const link=document.createElement('a');link.download=asset.name;link.href=asset.url;link.textContent=asset.name;bubble.append(link);}
-   if(name===(project==='SSS Inc.'?'Sam Garrison':'Sam Davidson')){
+   if(name===WS.me().name){
     const edit=uiButton('Edit comment',()=>editFields('Edit comment',[{label:'Comment',value:text}],([value])=>{
      if(portal.locked(data))return 'This date is locked.';const current=seededNotes(list).slice();current[index]=[time,initial,name,value,asset];projectNotes.set(noteKey(),current);portal.saveSurvey();render();
     }),'iconOnly','edit');edit.disabled=portal.locked(data);bubble.append(edit);
@@ -497,7 +491,7 @@ function projectWorkspace(container,tab){
     const tile=document.createElement('div');tile.className='sampleCard';
     if(r.category===null||r.category===undefined)tile.classList.add('pending');tile.innerHTML='<div class="sampleTop"><b>'+esc(r.id)+'</b><span>'+esc(r.instrument)+'</span></div><div class="sampleLines"></div>';
     tile.firstChild.append(uiButton('Open sample',()=>openFinished(r.id),'openS'));
-    const done=!r.running,scored=r.category!==null&&r.category!==undefined;const lines=['Sample type: '+r.shift.toLowerCase(),'Hazards: '+r.hazard+',','Start time: '+((r.start||'').match(/\((.+)\)/)?.[1]||r.start||'07:00 am')+'.','Last check: '+(r.details?.lastCheck||'Has not been checked'),done?'Sample has finished.':'Sample is running.'];if(done&&scored)lines.push('Sample has finished and has results.');
+    const done=!r.running,scored=r.category!==null&&r.category!==undefined;const lines=['Sample type: '+r.shift.toLowerCase(),'Hazards: '+r.hazard+',','Start time: '+((r.start||'').match(/\((.+)\)/)?.[1]||r.start||'07:00 am')+'.','Last check: '+(r.lastCheck||'Has not been checked'),done?'Sample has finished.':'Sample is running.'];if(done&&scored)lines.push('Sample has finished and has results.');
     tile.lastChild.textContent=lines.join('\n');area.append(tile);
    }
    card.append(head,area);cards.append(card);
@@ -508,8 +502,9 @@ function projectWorkspace(container,tab){
  const cardsHost=container.querySelector('.panelBd');
  const weather=container.querySelector('.svGrid section:last-child .panel:last-child');
  const weatherButton=document.createElement('button');weatherButton.className='openS';weatherButton.textContent='Add condition';weather.append(weatherButton);
- const paintWeather=()=>{weather.querySelector('p').textContent=(weatherEntries.get(noteKey())||[]).join(' · ')||'No weather conditions added';};
- weatherButton.onclick=()=>WS.weatherForm(entry=>{if(portal.locked(data))return;weatherEntries.set(noteKey(),[...(weatherEntries.get(noteKey())||[]),entry]);portal.saveSurvey();paintWeather();});
+ const weatherNow=()=>weatherEntries.get(noteKey())||(dayList().length?DEMO.weather(portal.isoDate(day.value)):[]);
+ const paintWeather=()=>{const now=weatherNow();weather.querySelector('p').hidden=!!now.length;weather.querySelectorAll('.wsSky').forEach(n=>n.remove());weather.querySelector('p').after(...now.map(WS.sky));};
+ weatherButton.onclick=()=>WS.weatherForm(entry=>{if(portal.locked(data))return;weatherEntries.set(noteKey(),[...weatherNow(),entry]);portal.saveSurvey();paintWeather();});
  const dateInput=document.createElement('input');dateInput.type='date';dateInput.value=data.day;dateInput.setAttribute('aria-label','Choose survey date');const picker=document.createElement('label');picker.className='calendarPick';picker.innerHTML=icon('calendar');picker.append(dateInput);day.after(picker);
  for(const delta of [-1,1]){
   const b=uiButton(delta<0?'Previous day':'Next day',()=>{const d=new Date(data.day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+delta);changeDate(d.toISOString().slice(0,10));},'dayArrow');b.textContent=delta<0?'‹':'›';picker.parentElement.append(b);
@@ -669,7 +664,7 @@ const sssPlan = [
   null
  ]
 ];
- const storageKey='myih-demo-projects-v1';
+ const storageKey='myih-demo-projects-v2';
  const projectList=new Map(), clients=new Map();
  const main=()=>document.getElementById('exMain');
  const xyzIndex=MOCK.qgroups.length;
@@ -685,11 +680,12 @@ const sssPlan = [
  const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);};
  const copy=o=>JSON.parse(JSON.stringify(o));
  const clientName=id=>clients.get(id)?.name||'';
- const group=i=>groupDrafts.get(i)||{name:MOCK.qgroups[i][0],frequency:MOCK.qgroups[i][2]?'each':'once',questions:defaultPrompts[i].map(text=>({type:'Free text',text}))};
+ const group=i=>groupDrafts.get(i);
  const clientContact={person:'Alice Dignam',phone:'2155550142',email:'alice.dignam@example.com'};
  const philadelphia={line1:'442 Fairmount Ave',line2:'443 Fairmount Ave',city:'Philadelphia',state:'PA',zip:'19123',country:'United States'};
- for(const [name,location,recent] of MOCK.clients){
-  clients.set(name,{id:name,name,recent,contact:{person:'Sam Davidson',phone:'',email:''},address:{line1:location}});
+ for(const [name,,recent] of MOCK.clients){
+  const [person,line1,city,state,zip]=DEMO.people[name];
+  clients.set(name,{id:name,name,recent,contact:{person,phone:'5555550'+(110+clients.size),email:person.replace(/^Dr\. /,'').toLowerCase().replace(' ','.')+'@example.com'},address:{line1,line2:'',city,state,zip,country:'United States'}});
  }
  for(const name of ['LLL Inc.','SSS Inc.'])clients.set(name,{id:name,name,contact:{...clientContact},address:{...philadelphia},recent:'Dec 01, 2026'});
  function makeProject(id,name,job,client,recent=''){
@@ -701,14 +697,14 @@ const sssPlan = [
  }
  for(const [name,job,client,recent] of MOCK.projects){
   const p=makeProject(name,name,job,client,recent);
-  p.groups=[0,1,5];projectList.set(name,p);
+  Object.assign(p,DEMO.setup[name]);projectList.set(name,p);
  }
  for(const [name,job,client] of [['XY98 Company','9988888','LLL Inc.'],['XYA Company','New_job_number','LLL Inc.'],['LLL Inc.','15435','LLL Inc.'],['SSS Inc.','SSS-2026','SSS Inc.']]){
   const p=makeProject(name,name,job,client,'Dec 01, 2026');
-  p.address.line2='';projectList.set(name,p);
+  p.address.line2='';Object.assign(p,DEMO.setup[name]);p.groups=[...p.groups,xyzIndex];projectList.set(name,p);
  }
- Object.assign(projectList.get('XY98 Company'),{description:'yu',plan:copy(xyPlan),day:'2026-12-01'});
- Object.assign(projectList.get('SSS Inc.'),{plan:copy(sssPlan),baseDrawing:true,day:'2026-11-19'});
+ Object.assign(projectList.get('XY98 Company'),{plan:[...copy(xyPlan),...projectList.get('XY98 Company').plan]});
+ Object.assign(projectList.get('SSS Inc.'),{plan:[...copy(sssPlan),...projectList.get('SSS Inc.').plan],baseDrawing:true,day:'2026-11-19'});
  function save(){
   try{sessionStorage.setItem(storageKey,JSON.stringify({clients:[...clients],projects:[...projectList],groups:[...groupDrafts],notes:[...projectNotes],weather:[...weatherEntries],subjects:[...surveyDrafts].map(([k,v])=>[k,[...v]])}));}
   catch{/* Storage can be unavailable in private browsing. The open workspace stays usable. */}

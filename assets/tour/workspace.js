@@ -150,7 +150,7 @@ function popup(title,{size='',back}={}){
  dialog.showModal();return {dialog,body};
 }
 const openTop=()=>[...document.querySelectorAll('#sandbox dialog.wsWindow[open]')].pop();
-function table({cols,rows,search,label,empty='No items found yet.'}){
+function table({cols,rows,search,label,empty='Nothing here yet.'}){
  let pageNo=0,size=10,q='';
  const body=h('tbody'),range=h('span'),prev=iconBtn('Go to previous page','left',()=>{pageNo--;draw();}),next=iconBtn('Go to next page','right',()=>{pageNo++;draw();});
  const per=h('select',{'aria-label':'Rows per page',onchange:()=>{size=Number(per.value);pageNo=0;draw();}},[5,10,25].map(n=>h('option',{value:n,text:n})));per.value='10';
@@ -164,7 +164,7 @@ function table({cols,rows,search,label,empty='No items found yet.'}){
    if(r.open)tr.onclick=e=>{if(!e.target.closest('button'))r.open();};return tr;
   }));
   range.textContent=(all.length?from+1:0)+'–'+(from+shown.length)+' of '+all.length;prev.disabled=!pageNo;next.disabled=from+size>=all.length;
-  none.hidden=!!all.length;grid.hidden=foot.hidden=!all.length;
+  none.hidden=!!all.length;none.textContent=q&&rows.length?'No matches for “'+search.value.trim()+'”.':empty;grid.hidden=foot.hidden=!all.length;
  }
  draw();
  if(search)search.oninput=()=>{q=search.value.trim().toLowerCase();pageNo=0;draw();};
@@ -229,12 +229,13 @@ for(const x of "1,1,1,2-Tetrachloro-2,2-difluoroethane|76-11-9~1,1,1,3,3-pentach
  const [n,cas='']=x.split('|'),pel=limitOf('PEL TWA',n),al=limitOf('Action Level TWA',n);
  HAZ[n]||=[cas,pel?.[1]??null,al?.[1]??null,pel?.[2]||'ppm',''];
 }
+for(const [n,x] of Object.entries(DEMO.hazards))if(HAZ[n]&&n!=='Noise Dose'){HAZ[n][4]||=x[5];HAZ[n][5]||=x[6];}
 const hazardName=n=>HAZ[n]?.[0]?n+' - # '+HAZ[n][0]:n;
 const hazardOptions=()=>Object.keys(HAZ).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(n=>[n,hazardName(n)]);
 
 /* ---------- Saved equipment and OEL entries ---------- */
-const STORE='myih-demo-equipment-v2';
-const own={media:MOCK.media.map(r=>r[0]),instruments:MOCK.instruments.map(([name,recent],i)=>({name,recent,use:/noise|sound/i.test(name)?'Noise':'Chemical/Dust/Fiber/Fume',serials:['INS-'+(101+i)]})),
+const STORE='myih-demo-equipment-v3';
+const own={media:MOCK.media.map(r=>r[0]),instruments:MOCK.instruments.map(([name,recent],i)=>({name,recent,use:/noise|sound/i.test(name)?'Noise':'Chemical/Dust/Fiber/Fume',serials:DEMO.serials[name]||['INS-'+(101+i)]})),
  calibration:MOCK.calibration.map(([name,recent],i)=>({name,recent,serials:['CAL-'+(101+i)]})),
  oel:[
   {name:"ACGIH",statutory:false,titles:["Excursion Limit", "Grab", "STEL", "TLV Action Level TWA", "TLV TWA"],kinds:["Excursion", "Grab sample", "Short term", "Action level", "Full shift"]},
@@ -256,7 +257,7 @@ const BAND=['> 100% of OEL','50% - 100% of OEL','10% - 50% of OEL','1% - 10% of 
 const typeOf=v=>{const t=String(v).toLowerCase();return TYPES.find(x=>x.toLowerCase()===t)||v;};
 function dashboard(){
  setBack(null);const host=main();host.classList.remove('dashboardView');
- const now=new Date().toISOString().slice(0,10),state={start:'2026-01-01',end:now>'2026-12-31'?now:'2026-12-31',clients:[],hazard:'',from:'2026-01-01',to:now>'2026-12-31'?now:'2026-12-31',only:[],types:[]};
+ const now=new Date().toISOString().slice(0,10),state={start:'2026-01-01',end:now>'2026-12-31'?now:'2026-12-31',clients:[],hazard:'Benzene',from:'2026-01-01',to:now>'2026-12-31'?now:'2026-12-31',only:[],types:[]};
  const date=(label,key,redraw)=>{const id=uid(),el=h('input',{type:'date',id,onchange:()=>{state[key]=el.value;redraw();}});el.value=state[key];return h('div',{class:'wsField outlined fixed'},el,h('label',{for:id,text:label}));};
  const inRange=(r,a,b)=>{const d=portal.isoDate(r.date);return r.category!==null&&r.category!==undefined&&(!a||d>=a)&&(!b||d<=b);};
  const legend=()=>h('div',{class:'wsLegend'},BAND.map((t,i)=>h('span',{},h('i',{style:'background:'+CAT[i][1]}),t)));
@@ -272,7 +273,7 @@ function dashboard(){
     seg.onmouseleave=hideTip;seg.onclick=()=>{hideTip();document.querySelector('.wsChartWindow[open]')?.close();samplesWindow(hits.filter(r=>r.client===n&&r.category===i));};return seg;
    }))));
   }));
-  if(!names.length)target.append(h('p',{class:'wsNone',text:'No items found yet.'}));
+  if(!names.length)target.append(h('p',{class:'wsNone',text:'No samples in this date range. Widen the dates to see more.'}));
   const gap=Math.max(1,Math.ceil(max/14));axis.replaceChildren(...(names.length?Array.from({length:Math.floor(max/gap)+1},(_,i)=>h('span',{style:'left:'+i*gap/max*100+'%',text:i*gap})):[]));
  }
  const chart=h('div',{class:'hdash',id:'hdash'}),axis=h('div',{class:'wsAxis'});
@@ -297,13 +298,14 @@ function dashboard(){
    donut.innerHTML='<svg viewBox="0 0 300 300" aria-label="Results by OEL category"><g transform="rotate(-90 150 150)">'+arcs+'</g><text x="150" y="156" text-anchor="middle">Total results: '+total+'</text></svg>';
    donut.querySelectorAll('circle').forEach(c=>{c.onclick=()=>samplesWindow(hits.filter(r=>r.category===Number(c.dataset.band)));c.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();c.onclick();}};});
   }
-  results.replaceChildren(h('p',{text:'No items found yet.'}));
+  const recent=hits.slice().sort((a,b)=>portal.isoDate(b.date).localeCompare(portal.isoDate(a.date))).slice(0,12);
+  results.replaceChildren(h('h3',{text:'Recent '+(state.hazard||'sample')+' results'}),...(recent.length?recent.map(r=>h('button',{type:'button',class:'wsResultRow',onclick:()=>visit(r)},h('b',{},h('i',{style:'background:'+CAT[r.category][1]}),r.id),h('span',{text:r.result}),h('small',{text:r.client+' · '+r.subject+' · '+longDate(portal.isoDate(r.date))}))):[h('p',{text:state.hazard?'No '+state.hazard+' samples in this date range. Widen the dates or choose another hazard.':'Choose a hazard to list its latest results.'})]));
  }
  host.replaceChildren(h('div',{class:'wsList wsDash'},
   h('section',{class:'wsCard'},h('div',{class:'wsChartHead'},h('h3',{text:'Total # of samples collected by % of OEL category'}),iconBtn('Open full screen','expand',enlarge)),
    h('div',{class:'wsDates'},date('Start date','start',draw),date('End date','end',draw),h('span',{class:'gap'}),pick({label:'Select Clients',multi:true,outlined:true,options:[...new Set(records.map(r=>r.client))].sort(),onchange:v=>{state.clients=v;draw();}})),legend(),chart,axis),
   h('div',{class:'wsLower'},h('section',{class:'wsCard'},h('h3',{text:'Detail of sample scenario selected by % of OEL category'}),h('div',{class:'wsDetail'},
-    h('div',{},pick({label:'Hazard',search:true,outlined:true,options:hazardOptions(),onchange:v=>{state.hazard=v;detail();}}),donut),clientList),
+    h('div',{},pick({label:'Hazard',value:state.hazard,search:true,outlined:true,options:hazardOptions(),onchange:v=>{state.hazard=v;detail();}}),donut),clientList),
     h('div',{class:'wsDates two'},date('Start date','from',detail),date('End date','to',detail))),results)));
  draw();detail();
 }
@@ -444,7 +446,7 @@ function full(r){
  const noise=isNoise(r),spec=HAZ[r.hazard],d={};
  const line=(list,key)=>(list||[]).find(x=>x.startsWith(key))?.split(': ').slice(1).join(': ')||'';
  const e=r.details?.equipment||[],f=r.details?.flow||[],res=r.details?.results||[];
- d.media=line(e,'Sample media')||(noise?'':own.media[2]);d.mediaSerial=line(e,'Sample media serial number');d.calibrated=line(e,'Calibrated using')||own.calibration[noise?3:1].name+' '+own.calibration[noise?3:1].serials[0];d.serial=line(e,'Serial')||own.instruments[noise?0:1].serials[0];
+ d.media=line(e,'Sample media')||(noise?'':'Charcoal tube');d.mediaSerial=line(e,'Sample media serial number');d.calibrated=line(e,'Calibrated using')||own.calibration[noise?3:1].name+' '+own.calibration[noise?3:1].serials[0];d.serial=line(e,'Serial')||own.instruments[noise?0:1].serials[0];
  d.start=raw(r.start)||'07:00';d.duration=r.duration||(r.running?null:480);
  if(d.duration){const [a,b]=d.start.split(':').map(Number),t=(a*60+b+d.duration)%1440;d.end=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
  d.flow0=parseFloat(line(f,'Initial flowrate'))||(noise?114:r.hazard==='Carbon Monoxide'?0:.2);d.flow1=parseFloat(line(f,'Final flowrate'))||d.flow0;d.twa='N/A';
@@ -452,17 +454,17 @@ function full(r){
  if(res.length){d.result={value:parseFloat(line(res,'Sample result')),twa:parseFloat(line(res,'TWA result')),unit:(line(res,'Sample result').split(' ')[1]||'ppm').replace('μ','µ'),method:line(res,'Method'),oel:line(res,'Occupational Exposure Limits'),al:line(res,'Action level'),mass:parseFloat(line(res,'Total mass'))||'',massUnit:'ug'};}
  else if(/% of OEL/.test(r.result)&&spec&&(noise||spec[1])){
   const share=(/</.test(r.result)?.6:pct)/100;
-  if(noise){const db=(90+16.61*Math.log10(share)).toFixed(1),dose=(share*100).toFixed(1);d.noise={a:db,ad:dose,h:db,hd:dose,p:db,pd:dose,las:(Number(db)+12).toFixed(1),time:''};}
+  if(noise)d.noise=DEMO.noise(85+3*Math.log2(share),2,d.duration||480,420);
   else{const v=share*spec[1],vol=(d.duration||0)*(d.flow0+d.flow1)/2;d.result={value:+v.toFixed(5),twa:+v.toFixed(5),unit:spec[3],method:spec[4],oel:spec[1],al:spec[2]??'',mass:massOf(r.hazard,v,spec[3],vol),massUnit:'ug'};}
  }
  r.data=d;return d;
 }
 function categorize(r){
  const d=full(r);let pct=null;
- if(d.noise)pct=Number(d.noise.pd);else if(d.result&&Number(d.result.oel)>0)pct=Number(d.result.twa===''?d.result.value:d.result.twa)/Number(d.result.oel)*100;
+ if(d.noise)pct=Number(d.noise.ad);else if(d.result&&Number(d.result.oel)>0)pct=Number(d.result.twa===''?d.result.value:d.result.twa)/Number(d.result.oel)*100;
  r.category=pct===null||Number.isNaN(pct)?null:pct>100?0:pct>=50?1:pct>=10?2:pct>=1?3:4;
 }
-const FIELDS=['id','subject','sampler','shift','hazard','date','result','category','duration','end','start','instrument','running','data','scenario'];
+const FIELDS=['id','subject','sampler','shift','hazard','date','result','category','duration','end','start','instrument','running','data','scenario','lastCheck'];
 function persist(r){
  const p=portal.project(r.project);if(!p)return;
  if(!r.added)(p.recordChanges||={})[r.originalId]=Object.fromEntries(FIELDS.map(k=>[k,r[k]??null]));
@@ -479,11 +481,11 @@ function openSample(r){
  const avg=(d.flow0+d.flow1)/2,unit=noise?' ':' L/min',word=noise?' calibration (dBA)':' flowrate';
  body.append(h('section',{class:'recordIntro'},act('Move sample',moveSample,'float'),h('h2',{text:hash(r.id)}),h('p',{text:'Sample type: '+typeOf(r.shift).toLowerCase()}),h('p',{text:'Sampler: '+(r.sampler||'Sam Davidson')})),
   sec(r.instrument,['Serial: '+d.serial,'Calibrated using: '+d.calibrated,d.media&&'Sample media: '+d.media,d.mediaSerial&&'Sample media serial number: '+d.mediaSerial]),sec('Hazards',[hazardName(r.hazard)]),
-  h('section',{},r.running?act('Finish sample',finishForm,'float'):act('Edit finished sample',finishForm,'float warn'),h('h3',{text:'Current status: '+(r.running?'Running':'Finished')}),h('h4',{text:'Sample times'}),range,h('p',{},h('b',{text:'Last check: '}),' '+(r.details?.lastCheck||'Has not been checked'))));
+  h('section',{},r.running?act('Finish sample',finishForm,'float'):act('Edit finished sample',finishForm,'float warn'),h('h3',{text:'Current status: '+(r.running?'Running':'Finished')}),h('h4',{text:'Sample times'}),range,h('p',{},h('b',{text:'Last check: '}),' '+(r.lastCheck||'Has not been checked'))));
  if(!r.running)body.append(h('section',{class:'recordMethod'},h('b',{text:'TWA method'}),h('p',{text:'TWA: '+d.twa}),h('b',{class:'gapTop',text:'Flow rate'}),...(d.flow0?[h('p',{text:'Initial'+word+': '+d.flow0.toFixed(3)+unit}),h('p',{text:'Final'+word+': '+d.flow1.toFixed(3)+unit}),h('p',{text:'Average'+word+': '+avg.toFixed(3)+unit}),!noise&&h('p',{text:'Volume (Liters): '+(avg*d.duration).toFixed(3)})].filter(Boolean):[h('p',{text:'Direct reading'})])));
  if(!r.running){
-  const has=noise?d.noise:d.result,part=h('section',{class:'wsOutcome'},h('h3',{text:'Sample results'}),h('div',{class:'wsRowHead'},h('b',{text:noise?'Noise':has?r.hazard:hazardName(r.hazard)}),has?act('Edit',resultForm,'text','edit'):act('Add result',resultForm)));
-  const lines=!has?[]:noise?['ACGIH/NIOSH: '+has.a+' dBA, '+has.ad+'% Dose','OSHA HCP: '+has.h+' dBA, '+has.hd+'% Dose','OSHA PEL: '+has.p+' dBA, '+has.pd+'% Dose','LAS max: '+has.las+' dBA'+(has.time?' at '+clock(has.time):'')]:
+  const has=noise?d.noise:d.result,part=h('section',{class:'wsOutcome'},h('h3',{text:'Sample results'}),h('div',{class:'wsRowHead'},h('b',{text:noise?'Noise':has?r.hazard:hazardName(r.hazard)}),has?act('Edit result',resultForm,'text','edit'):act('Add result',resultForm)));
+  const lines=!has?[]:noise?[['Occupational Exposure Limit (OEL)',85],['Action level',85],['ACGIH/Niosh (dBA)',has.a],['ACGIH/Niosh (Dose%)',has.ad],['OSHA HCP (dBA)',has.h],['OSHA HCP (Dose%)',has.hd],['OSHA PEL (dBA)',has.p],['OSHA PEL (Dose%)',has.pd],['Las Max (dBa)',has.las]].map(([t,v])=>t+': '+Number(v).toFixed(3)).concat(has.time?'Las Max Time: '+clock(has.time).replace(/^.*\((.*)\)$/,'$1'):[],has.over?'Overloaded':[]):
    ['Sample result: '+(has.less||'')+five(has.value)+' '+has.unit,has.twa!==''&&'TWA result: '+(has.lessTwa||'')+five(has.twa)+' '+has.unit,'Method: '+has.method,d.flow0&&'Volume: '+Number(has.volume||avg*d.duration).toFixed(3)+' L','Total time: '+(has.time||d.duration)+' (minutes)','Occupational Exposure Limits: '+five(has.oel),has.al!==''&&has.al!==undefined&&'Action level: '+five(has.al),has.mass!==''&&has.mass!==undefined&&'Total mass: '+five(has.mass)+' '+has.massUnit,has.over&&'Overloaded'];
   part.append(...lines.filter(Boolean).map(t=>h('p',{text:t})));body.append(part);
  }
@@ -500,7 +502,7 @@ const chips=(p,s)=>h('div',{class:'wsHazards'},s.hazards.map(x=>h('span',{class:
 /* Add sample when r is empty, otherwise edit. ctx carries the project, day and subject. */
 function sampleForm(r,done,ctx){
  const old=r,d=old?full(old):null,p=portal.project(old?old.project:ctx.project),title=old?'Update sample':'Add sample',{dialog,body}=popup(title,{back:done});dialog.classList.add('tall');
- const id=input({label:'Sample ID',value:old?old.id.replace(/^#\s*/,''):'',required:true,max:60}),sampler=input({label:'Sampler name',value:old?old.sampler||'Sam Davidson':p.id==='SSS Inc.'?'Sam Garrison':'Sam Davidson'});
+ const id=input({label:'Sample ID',value:old?old.id.replace(/^#\s*/,''):'',required:true,max:60}),sampler=input({label:'Sampler name',value:old?old.sampler||'Sam Davidson':me().name});
  let mode=scenarios(p).length&&(!old||old.scenario)?'yes':'no',scene=scenarios(p).find(s=>s.title===old?.scenario)||null,type=old?typeOf(old.shift):'',media=old?d.media:'',picked=old?[{name:old.hazard,on:true,method:d.result?.method||HAZ[old.hazard]?.[4]||''}]:[];
  const middle=h('div'),table=h('div'),measure=h('section',{class:'wsCard'},h('h3',{text:'Measurements data'}));
  const mediaField=pick({label:'Sample media',value:media,options:[...new Set([...own.media,media].filter(Boolean))],onchange:v=>{media=v;}});
@@ -517,7 +519,7 @@ function sampleForm(r,done,ctx){
   if(mode==='yes'&&!old){
    if(scene)middle.append(h('section',{class:'wsScene'},h('div',{class:'wsRowHead'},h('h3',{text:scene.title}),iconBtn('Remove scenario','trash',()=>{scene=null;picked=[];type='';draw();})),h('p',{},h('b',{text:'Shiftlength: '}),scene.shift),h('p',{},h('b',{text:'Job title: '}),scene.job)));
    else{
-    const [box,field]=searchBox('Search for sample scenario'),list=h('div'),paint=()=>{const q=field.value.toLowerCase();list.replaceChildren(...scenarios(p,ctx.kind).filter(s=>s.title.toLowerCase().includes(q)).map(s=>h('button',{type:'button',class:'wsSceneRow',onclick:()=>{scene=s;type=s.type;media=s.media;mediaField.options([...new Set([...own.media,media].filter(Boolean))]);mediaField.set(media);picked=s.hazards.map(x=>({name:x.name,on:true,method:x.method,count:taken(p,s,x.name)+' / '+x.count}));draw();}},h('span',{text:s.title}),h('small',{text:s.type.toLowerCase()}),chips(p,s))));if(!list.children.length)list.append(h('p',{class:'wsNone',text:'No items found yet.'}));};
+    const [box,field]=searchBox('Search for sample scenario'),list=h('div'),paint=()=>{const q=field.value.toLowerCase();list.replaceChildren(...scenarios(p,ctx.kind).filter(s=>s.title.toLowerCase().includes(q)).map(s=>h('button',{type:'button',class:'wsSceneRow',onclick:()=>{scene=s;type=s.type;media=s.media;mediaField.options([...new Set([...own.media,media].filter(Boolean))]);mediaField.set(media);picked=s.hazards.map(x=>({name:x.name,on:true,method:x.method,count:taken(p,s,x.name)+' / '+x.count}));draw();}},h('span',{text:s.title}),h('small',{text:s.type.toLowerCase()}),chips(p,s))));if(!list.children.length)list.append(h('p',{class:'wsNone',text:'No matches. Try another word.'}));};
     field.oninput=paint;paint();middle.append(h('section',{class:'wsCard'},h('div',{class:'wsRowHead'},h('h3',{class:'strong',text:'Sample scenario selection'}),box),list));
    }
   }
@@ -565,14 +567,14 @@ function resultForm(r,done){
  if(noise){
   const p=portal.project(r.project),hours=Number(p?.subjectInfo?.[r.date+'|'+r.subject]?.shift)||(d.duration||480)/60,drop=hours>8?16.61*Math.log10(8/hours):0,k=d.noise||{},limit=(v,flag)=>v+(p?.flags?.[flag]?drop:0),set=(own.noise.find(a=>a.name===p?.noise)||own.noise[0]).values,ac=limit(set[0],'Scale non-Regulatory OEL (For ACGIH/NIOSH)'),hc=limit(set[1],'Scale Regulatory Action Level (For OSHA HCP)'),pe=limit(set[2],'Scale Regulatory OEL (For OSHA PEL)');
   const over=tick('Overloaded',k.over),n=(label,key,extra={})=>input({label,type:'number',value:k[key]??'',required:true,...extra}),f={a:n('ACGIH/NIOSH (T80, Q3) dBA','a'),ad:n('ACGIH/NIOSH (T80, Q3) % Dose','ad'),h:n('OSHA Hearing Conservation Program (T80, Q5) dBA','h'),hd:n('OSHA Hearing Conservation Program (T80, Q5) % Dose','hd'),p:n('OSHA PEL (T90, Q5) dBA','p'),pd:n('OSHA PEL (T90, Q5) % Dose','pd'),las:n('LAS max dBA','las'),time:input({label:'LAS max time',type:'time',value:k.time,help:'Please Select Valid Time'})};
-  const save=btn('Finish',()=>{d.noise={...Object.fromEntries(Object.entries(f).map(([x,c])=>[x,c.read()])),over:over.read()};r.result=d.noise.p+' dBA';finish();});
+  const save=btn('Finish',()=>{d.noise={...Object.fromEntries(Object.entries(f).map(([x,c])=>[x,c.read()])),over:over.read()};r.result=d.noise.a+' dBA ('+d.noise.ad+'% dose)';finish();});
   body.append(h('div',{class:'wsRowHead'},h('h2',{class:'plain',text:'Noise'}),over),h('p',{class:'wsLimits'},[['ACGIH / NIOSH',ac],['OSHA HCP',hc],['OSHA PEL',pe],['LAS max',set[3]]].map(([t,v])=>h('b',{text:t+' : '+Number(v).toFixed(3)}))),
    card('Exposure limits',row(input({label:'Occupational Exposure Limit (OEL)',value:pe.toFixed(3),type:'number'}),pick({label:'Unit',value:'dBA',options:['dBA']})),row(input({label:'Action level',value:hc.toFixed(3),type:'number'}),pick({label:'Unit',value:'dBA',options:['dBA'],disabled:true}))),card('Sample results',row(f.a,f.ad),row(f.h,f.hd),row(f.p,f.pd),row(f.las,f.time)),right(save));
   gate(save,body,()=>Object.values(f));return;
  }
  const k=d.result||{},vol=((d.flow0+(d.flow1??d.flow0))/2*(d.duration||0)),less=(label,v,disabled)=>pick({label,value:v||'',options:['','<'],disabled}),over=tick('Overloaded',k.over),unit=k.unit||spec[3],u2=pick({label:'Unit',value:unit,options:UNITS,disabled:true}),u3=pick({label:'Unit',value:unit,options:UNITS,disabled:true}),u4=pick({label:'Unit',value:unit,options:UNITS,onchange:v=>{u3.set(v);}});
  const f={less:less('Is less than for sample result',k.less),value:input({label:'Sample result',type:'number',value:k.value??''}),unit:pick({label:'Unit',value:unit,options:UNITS,onchange:v=>{u2.set(v);u3.set(v);u4.set(v);}}),lessTwa:less('Is less than for TWA',k.lessTwa),twa:input({label:'TWA result',type:'number',value:k.twa??''}),method:input({label:'Analytical method',value:k.method||spec[4],required:true}),volume:input({label:'Volume (liters)',type:'number',value:(Number(k.volume)||vol).toFixed(3),required:true}),time:input({label:'Total time (minutes)',type:'number',value:k.time||d.duration||''}),al:input({label:'Action level',type:'number',value:k.al??spec[2]??''}),oel:input({label:'Occupational Exposure Limit (OEL)',type:'number',value:k.oel??spec[1],required:true}),massLess:less('Is less than',k.massLess),mass:input({label:'Total mass',type:'number',value:k.mass??''}),massUnit:pick({label:'Total mass unit',value:k.massUnit||'ug',options:MASS})};
- const save=btn('Add result',()=>{const v=Object.fromEntries(Object.entries(f).map(([x,c])=>[x,c.read()]));if(v.value==='')return toast('Enter a sample result.');d.result={...v,over:over.read()};r.result=v.less+v.value+' '+v.unit;finish();});
+ const save=btn('Add result',()=>{const v=Object.fromEntries(Object.entries(f).map(([x,c])=>[x,c.read()]));if(v.value==='')return toast('Enter a sample result.');d.result={...v,over:over.read()};const share=Number(v.oel)>0?Number(v.twa===''?v.value:v.twa)/Number(v.oel)*100:null;r.result=v.less+v.value+' '+v.unit+(share===null?'':' ('+(share<1?'<1':Math.round(share))+'% of OEL)');finish();});
  body.append(h('div',{class:'wsRowHead'},h('div',{},h('h2',{class:'plain',text:r.hazard}),h('p',{},h('b',{text:'OEL Source : '}),(portal.project(r.project)?.chemical||'OSHA')+' - PEL TWA')),over),h('div',{class:'wsTriple'},f.less,f.value,f.unit,f.lessTwa,f.twa,u2),f.method,f.volume,f.time,row(f.al,u3),row(f.oel,u4),h('div',{class:'wsTriple'},f.massLess,f.mass,f.massUnit),right(save));
  gate(save,body,()=>[f.method,f.volume,f.oel]);
 }
@@ -666,7 +668,7 @@ function planList(p,refresh){
  const [box,field]=searchBox('Search by scenario name'),list=h('div');
  const make=btn('New scenario',leave(()=>scenarioForm(p,null,again)),'','plus');make.disabled=lock;
  const draw=()=>{const q=field.value.toLowerCase(),rows=scenarios(p).filter(s=>s.title.toLowerCase().includes(q)).map(s=>h('button',{type:'button',class:'wsPlanRow',onclick:leave(()=>scenarioForm(p,s,again))},h('span',{},h('b',{text:s.title}),h('small',{text:s.task})),h('span',{text:s.type.toLowerCase()}),chips(p,s)));
-  list.replaceChildren(h('div',{class:'wsPlanRow head'},h('b',{text:'Name / task description'}),h('b',{text:'Sample Type'}),h('b',{text:'Hazards'})),...rows,rows.length?h('div',{class:'wsPager'},h('span',{text:'1–'+rows.length+' of '+rows.length})):h('p',{class:'wsNone',text:'No items found yet.'}));};field.oninput=draw;draw();
+  list.replaceChildren(h('div',{class:'wsPlanRow head'},h('b',{text:'Name / task description'}),h('b',{text:'Sample Type'}),h('b',{text:'Hazards'})),...rows,rows.length?h('div',{class:'wsPager'},h('span',{text:'1–'+rows.length+' of '+rows.length})):h('p',{class:'wsNone',text:'No matches. Try another word.'}));};field.oninput=draw;draw();
  body.append(h('div',{class:'wsToolbar'},h('h2',{text:'Scenarios'}),btn('Import/Export',leave(()=>planExchange(p,again))),h('span',{class:'gap'}),box,make),h('div',{class:'wsTable'},list));
 }
 function planExchange(p,back){
@@ -719,6 +721,72 @@ function locks(host,p){
  host.append(h('div',{class:'wsLocks'},h('div',{class:'wsToolbar'},h('h2',{text:'Project Locks'}),h('span',{class:'gap'}),box,btn('New project lock',()=>portal.lockDialog(host,p,()=>locks(host,p)),'','plus')),table({label:'Project locks',search:field,cols:['Start date','End date'],rows:p.locks.map(([a,b])=>({cells:[longDate(a),longDate(b)]}))})));
 }
 
+/* ---------- Daily log tags ---------- */
+/* @ people and areas, # samples, $ checked samples or instruments. Arrow keys, Enter or a click choose one. */
+function tagger(field,source){
+ const id=uid(),menu=h('div',{class:'wsMenu wsTags',popover:'manual',role:'listbox',id,'aria-label':'Tags'});field.after(menu);field.autocomplete='off';
+ Object.entries({role:'combobox','aria-autocomplete':'list','aria-expanded':'false','aria-controls':id}).forEach(([k,v])=>field.setAttribute(k,v));
+ let shown=[],at=0,from=-1;
+ const names=()=>Object.entries(source()).flatMap(([m,list])=>list.map(([n])=>m+n)).sort((a,b)=>b.length-a.length);
+ const close=()=>{if(menu.matches(':popover-open'))menu.hidePopover();field.setAttribute('aria-expanded','false');field.removeAttribute('aria-activedescendant');shown=[];};
+ const mark=()=>{[...menu.querySelectorAll('[role=option]')].forEach((n,i)=>{n.classList.toggle('active',i===at);n.setAttribute('aria-selected',String(i===at));if(i===at){n.scrollIntoView({block:'nearest'});field.setAttribute('aria-activedescendant',n.id);}});};
+ function choose(i){
+  const [name]=shown[i],end=field.selectionStart,head=field.value.slice(0,from+1)+name+' ';field.value=head+field.value.slice(end).replace(/^\s/,'');field.focus();field.setSelectionRange(head.length,head.length);close();
+ }
+ function update(){
+  const typed=field.value.slice(0,field.selectionStart),m=typed.match(/(^|\s)([@#$])([^@#$]{0,40})$/);if(!m)return close();
+  const list=source()[m[2]],word=m[3].toLowerCase();from=typed.length-m[3].length-1;
+  if(list.some(([n])=>m[3].startsWith(n+' ')))return close();
+  shown=list.filter(([n,d])=>(n+' '+d).toLowerCase().includes(word)).slice(0,30);
+  if(!shown.length&&(word||list.length))return close();at=0;
+  menu.replaceChildren(h('small',{text:{'@':'Tag a Person or an Area','#':'Tag a Sample or ALL Samples','$':'Checked a Sample, an Instrument or ALL Samples'}[m[2]]}),...(shown.length?shown.map(([n,d],i)=>h('div',{role:'option',id:id+'o'+i,onpointerdown:e=>e.preventDefault(),onclick:()=>choose(i)},h('b',{text:m[2]+' '+n}),h('span',{text:d}))):[h('p',{text:m[2]==='@'?'Add a person or area to this day first.':'Add a sample to this day first.'})]));
+  if(!menu.matches(':popover-open'))menu.showPopover();field.setAttribute('aria-expanded','true');
+  const r=field.getBoundingClientRect();Object.assign(menu.style,{left:r.left+'px',width:Math.max(280,r.width)+'px',maxHeight:Math.min(280,r.top-16)+'px'});menu.style.top=Math.max(8,r.top-menu.offsetHeight-6)+'px';mark();
+ }
+ field.addEventListener('input',update);field.addEventListener('click',update);field.addEventListener('blur',close);
+ field.addEventListener('keydown',e=>{
+  if(!shown.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length;mark();}
+  else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();choose(at);}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}
+ });
+ const split=text=>{const out=[],list=names();let rest='',i=0;while(i<text.length){const hit='@#$'.includes(text[i])&&list.find(n=>text.startsWith(n,i)&&!/[\w-]/.test(text[i+n.length]||' '));if(hit){if(rest)out.push(rest);rest='';out.push([hit[0],hit.slice(1)]);i+=hit.length;}else rest+=text[i++];}if(rest)out.push(rest);return out;};
+ return {find:text=>split(text).filter(Array.isArray),paint:(text,open)=>split(text).map(x=>Array.isArray(x)?h('button',{type:'button',class:'wsTag t'+'@#$'.indexOf(x[0]),onclick:()=>open(...x)},x[0]+x[1]):document.createTextNode(x))};
+}
+function checkSample(r,time){r.lastCheck=new Date(portal.isoDate(r.date)+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+clock(time).replace(/^.*\((.*)\)$/,'$1');persist(r);}
+function sky(entry){
+ const metric=profile.units.startsWith('C');const parts=entry.split(', '),when=/day$/.test(parts[0])?parts.shift():'Weather',take=t=>{const i=parts.findIndex(x=>t.test(x));return i<0?'':parts.splice(i,1)[0];},temp=take(/°F$/),damp=take(/%RH$/),wind=take(/MPH$/),way=take(/^From /),press=take(/inHg$/),warm=metric&&temp?Math.round((parseFloat(temp)-32)/1.8)+' °C':temp,push=metric&&press?Math.round(parseFloat(press)*33.8639)+' hPa':press;
+ return h('div',{class:'wsSky'},h('b',{text:when}),h('div',{},h('strong',{text:warm||'—'}),h('p',{},[damp&&'Humidity: '+damp,(wind||way)&&'Wind: '+[wind,way].filter(Boolean).join(', '),push&&'Pressure: '+push,parts.length&&'Precipitation: '+parts.join(', ')].filter(Boolean).map((x,i)=>[i?h('br'):null,x]).flat())));
+}
+
+/* ---------- Account menu ---------- */
+const ACCOUNT='myih-demo-account-v1',profile={name:'Sam Davidson',email:'sam.davidson@example.com',phone:'5555550100',role:'Industrial hygienist',team:'DEMO',units:'Fahrenheit, inHg',digest:true,locks:true};
+try{Object.assign(profile,JSON.parse(sessionStorage.getItem(ACCOUNT))||{});}catch{}
+const me=()=>profile;
+function paintAccount(){
+ const who=document.querySelector('#explore .who');if(!who)return;
+ who.querySelector('b').textContent=profile.name;who.querySelector('span').textContent=profile.team;
+}
+const saveAccount=()=>{try{sessionStorage.setItem(ACCOUNT,JSON.stringify(profile));}catch{}paintAccount();};
+function manageAccount(){
+ const {dialog,body}=popup('Manage account',{size:'wide'}),name=input({label:'Name',value:profile.name,required:true,max:60}),email=input({label:'Email address',value:profile.email,type:'email',required:true}),phone=input({label:'Phone number',value:profile.phone}),role=input({label:'Job title',value:profile.role});
+ const units=pick({label:'Weather units',value:profile.units,options:['Fahrenheit, inHg','Celsius, hPa']}),digest=toggle('Email me when lab results are added',profile.digest),lock=toggle('Email me when a project is locked',profile.locks);
+ const save=btn('Save changes',()=>{Object.assign(profile,{name:name.read(),email:email.read(),phone:phone.read(),role:role.read(),units:units.read(),digest:digest.read(),locks:lock.read()});saveAccount();dialog.close();toast('Profile saved for this visit.');});
+ body.append(card('Profile',row(name,role),row(email,phone)),card('Settings',units,digest,lock),card('Security',h('p',{class:'soft',text:'Password and two-step sign-in are managed on the myIH sign-in page. This preview has no password.'})),right(save));gate(save,body,()=>[name,email]);
+}
+function switchAccount(){
+ const {dialog,body}=popup('Account selection',{size:'small'});body.append(h('p',{class:'soft',text:'Select an account to sign in to'}),...[['DEMO','Sample data for this preview'],['TRAINING','Same sample data, for practice']].map(([n,d])=>h('button',{type:'button',class:'wsAccount','aria-pressed':String(profile.team===n),onclick:()=>{profile.team=n;saveAccount();dialog.close();showTab('dashboard');}},h('b',{text:n}),h('small',{text:d}))));
+}
+function accountMenu(){
+ const who=document.querySelector('#explore .who');if(!who)return;
+ const id=uid(),menu=h('div',{class:'wsMenu wsAccountMenu',popover:'auto',id,role:'menu','aria-label':'Account'}),item=(label,fn)=>h('button',{type:'button',role:'menuitem',onclick:()=>{menu.hidePopover();fn();}},label);
+ menu.append(item('Manage account',manageAccount),item('Switch account',switchAccount),h('hr'),item('Log out',()=>document.getElementById('closePreview')?.click()));
+ const trigger=h('button',{type:'button',class:'wsWho',popovertarget:id,'aria-haspopup':'menu','aria-label':'Account menu'});who.append(trigger,ico('down',20),menu);
+ menu.addEventListener('toggle',e=>{if(e.newState!=='open')return;const r=who.getBoundingClientRect();Object.assign(menu.style,{left:r.left+12+'px',top:r.bottom-6+'px',width:r.width-24+'px'});menu.querySelector('button').focus();});
+ menu.addEventListener('keydown',e=>{const list=[...menu.querySelectorAll('button')],i=list.indexOf(document.activeElement);if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();list[(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus();}});
+ paintAccount();
+}
+
 /* ---------- Connect the screens ---------- */
 const oldTab=window.showTab;
 window.showTab=tab=>{
@@ -730,9 +798,10 @@ window.openFinished=id=>openSample(records.find(r=>r.id===id));
 const drawOld=window.drawHDash;window.drawHDash=()=>document.getElementById('dashStart')?drawOld():undefined;
 for(const p of portal.all())for(const r of p.added||[])if(!records.includes(r))records.push(r);
 document.addEventListener('DOMContentLoaded',()=>{
+ accountMenu();
  topbar.querySelector('.platformMenu')?.after(backButton);
  document.querySelectorAll('#exNav li').forEach(li=>{li.querySelector('svg')?.replaceWith(ico(li.dataset.tab));});
  if(location.hash==='#survey-dashboard')openSurveyLink();
 });
-return {h,ico,btn,iconBtn,input,pick,choices,tick,toggle,card,row,right,steps,gate,page,popup,table,listPage,confirmBox,toast,setBack,longDate,hash,typeOf,TYPES,subjectForm,subjectView,subjectLabel,sampleForm,openSample,weatherForm,dayNav,overview,autoload,locks,agencyNames,noiseNames:()=>own.noise.map(a=>a.name),hazardOptions,HAZ,isArea,people};
+return {h,ico,btn,iconBtn,input,pick,choices,tick,toggle,card,row,right,steps,gate,page,popup,table,listPage,confirmBox,toast,setBack,longDate,hash,typeOf,TYPES,subjectForm,subjectView,subjectLabel,sampleForm,openSample,weatherForm,dayNav,overview,autoload,locks,agencyNames,noiseNames:()=>own.noise.map(a=>a.name),hazardOptions,HAZ,isArea,people,tagger,checkSample,sky,me};
 })();
