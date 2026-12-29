@@ -3,7 +3,12 @@
    ============================================================ */
 :root {
   --brand: #3B374A;
-  --night: #262330;
+  --gray-200: #EBEBEB;
+  --gray-400: #B6B5BD;
+  --gray-600: #6B6A75;
+  --gray-700: #4A4855;
+  --gray-900: #2B2A33;
+  --night: var(--gray-900);
   --teal: #75a3a3;
   --teal-deep: #5c8d8c;
   --teal-text: #3f6d6c;
@@ -12,9 +17,8 @@
   --lilac: #D9CFF0;
   --paper: #FBFCFD;
   --mist: #f1f1f3;
-  --foam: #dceaea;
   --line: #d9d9dd;
-  --ink: #454353;
+  --ink: #3A3A3E;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
@@ -61,7 +65,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: #FBFCFD;
+  background: var(--paper);
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border-bottom: 1px solid rgba(59, 55, 74, .10);
@@ -86,7 +90,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 /* ============================================================
    HERO — [39] Grain gradient, [02] Tilt/glare, [09] Pump, [05] Buttons
    ============================================================ */
-.brandHero { background: var(--brand); position: relative; isolation: isolate; overflow: hidden; }
+.brandHero { background: var(--ink); position: relative; isolation: isolate; overflow: hidden; }
 .brandHero::before { display: none; }
 .brandHeroInner, .brandWorkflow { position: relative; z-index: 2; }
 .brandHeroInner { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); }
@@ -100,7 +104,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 }
 
 /* [39] Slow gradient with grain (soft radial stops — zero runtime filter:blur) */
-.k39 { position: absolute; inset: 0; overflow: hidden; background: var(--brand); z-index: 0; pointer-events: none; }
+.k39 { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(125deg, var(--night), var(--ink) 60%, var(--gray-700)); z-index: 0; pointer-events: none; }
 .k39 i {
   position: absolute;
   width: 78%;
@@ -112,17 +116,17 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 }
 .k39 i:nth-child(1) {
   left: -20%; top: -50%;
-  background: radial-gradient(circle, rgba(111, 163, 162, .56) 0%, rgba(111, 163, 162, .22) 38%, rgba(111, 163, 162, .05) 58%, transparent 72%);
+  background: radial-gradient(circle, var(--gray-700), transparent 72%);
 }
 .k39 i:nth-child(2) {
   right: -22%; top: -15%;
-  background: radial-gradient(circle, rgba(123, 111, 176, .58) 0%, rgba(123, 111, 176, .24) 38%, rgba(123, 111, 176, .06) 58%, transparent 72%);
+  background: radial-gradient(circle, rgba(123, 111, 176, .22), transparent 72%);
   animation-duration: 30s;
   animation-direction: alternate-reverse;
 }
 .k39 i:nth-child(3) {
   left: 20%; bottom: -75%;
-  background: radial-gradient(circle, rgba(143, 182, 201, .50) 0%, rgba(143, 182, 201, .20) 38%, rgba(143, 182, 201, .05) 58%, transparent 72%);
+  background: radial-gradient(circle, rgba(117, 163, 163, .24), transparent 72%);
   animation-duration: 36s;
 }
 .k39::after {
@@ -253,7 +257,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 .brandWorkflow {
   border-top: 1px solid rgba(255, 255, 255, .10);
   padding: 26px 24px 30px;
-  background: linear-gradient(180deg, rgba(26, 23, 35, .16), var(--brand));
+  background: linear-gradient(180deg, var(--mist), var(--gray-200));
   display: block;
   letter-spacing: normal;
 }
@@ -262,7 +266,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   position: relative;
   text-align: center;
   font: 500 15px/1.35 Roboto, sans-serif;
-  color: #edf0f7;
+  color: var(--ink);
   padding: 6px 4px;
   border-radius: 12px;
   cursor: pointer;
@@ -272,7 +276,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   width: min(86%, 118px);
   margin-bottom: 10px;
   border-radius: 22px;
-  background: radial-gradient(circle at 50% 50%, rgba(185, 216, 233, .18), transparent 68%);
+  background: radial-gradient(circle at 50% 50%, rgba(43, 42, 51, .10), transparent 68%);
   opacity: .6;
   animation: k36 8s infinite;
   animation-delay: calc(var(--i) * 2s);
@@ -283,12 +287,12 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   top: 38%; left: -14%;
   width: 28%; height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .55), rgba(255, 255, 255, .10));
+  background: linear-gradient(90deg, var(--line), var(--gray-400), var(--line));
   pointer-events: none;
 }
-.k36 > .wf-step:is(:hover, :focus-visible, .on) { color: #fff; }
+.k36 > .wf-step:is(:hover, :focus-visible, .on) { color: var(--teal-text); }
 .k36 > .wf-step:is(:hover, :focus-visible, .on) .r3 { opacity: 1; transform: translateY(-10px); }
-.k36 > .wf-step:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+.k36 > .wf-step:focus-visible { outline: 3px solid var(--teal-text); outline-offset: 2px; }
 @keyframes k36 {
   0%, 3%, 32%, 100% { opacity: .6; transform: translateY(0); }
   7%, 24% { opacity: 1; transform: translateY(-10px); }
@@ -303,17 +307,17 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   overflow: hidden;
   background: linear-gradient(var(--top) 50%, var(--bot) 50%);
 }
-.k27 { --top: #3B374A; --bot: #FBFCFD; height: clamp(160px, 19vw, 250px); }
-.k28 { --top: #FBFCFD; --bot: #3B374A; height: clamp(150px, 19vw, 240px); }
+.k27 { --top: var(--gray-200); --bot: var(--paper); height: clamp(160px, 19vw, 250px); }
+.k28 { --top: var(--mist); --bot: var(--ink); height: clamp(150px, 19vw, 240px); }
 :is(.k27, .k28) canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .k29 {
-  --top: #2b2838;
-  --bot: #FBFCFD;
+  --top: var(--night);
+  --bot: var(--mist);
   position: relative;
   height: clamp(190px, 22vw, 300px);
   overflow: hidden;
-  background: linear-gradient(var(--top) 34%, #555269 48%, var(--bot) 66%);
+  background: linear-gradient(var(--top) 34%, var(--gray-600) 48%, var(--bot) 66%);
 }
 .k29 canvas, .k29 img { position: absolute; left: 0; bottom: 0; width: 100%; height: 84%; display: block; }
 .k29 img { object-fit: cover; -webkit-mask: linear-gradient(transparent, #000 20%); mask: linear-gradient(transparent, #000 20%); }
@@ -377,7 +381,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   height: 290svh !important;
   background:
     radial-gradient(rgba(95, 136, 135, .16) 1.3px, transparent 1.3px) 0 0 / 34px 34px,
-    linear-gradient(180deg, var(--paper) 0%, var(--foam) 80px, var(--foam) 100%) !important;
+    linear-gradient(180deg, var(--paper) 0%, var(--gray-200) 80px, var(--gray-200) 100%) !important;
 }
 .sciScene .sciSticky { height: 100svh; background: transparent; }
 
@@ -387,8 +391,8 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   width: 100%; height: 100%;
   z-index: 1;
   background:
-    linear-gradient(180deg, transparent 78%, #2b2838 100%),
-    radial-gradient(80% 90% at 50% 40%, #5d5973, var(--brand) 60%, var(--night));
+    linear-gradient(180deg, transparent 78%, var(--night) 100%),
+    radial-gradient(80% 90% at 50% 40%, var(--gray-700), var(--ink) 60%, var(--night));
   opacity: 0;
   pointer-events: none;
   transition: opacity .5s var(--ease);
@@ -542,7 +546,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 /* ============================================================
    CAPTURE IT ONCE — Paper white, [08] Noise card, [01] Gloss card
    ============================================================ */
-.recordStory { background: var(--paper) !important; color: var(--ink); padding: 52px 24px 72px; }
+.recordStory { background: var(--mist) !important; color: var(--ink); padding: 52px 24px 72px; }
 .recordStoryHeader { margin-bottom: 28px; }
 .sampleShowcase { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(20px, 2.5vw, 32px); align-items: start; }
 
@@ -642,7 +646,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
   display: grid; grid-template-columns: minmax(220px, .48fr) minmax(0, 1fr);
   gap: 32px; align-items: center; margin: 30px 0 56px;
   padding: clamp(28px, 3vw, 40px); border-radius: 18px !important;
-  background: radial-gradient(70% 100% at 18% 40%, #6b6782 0, #4a465d 44%, var(--brand) 76%, var(--night) 100%) !important;
+  background: radial-gradient(70% 100% at 18% 40%, var(--gray-600) 0, var(--gray-700) 44%, var(--ink) 76%, var(--night) 100%) !important;
   border: 1px solid rgba(255, 255, 255, .18) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 30px 54px -26px rgba(24, 22, 34, .85) !important;
   color: #fff; transition: transform .45s var(--ease);
@@ -697,7 +701,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 .tilesImageSection {
   width: 100% !important; margin: 0 !important;
   padding: clamp(32px, 4.5vw, 64px) 24px clamp(44px, 5vw, 72px);
-  background: linear-gradient(180deg, var(--brand) 0%, #343043 100%);
+  background: linear-gradient(180deg, var(--ink) 0%, var(--gray-700) 100%);
 }
 .k03.tabletWindow {
   position: relative; width: min(100%, 1080px); margin: 0 auto; aspect-ratio: 1440 / 795;
@@ -722,7 +726,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 .k03.tabletWindow:focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
 
 .ctaParticles {
-  background: linear-gradient(180deg, #343043 0%, var(--night) 100%) !important;
+  background: linear-gradient(180deg, var(--gray-700) 0%, var(--night) 100%) !important;
   border-top: 0 !important;
   box-shadow: none !important;
   padding: clamp(56px, 7vw, 96px) 22px clamp(68px, 8vw, 108px) !important;
@@ -755,6 +759,17 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
 .k06.ctaCard:focus-visible { outline: 3px solid var(--ice); outline-offset: 4px; }
 .ctaParticles.off .k06.ctaCard::before { animation-play-state: paused; }
 @keyframes k06spin { to { transform: rotate(360deg); } }
+
+/* Neutral surfaces separate the FAQ cards from the dark closing panel. */
+.productQA { background: var(--gray-200) !important; color: var(--ink); }
+.productQA .productQAGroup {
+  background: linear-gradient(145deg, #fff, var(--paper)) !important;
+  border-color: var(--line) !important;
+}
+.productQA .productQAGroup > summary h3 { color: var(--ink); }
+.productQA .productQAGroup > summary:hover { background: var(--mist); }
+.productQA .brandEyebrow { color: var(--teal-text); }
+.lpFooter { background: var(--night); color: var(--line); }
 
 /* ============================================================
    RISE INTO VIEW [34] + FAQ TABLER BADGES & MAGIC SPOTLIGHT
@@ -871,7 +886,7 @@ h1, h2, h3 { font-family: Poppins, Roboto, sans-serif; }
     transform: none !important;
     transition: none !important;
   }
-  .sciScene { height: auto !important; padding: 40px 20px !important; background: var(--brand) !important; }
+  .sciScene { height: auto !important; padding: 40px 20px !important; background: var(--ink) !important; }
   .sciScene .sciKicker { color: var(--ice) !important; }
   .sciScene .sciTitle { color: #fff !important; }
   .sciScene .sciSticky { position: relative !important; height: auto !important; overflow: visible !important; display: grid; gap: 20px; max-width: 1080px; margin: 0 auto; }
