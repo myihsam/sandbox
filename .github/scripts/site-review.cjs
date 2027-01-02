@@ -53,7 +53,7 @@ async function visit(browser, width) {
   for(let step=2;step<8;step++) {
     if (revisedTour && step===2) await check('inspect a client exposure band', async () => {
       await click('#introChart .seg');
-      if (!(await page.locator('#bandReading').innerText()).includes('BMR Industrial')) throw Error('Missing band feedback');
+      if (!(await page.locator('#bandReading').innerText()).includes('AAA Inc.')) throw Error('Missing band feedback');
     });
     if (revisedTour && step===3) await check('independent field questions', async () => {
       if(await page.locator('.tourQuestions fieldset:visible').count()!==6) throw Error('Hidden question');
@@ -107,10 +107,10 @@ async function visit(browser, width) {
           const name=download.suggestedFilename(),file=await download.path(),bytes=fs.readFileSync(file);
           if((await form.locator('h3').innerText()).includes('Custody')){
             const archive=require('node:child_process').execFileSync('unzip',['-p',file],{encoding:'utf8'});
-            if(!name.endsWith('.xlsx') || !archive.includes('Chain of Custody') || !archive.includes('Metadata') || !archive.includes('#SG-062124-') || archive.includes('#XZY-')) throw Error('Invalid project workbook');
+            if(!name.endsWith('.xlsx') || !archive.includes('Chain of Custody') || !archive.includes('Metadata') || !archive.includes('#SG-062124-') || archive.includes('#GGG-')) throw Error('Invalid project workbook');
           }else{
             const content=bytes.toString('latin1');
-            if(!name.endsWith('.pdf') || !content.startsWith('%PDF-') || !content.includes('MONITORING RESULTS') || !content.includes('Hazards Survey') || content.includes('#XZY-')) throw Error('Invalid employee notification');
+            if(!name.endsWith('.pdf') || !content.startsWith('%PDF-') || !content.includes('MONITORING RESULTS') || !content.includes('Hazards Survey') || content.includes('#GGG-')) throw Error('Invalid employee notification');
           }
         }
       });
@@ -128,7 +128,7 @@ async function visit(browser, width) {
     if (fs.readFileSync(await download.path()).subarray(0,5).toString()!=='%PDF-') throw Error('Invalid PDF');
   });
   await check('explore workspace', async () => {await click('.slide.active button[onclick="enterExplore()"]');});
-  await check('open sample band and dismiss', async () => {await click('#hdash .hseg');await click('.sampleDialogClose');});
+  await check('open sample band and dismiss', async () => {await click('#hdash .hseg');await click('.wsSamples[open] .sampleBar button[aria-label^=Close]');});
   await page.screenshot({path:output+'/workspace-'+width+'.png',timeout:15000});
   const workspace = await audit();
   await check('workspace lists', async () => {
